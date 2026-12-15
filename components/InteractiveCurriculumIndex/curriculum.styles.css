@@ -1,0 +1,556 @@
+/* InteractiveCurriculumIndex - Scoped Component Styles */
+
+body.home section.ntuni-ci,
+section.ntuni-ci,
+.ntuni-ci {
+  --curriculum-bg: #FFFFFF;
+  --curriculum-ink: #123A60;
+  --curriculum-brand: #194C7E;
+  --curriculum-accent: #289BB6;
+
+  --curriculum-tab-default: #F0F4F7;
+  --curriculum-tab-hover: #E3EDF4;
+  --curriculum-tab-pressed: #D6E4EE;
+  --curriculum-tab-active: #123A60;
+  --curriculum-tab-active-pressed: #0D2D4C;
+
+  --curriculum-text-default: #123A60;
+  --curriculum-text-active: #FFFFFF;
+  --curriculum-icon-default: #194C7E;
+  --curriculum-icon-active: #9ED9E5;
+  /* WCAG 2.2 AA (>= 3:1 non-text UI contrast on #F0F4F7 and #E3EDF4) */
+  --curriculum-arrow-default: #5C768A;
+  --curriculum-arrow-active: #FFFFFF;
+
+  --curriculum-panel-bg: #F3F6F8;
+  --curriculum-border: #DCE5EB;
+  --curriculum-divider: #D8E3EA;
+  --curriculum-focus: #194C7E;
+  --curriculum-image-fallback: #E5EEF3;
+
+  --curriculum-motion-hover: 140ms;
+  --curriculum-motion-select: 160ms;
+  --curriculum-motion-image: 180ms;
+  --curriculum-motion-course: 140ms;
+  --curriculum-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  container-type: inline-size;
+  container-name: ntuni-curriculum;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--curriculum-bg);
+  color: var(--curriculum-ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+.ntuni-ci *,
+.ntuni-ci *::before,
+.ntuni-ci *::after {
+  box-sizing: border-box;
+}
+
+.ntuni-ci__inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 40px 16px;
+}
+
+body.home .ntuni-ci .ntuni-ci__heading,
+.ntuni-ci .ntuni-ci__heading {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: normal;
+  color: var(--curriculum-ink);
+  text-align: left;
+  text-wrap: initial;
+  margin: 0 0 4px;
+  padding: 0;
+}
+
+/* Progressive enhancement / No-JS fallback: show all groups cleanly when unenhanced */
+.ntuni-ci:not(.ntuni-ci--enhanced) .ntuni-ci__index {
+  display: none;
+}
+
+.ntuni-ci:not(.ntuni-ci--enhanced) .ntuni-ci__detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.ntuni-ci:not(.ntuni-ci--enhanced) .ntuni-ci__panel {
+  display: block;
+}
+
+.ntuni-ci__fallback-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 18px 20px 14px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--curriculum-ink);
+  background: var(--curriculum-tab-default);
+  border-bottom: 1px solid var(--curriculum-divider);
+}
+
+.ntuni-ci__fallback-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--curriculum-icon-default);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ntuni-ci--enhanced .ntuni-ci__fallback-title {
+  display: none;
+}
+
+.ntuni-ci--enhanced .ntuni-ci__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ntuni-ci__index {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ntuni-ci__tab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px 14px;
+  gap: 12px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--curriculum-tab-default);
+  color: var(--curriculum-text-default);
+  border: 1px solid var(--curriculum-border);
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--curriculum-motion-hover) var(--curriculum-ease),
+    color var(--curriculum-motion-select) var(--curriculum-ease),
+    border-color var(--curriculum-motion-select) var(--curriculum-ease);
+}
+
+.ntuni-ci__tab-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--curriculum-icon-default);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--curriculum-motion-select) var(--curriculum-ease);
+}
+
+.ntuni-ci__tab-icon svg,
+.ntuni-ci__tab-chevron svg,
+.ntuni-ci__fallback-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ntuni-ci__tab-label {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: normal;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.ntuni-ci__seg {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ntuni-ci__tab-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--curriculum-arrow-default);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(90deg);
+  transition: color var(--curriculum-motion-select) var(--curriculum-ease);
+}
+
+.ntuni-ci__tab[aria-selected="true"] {
+  background: var(--curriculum-tab-active);
+  border-color: var(--curriculum-tab-active);
+  color: var(--curriculum-text-active);
+}
+
+.ntuni-ci__tab[aria-selected="true"] .ntuni-ci__tab-icon {
+  color: var(--curriculum-icon-active);
+}
+
+.ntuni-ci__tab[aria-selected="true"] .ntuni-ci__tab-chevron {
+  color: var(--curriculum-arrow-active);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ntuni-ci__tab[aria-selected="false"]:hover {
+    background: var(--curriculum-tab-hover);
+  }
+
+  .ntuni-ci__tab[aria-selected="true"]:hover {
+    background: var(--curriculum-tab-active);
+  }
+}
+
+.ntuni-ci__tab[aria-selected="false"]:active {
+  background: var(--curriculum-tab-pressed);
+}
+
+.ntuni-ci__tab[aria-selected="true"]:active {
+  background: var(--curriculum-tab-active-pressed);
+}
+
+.ntuni-ci .ntuni-ci__tab:focus-visible,
+.ntuni-ci .ntuni-ci__panel:focus-visible {
+  outline: 2px solid var(--curriculum-focus);
+  outline-offset: 3px;
+}
+
+.ntuni-ci__detail {
+  min-width: 0;
+}
+
+.ntuni-ci__panel {
+  background: var(--curriculum-panel-bg);
+  border: 1px solid var(--curriculum-border);
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.ntuni-ci--enhanced .ntuni-ci__panel[hidden] {
+  display: none;
+}
+
+.ntuni-ci__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--curriculum-image-fallback);
+  overflow: hidden;
+}
+
+.ntuni-ci__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ntuni-ci__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focal-mobile-x, 50%) var(--focal-mobile-y, 50%);
+}
+
+.ntuni-ci__media-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: var(--curriculum-image-fallback);
+  color: var(--curriculum-icon-default);
+}
+
+.ntuni-ci__media-fallback svg {
+  width: 48px;
+  height: 48px;
+  display: block;
+}
+
+.ntuni-ci__media.is-fallback .ntuni-ci__picture {
+  display: none;
+}
+
+.ntuni-ci__media.is-fallback .ntuni-ci__media-fallback {
+  display: flex;
+}
+
+.ntuni-ci__course-list {
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+  min-height: 224px;
+}
+
+.ntuni-ci__course-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 12px 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: normal;
+  color: var(--curriculum-ink);
+  border-top: 1px solid var(--curriculum-divider);
+  cursor: default;
+  text-align: left;
+}
+
+.ntuni-ci__course-item:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.ntuni-ci__course-item:last-child {
+  padding-bottom: 4px;
+}
+
+.ntuni-ci__course-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--curriculum-accent);
+  flex: none;
+}
+
+.ntuni-ci__course-name {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Productive Motion */
+@keyframes ntuniCiFadeImg {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+@keyframes ntuniCiFadeList {
+  from {
+    opacity: 0.45;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ntuni-ci--enhanced .ntuni-ci__panel.is-switching .ntuni-ci__media {
+  animation: ntuniCiFadeImg var(--curriculum-motion-image) var(--curriculum-ease);
+}
+
+.ntuni-ci--enhanced .ntuni-ci__panel.is-switching .ntuni-ci__course-list {
+  animation: ntuniCiFadeList var(--curriculum-motion-course) var(--curriculum-ease);
+}
+
+/* Ultra-narrow (<260px) zoom safety: allow breaks if single semantic phrase would clip */
+@container ntuni-curriculum (max-width: 260px) {
+  .ntuni-ci__seg {
+    display: inline;
+    white-space: normal;
+  }
+}
+
+/* Narrow container: W 480-759px */
+@container ntuni-curriculum (min-width: 480px) {
+  .ntuni-ci__inner {
+    padding: 48px 20px;
+  }
+
+  body.home .ntuni-ci .ntuni-ci__heading,
+  .ntuni-ci .ntuni-ci__heading {
+    font-size: 28px;
+    margin-bottom: 4px;
+  }
+
+  .ntuni-ci--enhanced .ntuni-ci__layout {
+    gap: 20px;
+  }
+
+  .ntuni-ci__tab {
+    padding: 12px 16px;
+  }
+
+  .ntuni-ci__course-list {
+    padding: 20px;
+    min-height: 232px;
+  }
+}
+
+/* Medium container: W 760-999px */
+@container ntuni-curriculum (min-width: 760px) {
+  .ntuni-ci__inner {
+    padding: 64px 24px;
+  }
+
+  body.home .ntuni-ci .ntuni-ci__heading,
+  .ntuni-ci .ntuni-ci__heading {
+    font-size: 34px;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+
+  .ntuni-ci--enhanced .ntuni-ci__layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .ntuni-ci__index {
+    gap: 10px;
+  }
+
+  .ntuni-ci__tab {
+    min-height: 88px;
+    padding: 16px;
+    gap: 14px;
+    border-radius: 12px;
+  }
+
+  .ntuni-ci__tab-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ntuni-ci__tab-label {
+    font-size: 21px;
+  }
+
+  .ntuni-ci__tab-chevron {
+    width: 20px;
+    height: 20px;
+    transform: none;
+  }
+
+  .ntuni-ci__panel {
+    border-radius: 16px;
+  }
+
+  .ntuni-ci__img {
+    object-position: var(--focal-desktop-x, 50%) var(--focal-desktop-y, 50%);
+  }
+
+  .ntuni-ci__course-list {
+    padding: 20px;
+    min-height: 244px;
+  }
+}
+
+/* Large desktop container: W >= 1000px */
+@container ntuni-curriculum (min-width: 1000px) {
+  .ntuni-ci__inner {
+    padding: 80px 32px;
+  }
+
+  body.home .ntuni-ci .ntuni-ci__heading,
+  .ntuni-ci .ntuni-ci__heading {
+    font-size: 40px;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+
+  .ntuni-ci--enhanced .ntuni-ci__layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 32px;
+  }
+
+  .ntuni-ci__index {
+    gap: 12px;
+  }
+
+  .ntuni-ci__tab {
+    min-height: 96px;
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .ntuni-ci__tab-label {
+    font-size: 23px;
+  }
+
+  .ntuni-ci__course-list {
+    padding: 24px;
+    min-height: 260px;
+  }
+
+  .ntuni-ci__course-item {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ntuni-ci__tab,
+  .ntuni-ci__tab-icon,
+  .ntuni-ci__tab-chevron {
+    transition: none !important;
+  }
+
+  .ntuni-ci--enhanced .ntuni-ci__panel.is-switching .ntuni-ci__media,
+  .ntuni-ci--enhanced .ntuni-ci__panel.is-switching .ntuni-ci__course-list {
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .ntuni-ci__tab[aria-selected="true"] {
+    background: Highlight;
+    color: HighlightText;
+    border: 2px solid Highlight;
+  }
+
+  .ntuni-ci__tab[aria-selected="true"] .ntuni-ci__tab-icon,
+  .ntuni-ci__tab[aria-selected="true"] .ntuni-ci__tab-chevron {
+    color: HighlightText;
+  }
+
+  .ntuni-ci .ntuni-ci__tab:focus-visible,
+  .ntuni-ci .ntuni-ci__panel:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 3px;
+  }
+}
+
+/* Semester date is secondary to the learning offer. */
+body.home .ntuni-ci .ntuni-ci__subtitle,
+.ntuni-ci .ntuni-ci__subtitle {
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #52748C;
+  text-align: left;
+}
+@container ntuni-curriculum (min-width: 480px) {
+  .ntuni-ci .ntuni-ci__subtitle, body.home .ntuni-ci .ntuni-ci__subtitle { margin-bottom: 20px; }
+}
+@container ntuni-curriculum (min-width: 760px) {
+  .ntuni-ci .ntuni-ci__subtitle, body.home .ntuni-ci .ntuni-ci__subtitle { font-size: 16px; margin-bottom: 24px; }
+}
+@container ntuni-curriculum (min-width: 1000px) {
+  .ntuni-ci .ntuni-ci__subtitle, body.home .ntuni-ci .ntuni-ci__subtitle { margin-bottom: 28px; }
+}

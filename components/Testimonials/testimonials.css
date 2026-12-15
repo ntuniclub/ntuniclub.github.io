@@ -1,0 +1,46 @@
+/* Independent testimonial carousel; no changes to partner logo marquee. */
+.ntuni-testimonials{overflow:hidden}
+.ntuni-t-shell{position:relative;--card:min(600px,76vw);--gap:28px}
+.ntuni-t-rail{position:relative;display:flex;align-items:stretch;gap:var(--gap);width:100%;padding:8px calc((100% - var(--card))/2) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;box-sizing:border-box}
+.ntuni-t-rail::-webkit-scrollbar{display:none}
+.ntuni-t-card{flex:0 0 var(--card);min-width:0;scroll-snap-align:center;box-sizing:border-box;background:#EDF5F8;color:#123A60;border-radius:12px;padding:clamp(24px,3.5vw,38px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:280px;opacity:.62;transition:opacity .3s ease}
+.ntuni-t-card.is-current{opacity:1}
+.ntuni-t-card blockquote{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px}
+.ntuni-t-quote{font-family:Georgia,serif;font-size:44px;line-height:.85;color:#289BB6}
+.ntuni-t-copy{display:grid;gap:10px}
+.ntuni-t-card blockquote p{font-size:clamp(17px,1.55vw,20px);line-height:1.75;font-weight:400;margin:0;letter-spacing:normal;color:#123A60;overflow-wrap:anywhere;text-align:left}
+.ntuni-t-copy strong{font-weight:700;color:#123A60}
+.ntuni-t-author{border-top:1px solid #C7DCE6;padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end;text-align:left;min-block-size:100px;box-sizing:border-box}
+.ntuni-t-identity{display:flex;flex-direction:column;gap:4px;align-self:start;min-width:0;overflow-wrap:anywhere}
+.ntuni-t-author .ntuni-t-name{font-size:19px;line-height:1.45;font-weight:700;color:#194C7E}
+.ntuni-t-author .ntuni-t-role{font-size:14px;color:#52748C;line-height:1.5}
+.ntuni-t-author .ntuni-t-career{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600;line-height:1.5;color:#123A60}
+.ntuni-t-company-mark{width:24px;height:24px;flex:none;color:#0866FF}
+.ntuni-t-sources{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;column-gap:12px;row-gap:3px;max-width:100%;align-self:end}
+.ntuni-t-source{white-space:nowrap}
+.ntuni-t-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#194C7E;color:#fff;border:2px solid white;box-shadow:0 4px 12px #123a6033;cursor:pointer}
+.ntuni-t-prev{left:max(5px,calc(50% - var(--card)/2 - 22px))}
+.ntuni-t-prev svg{transform:rotate(180deg)}
+.ntuni-t-next{right:max(5px,calc(50% - var(--card)/2 - 22px))}
+.ntuni-t-arrow:disabled{opacity:.28;cursor:default}
+.ntuni-t-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:12px 0}
+.ntuni-t-dots button{width:30px;height:30px;display:grid;place-items:center;background:none;border:0;cursor:pointer}
+.ntuni-t-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:#b5cbd9}
+.ntuni-t-dots button[aria-current]::before{background:#194C7E;width:10px;height:10px}
+.ntuni-t-author .ntuni-t-source{font-size:14px;color:#194C7E;text-decoration:underline;text-underline-offset:3px;line-height:1.5;display:inline-block;padding:3px 0}
+.ntuni-t-author .ntuni-t-source:focus-visible{outline:2px solid #194C7E;outline-offset:3px}
+.ntuni-t-rail:focus-visible,.ntuni-t-arrow:focus-visible,.ntuni-t-dots button:focus-visible{outline:2px solid #194C7E;outline-offset:2px}
+@media(max-width:600px){.ntuni-t-shell{--card:80vw;--gap:16px}.ntuni-t-card{padding:24px 24px;min-height:270px}.ntuni-t-card blockquote p{font-size:17px}.ntuni-t-arrow{width:38px;height:38px}.ntuni-t-prev{left:max(4px,calc(50% - var(--card)/2 - 19px))}.ntuni-t-next{right:max(4px,calc(50% - var(--card)/2 - 19px))}}
+@media(prefers-reduced-motion:reduce){.ntuni-t-card{transition:none}}
+
+/* Shared quote/footer tracks keep every divider at the same height; no text clipping. */
+@supports(grid-template-rows:subgrid){
+  .ntuni-t-rail{display:grid;grid-auto-flow:column;grid-auto-columns:var(--card);grid-template-rows:auto auto;column-gap:var(--gap);row-gap:20px}
+  .ntuni-t-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:20px}
+  .ntuni-t-author{min-block-size:0}
+}
+@media(max-width:760px){
+  .ntuni-t-author{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;row-gap:8px;min-block-size:146px}
+  .ntuni-t-sources{justify-self:end}
+  @supports(grid-template-rows:subgrid){.ntuni-t-author{min-block-size:0}}
+}

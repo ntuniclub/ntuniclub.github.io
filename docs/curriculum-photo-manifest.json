@@ -1,0 +1,348 @@
+{
+  "spec_id": "ntuni-interactive-curriculum-index",
+  "generated_at": "2026-12-14",
+  "aspect_ratio": "16:9",
+  "responsive_widths": [
+    480,
+    768,
+    1024
+  ],
+  "preferred_formats": [
+    "avif",
+    "webp",
+    "jpeg"
+  ],
+  "transfer_budgets_kb": {
+    "mobile_target": 100,
+    "desktop_target": 220
+  },
+  "images": [
+    {
+      "id": "experience",
+      "source": "user_uploaded_club_photo",
+      "original_filename": "企業參訪、業師指導與創業實戰.jpeg",
+      "license": "unverified_club_internal",
+      "permission_verified": false,
+      "historical_event": null,
+      "alt": "臺大社會創新社成員與校友在室內交流活動後於螢幕前合影，桌上擺放討論便利貼。",
+      "native_dimensions": {
+        "width": 1024,
+        "height": 576,
+        "aspect_ratio": "16:9"
+      },
+      "resolution_deviation_note": "Uploaded source resolution is 1024x576 (below preferred 1920px / minimum 1200px in §13). Derivatives generated at 480w, 768w, and 1024w without upscaling to preserve sharpness.",
+      "focal_point": {
+        "desktop": {
+          "x": 0.5,
+          "y": 0.42
+        },
+        "mobile": {
+          "x": 0.5,
+          "y": 0.42
+        }
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 270,
+          "formats": {
+            "avif": {
+              "path": "assets/curriculum/experience/experience-480.avif",
+              "bytes": 15007,
+              "kb": 14.7
+            },
+            "webp": {
+              "path": "assets/curriculum/experience/experience-480.webp",
+              "bytes": 21778,
+              "kb": 21.3
+            },
+            "jpeg": {
+              "path": "assets/curriculum/experience/experience-480.jpg",
+              "bytes": 29770,
+              "kb": 29.1
+            }
+          }
+        },
+        {
+          "width": 768,
+          "height": 432,
+          "formats": {
+            "avif": {
+              "path": "assets/curriculum/experience/experience-768.avif",
+              "bytes": 29770,
+              "kb": 29.1
+            },
+            "webp": {
+              "path": "assets/curriculum/experience/experience-768.webp",
+              "bytes": 42388,
+              "kb": 41.4
+            },
+            "jpeg": {
+              "path": "assets/curriculum/experience/experience-768.jpg",
+              "bytes": 62085,
+              "kb": 60.6
+            }
+          }
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "formats": {
+            "avif": {
+              "path": "assets/curriculum/experience/experience-1024.avif",
+              "bytes": 46599,
+              "kb": 45.5
+            },
+            "webp": {
+              "path": "assets/curriculum/experience/experience-1024.webp",
+              "bytes": 64276,
+              "kb": 62.8
+            },
+            "jpeg": {
+              "path": "assets/curriculum/experience/experience-1024.jpg",
+              "bytes": 96880,
+              "kb": 94.6
+            }
+          }
+        }
+      ],
+      "spec_fit_evaluation": {
+        "scores": {
+          "semantic_relevance": 17,
+          "authenticity": 20,
+          "irreplaceable_value_visibility": 14,
+          "emotional_engagement": 14,
+          "activity_clarity": 7,
+          "responsive_crop_quality": 4,
+          "aesthetic_consistency": 4,
+          "total": 80
+        },
+        "strengths": [
+          "社團真實室內交流合影，背景螢幕清楚可見臺大社會創新社與校友字樣，桌上另有討論便利貼，親切度與真實性高。",
+          "原生 16:9 構圖可直接對應展示區比例，不需裁切頭部或主體。"
+        ],
+        "limitations_and_notes": [
+          "屬活動後合影情境（§11.1 提醒大型團體照較難直接呈現業師逐組檢視提案或給予回饋的互動瞬間）；目前已採用但建議未來若有 >= 1920px 的業師桌邊討論與提案實拍時可再升級替換。"
+        ]
+      }
+    },
+    {
+      "id": "innovation",
+      "source": "user_uploaded_club_photo",
+      "original_filename": "社會創新、設計思考與跨校交流.jpeg",
+      "license": "unverified_club_internal",
+      "permission_verified": false,
+      "historical_event": null,
+      "alt": "多組學生在教室內圍坐討論，成員搭配平板、筆電與筆記進行分組交流。",
+      "native_dimensions": {
+        "width": 1024,
+        "height": 576,
+        "aspect_ratio": "16:9"
+      },
+      "resolution_deviation_note": "Uploaded source resolution is 1024x576 (below preferred 1920px / minimum 1200px in §13). Derivatives generated at 480w, 768w, and 1024w without upscaling to preserve sharpness.",
+      "focal_point": {
+        "desktop": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "mobile": {
+          "x": 0.56,
+          "y": 0.48
+        }
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 270,
+          "formats": {
+            "avif": {
+              "path": "assets/curriculum/innovation/innovation-480.avif",
+              "bytes": 15695,
+              "kb": 15.3
+            },
+            "webp": {
+              "path": "assets/curriculum/innovation/innovation-480.webp",
+              "bytes": 23394,
+              "kb": 22.8
+            },
+            "jpeg": {
+              "path": "assets/curriculum/innovation/innovation-480.jpg",
+              "bytes": 32488,
+              "kb": 31.7
+            }
+          }
+        },
+        {
+          "width": 768,
+          "height": 432,
+          "formats": {
+            "avif": {
+              "path": "assets/curriculum/innovation/innovation-768.avif",
+              "bytes": 30078,
+              "kb": 29.4
+            },
+            "webp": {
+              "path": "assets/curriculum/innovation/innovation-768.webp",
+              "bytes": 43804,
+              "kb": 42.8
+            },
+            "jpeg": {
+              "path": "assets/curriculum/innovation/innovation-768.jpg",
+              "bytes": 66876,
+              "kb": 65.3
+            }
+          }
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "formats": {
+            "avif": {
+              "path": "assets/curriculum/innovation/innovation-1024.avif",
+              "bytes": 45944,
+              "kb": 44.9
+            },
+            "webp": {
+              "path": "assets/curriculum/innovation/innovation-1024.webp",
+              "bytes": 65308,
+              "kb": 63.8
+            },
+            "jpeg": {
+              "path": "assets/curriculum/innovation/innovation-1024.jpg",
+              "bytes": 103427,
+              "kb": 101.0
+            }
+          }
+        }
+      ],
+      "spec_fit_evaluation": {
+        "scores": {
+          "semantic_relevance": 23,
+          "authenticity": 20,
+          "irreplaceable_value_visibility": 18,
+          "emotional_engagement": 13,
+          "activity_clarity": 9,
+          "responsive_crop_quality": 5,
+          "aesthetic_consistency": 5,
+          "total": 93
+        },
+        "strengths": [
+          "多組學生同步進行分組討論與手勢交流，具備筆電、平板與書面筆記等實作線索，高度符合設計思考與發想情境。",
+          "教室自然燈光與真實社課現場構圖具親近感與臨場代入感。"
+        ],
+        "limitations_and_notes": [
+          "無法單憑畫面確認是否包含外校成員，故 alt 文案僅客觀描述分組討論互動，不推定學校身分。"
+        ]
+      }
+    },
+    {
+      "id": "skills",
+      "source": "user_uploaded_club_photo",
+      "original_filename": "AI、簡報與品牌行銷.jpeg",
+      "license": "unverified_club_internal",
+      "permission_verified": false,
+      "historical_event": null,
+      "alt": "學生團隊在教室前方手持麥克風展示海報簡報，台下成員使用筆電與筆記聆聽討論。",
+      "native_dimensions": {
+        "width": 1024,
+        "height": 576,
+        "aspect_ratio": "16:9"
+      },
+      "resolution_deviation_note": "Uploaded source resolution is 1024x576 (below preferred 1920px / minimum 1200px in §13). Derivatives generated at 480w, 768w, and 1024w without upscaling to preserve sharpness.",
+      "focal_point": {
+        "desktop": {
+          "x": 0.5,
+          "y": 0.42
+        },
+        "mobile": {
+          "x": 0.48,
+          "y": 0.36
+        }
+      },
+      "variants": [
+        {
+          "width": 480,
+          "height": 270,
+          "formats": {
+            "avif": {
+              "path": "assets/curriculum/skills/skills-480.avif",
+              "bytes": 16935,
+              "kb": 16.5
+            },
+            "webp": {
+              "path": "assets/curriculum/skills/skills-480.webp",
+              "bytes": 25514,
+              "kb": 24.9
+            },
+            "jpeg": {
+              "path": "assets/curriculum/skills/skills-480.jpg",
+              "bytes": 34193,
+              "kb": 33.4
+            }
+          }
+        },
+        {
+          "width": 768,
+          "height": 432,
+          "formats": {
+            "avif": {
+              "path": "assets/curriculum/skills/skills-768.avif",
+              "bytes": 35159,
+              "kb": 34.3
+            },
+            "webp": {
+              "path": "assets/curriculum/skills/skills-768.webp",
+              "bytes": 51462,
+              "kb": 50.3
+            },
+            "jpeg": {
+              "path": "assets/curriculum/skills/skills-768.jpg",
+              "bytes": 73928,
+              "kb": 72.2
+            }
+          }
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "formats": {
+            "avif": {
+              "path": "assets/curriculum/skills/skills-1024.avif",
+              "bytes": 56375,
+              "kb": 55.1
+            },
+            "webp": {
+              "path": "assets/curriculum/skills/skills-1024.webp",
+              "bytes": 80240,
+              "kb": 78.4
+            },
+            "jpeg": {
+              "path": "assets/curriculum/skills/skills-1024.jpg",
+              "bytes": 116445,
+              "kb": 113.7
+            }
+          }
+        }
+      ],
+      "spec_fit_evaluation": {
+        "scores": {
+          "semantic_relevance": 23,
+          "authenticity": 20,
+          "irreplaceable_value_visibility": 18,
+          "emotional_engagement": 13,
+          "activity_clarity": 10,
+          "responsive_crop_quality": 5,
+          "aesthetic_consistency": 5,
+          "total": 94
+        },
+        "strengths": [
+          "呈現學生手持麥克風展示目標與結構化分析海報、投影簡報與台下筆電記錄等雙重「人＋工具／簡報」訊號。",
+          "與第一、二張照片在活動型態（校友交流合影 vs. 小組討論 vs. 團隊上台發表）具備明確視覺區辨。"
+        ],
+        "limitations_and_notes": [
+          "左上角投影畫面部分裁切，但不影響上台簡報與討論主體的辨識。"
+        ]
+      }
+    }
+  ]
+}

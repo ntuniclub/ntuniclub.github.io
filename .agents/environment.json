@@ -1,0 +1,9 @@
+{
+  "install": "python3 --version && python3 -c 'import http.server' && test -f index.html && test -d assets && (command -v node >/dev/null 2>&1 && node --version || true)",
+  "terminals": [
+    {
+      "name": "Preview server",
+      "command": "python3 -m http.server 8000 --bind 127.0.0.1"
+    }
+  ]
+}

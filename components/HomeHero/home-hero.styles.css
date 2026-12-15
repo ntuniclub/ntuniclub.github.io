@@ -1,0 +1,490 @@
+/* HomeHero - Scoped Styles for Homepage Hero Redesign */
+
+body.home #app > .page-enter {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+body.home .ntuni-home-hero {
+  --hero-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 104px 0 32px;
+  color: #FFFFFF;
+  background: #386C95;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+body.home .ntuni-home-hero .ntuni-home-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-image: url("../../assets/home-hero-blue-sticky-notes.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+body.home .ntuni-home-hero .ntuni-home-hero__bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* Keep the homepage background legible; concentrate the darker scrim where text needs it. Final rendered contrast must be measured. */
+body.home .ntuni-home-hero .ntuni-home-hero__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 44, 74, 0.68) 0%,
+    rgba(22, 58, 92, 0.60) 55%,
+    rgba(34, 76, 112, 0.42) 100%
+  );
+  pointer-events: none;
+}
+
+.ntuni-home-hero__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 24px;
+  align-items: center;
+}
+
+.ntuni-home-hero__text {
+  /* The title and the three-icon group always share one horizontal axis. */
+  --hero-feature-width: 420px;
+  min-width: 0;
+  text-align: left;
+}
+
+body.home .ntuni-home-hero .ntuni-home-hero__heading {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0;
+  padding: 0;
+  width: min(100%, var(--hero-feature-width));
+  text-align: center;
+  text-wrap: initial;
+  text-shadow: none;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+body.home .ntuni-home-hero .ntuni-home-hero__value {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: normal;
+  color: #FFFFFF;
+  max-width: none;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, var(--hero-feature-width));
+  gap: 12px;
+  text-align: left;
+  text-wrap: initial;
+  text-shadow: none;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.ntuni-home-hero__feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  gap: 8px;
+  text-align: center;
+}
+
+.ntuni-home-hero__feature-icon {
+  display: block;
+  width: 30px;
+  height: 30px;
+  color: #A8DEED;
+}
+
+.ntuni-home-hero__feature-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ntuni-home-hero__seg {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+body.home .ntuni-home-hero .ntuni-home-hero__desc {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: normal;
+  color: #FFFFFF;
+  max-width: 540px;
+  margin: 12px 0 0;
+  padding: 0;
+  text-align: left;
+  text-wrap: initial;
+  text-shadow: none;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.ntuni-home-hero__cta-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin: 20px 0 0;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.ntuni-home-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms var(--hero-ease),
+    border-color 150ms var(--hero-ease),
+    color 150ms var(--hero-ease);
+}
+
+.ntuni-home-hero__cta--primary {
+  background: #FFFFFF;
+  color: #123A60;
+  border: 1px solid #FFFFFF;
+}
+
+.ntuni-home-hero__cta--primary:active {
+  background: #D6E7F8;
+  border-color: #D6E7F8;
+}
+
+.ntuni-home-hero__cta--secondary {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+}
+
+.ntuni-home-hero__cta--secondary:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ntuni-home-hero__cta--primary:hover {
+    background: #E7F2FF;
+    border-color: #E7F2FF;
+  }
+
+  .ntuni-home-hero__cta--secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.ntuni-home-hero__cta:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.ntuni-home-hero__cta-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ntuni-home-hero__cta-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Narrow single-column >= 480px allows side-by-side CTAs */
+@media (min-width: 480px) {
+  .ntuni-home-hero__cta-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+/* Medium layout: 760px - 999px */
+@media (min-width: 760px) {
+  body.home .ntuni-home-hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(540px, 72svh, 720px);
+    padding: 126px 0 56px;
+  }
+
+  body.home .ntuni-home-hero .ntuni-home-hero__bg::after {
+    background: linear-gradient(
+      105deg,
+      rgba(16, 44, 74, 0.70) 0%,
+      rgba(20, 54, 88, 0.64) 45%,
+      rgba(28, 66, 102, 0.55) 65%,
+      rgba(39, 80, 115, 0.10) 100%
+    );
+  }
+
+  .ntuni-home-hero__container {
+    padding-inline: 24px;
+    row-gap: 0;
+    align-items: center;
+  }
+
+  .ntuni-home-hero__feature-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  body.home .ntuni-home-hero .ntuni-home-hero__heading {
+    font-size: 40px;
+    margin-top: 0;
+  }
+
+  .ntuni-home-hero__text {
+    --hero-feature-width: 450px;
+  }
+
+  body.home .ntuni-home-hero .ntuni-home-hero__value {
+    font-size: 20px;
+    margin-top: 24px;
+    gap: 24px;
+  }
+
+  body.home .ntuni-home-hero .ntuni-home-hero__desc {
+    font-size: 17px;
+    margin-top: 14px;
+  }
+
+  .ntuni-home-hero__cta-group {
+    margin-top: 24px;
+    gap: 12px;
+  }
+
+  .ntuni-home-hero__cta {
+    min-height: 50px;
+  }
+
+}
+
+/* Desktop layout: >= 1000px */
+@media (min-width: 1000px) {
+  body.home .ntuni-home-hero {
+    min-height: clamp(520px, 70svh, 700px);
+    padding: 128px 0 64px;
+  }
+
+  /* Keep legibility on the left; let the original grain show through on the right. */
+  body.home .ntuni-home-hero .ntuni-home-hero__bg::after {
+    background: linear-gradient(
+      100deg,
+      rgba(16, 44, 74, 0.72) 0%,
+      rgba(20, 54, 88, 0.66) 28%,
+      rgba(28, 66, 102, 0.46) 48%,
+      rgba(39, 80, 115, 0.18) 72%,
+      rgba(39, 80, 115, 0.04) 100%
+    );
+  }
+
+  .ntuni-home-hero__container {
+    padding-inline: 32px;
+  }
+
+  body.home .ntuni-home-hero .ntuni-home-hero__heading {
+    font-size: 64px;
+    margin-top: 0;
+  }
+
+  .ntuni-home-hero__text {
+    --hero-feature-width: 480px;
+  }
+
+  body.home .ntuni-home-hero .ntuni-home-hero__value {
+    font-size: 22px;
+    margin-top: 28px;
+    gap: 30px;
+  }
+
+  body.home .ntuni-home-hero .ntuni-home-hero__desc {
+    font-size: 18px;
+    margin-top: 16px;
+  }
+
+  .ntuni-home-hero__cta-group {
+    margin-top: 28px;
+    gap: 12px;
+  }
+
+}
+
+/* Center the shared title/feature axis in the viewport only on narrower layouts. */
+@media (width < 1000px) {
+  .ntuni-home-hero__text {
+    width: 100%;
+    max-width: 540px;
+    margin-inline: auto;
+  }
+
+  body.home .ntuni-home-hero .ntuni-home-hero__heading,
+  body.home .ntuni-home-hero .ntuni-home-hero__value {
+    margin-inline: auto;
+  }
+
+  .ntuni-home-hero__cta-group {
+    justify-content: center;
+  }
+}
+
+/* Ultra-narrow <= 280px safety fallback */
+@media (max-width: 280px) {
+  .ntuni-home-hero__seg {
+    display: inline;
+    white-space: normal;
+  }
+  body.home .ntuni-home-hero .ntuni-home-hero__value {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ntuni-home-hero__cta {
+    transition: none !important;
+  }
+}
+
+/* Home hero entrance sequence — reuse the shared subpage fadeUp motion.
+   Keep the page wrapper and background static to avoid moving the entire page. */
+@media (prefers-reduced-motion: no-preference) {
+  body.home .ntuni-home-hero .ntuni-home-hero__heading,
+  body.home .ntuni-home-hero .ntuni-home-hero__feature,
+  body.home .ntuni-home-hero .ntuni-home-hero__desc,
+  body.home .ntuni-home-hero .ntuni-home-hero__cta {
+    animation: fadeUp .9s var(--ease) both;
+  }
+  body.home .ntuni-home-hero .ntuni-home-hero__heading { animation-duration: .75s; animation-delay: 0s; }
+  body.home .ntuni-home-hero .ntuni-home-hero__feature:nth-child(1) { animation-delay: .12s; }
+  body.home .ntuni-home-hero .ntuni-home-hero__feature:nth-child(2) { animation-delay: .18s; }
+  body.home .ntuni-home-hero .ntuni-home-hero__feature:nth-child(3) { animation-delay: .24s; }
+  body.home .ntuni-home-hero .ntuni-home-hero__desc { animation-delay: .32s; }
+  body.home .ntuni-home-hero .ntuni-home-hero__cta--primary { animation-delay: .44s; }
+  body.home .ntuni-home-hero .ntuni-home-hero__cta--secondary { animation-delay: .50s; }
+  /* Keyboard focus must never land on an invisible, delayed action. */
+  body.home .ntuni-home-hero .ntuni-home-hero__cta:focus-visible { animation: none; opacity: 1; transform: none; }
+}
+
+/* Approved motion D: center-out curtain reveal. Fixed label footprint,
+   shared clipping for the dark layer and its white arrow. */
+.ntuni-home-hero__cta--center-reveal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: min(206px, 100%);
+  --cta-reveal-duration: 380ms;
+  --cta-reveal-ease: cubic-bezier(.22,1,.36,1);
+}
+.ntuni-home-hero__cta--center-reveal .ntuni-home-hero__cta-label {
+  flex: 1;
+  padding-right: 22px;
+  text-align: center;
+}
+.ntuni-home-hero__cta--center-reveal .ntuni-home-hero__cta-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform var(--cta-reveal-duration) var(--cta-reveal-ease);
+}
+.ntuni-home-hero__cta--center-reveal .ntuni-home-hero__cta-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding-right: 22px;
+  border-radius: inherit;
+  background: #123A60;
+  color: #FFFFFF;
+  clip-path: inset(0 50% 0 50%);
+  pointer-events: none;
+  transition: clip-path var(--cta-reveal-duration) var(--cta-reveal-ease);
+}
+@media (min-width: 480px) {
+  .ntuni-home-hero__cta--center-reveal { width: 206px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ntuni-home-hero__cta--center-reveal:hover {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+  }
+  .ntuni-home-hero__cta--center-reveal:hover .ntuni-home-hero__cta-reveal {
+    clip-path: inset(0);
+  }
+  .ntuni-home-hero__cta--center-reveal:hover .ntuni-home-hero__cta-icon {
+    transform: translate(2px, -50%);
+  }
+}
+.ntuni-home-hero__cta--center-reveal:focus-visible .ntuni-home-hero__cta-reveal {
+  clip-path: inset(0);
+}
+.ntuni-home-hero__cta--center-reveal:focus-visible .ntuni-home-hero__cta-icon {
+  transform: translate(2px, -50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ntuni-home-hero__cta--center-reveal .ntuni-home-hero__cta-reveal,
+  .ntuni-home-hero__cta--center-reveal .ntuni-home-hero__cta-icon {
+    transition: none !important;
+  }
+}

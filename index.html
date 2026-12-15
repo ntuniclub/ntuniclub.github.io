@@ -1,0 +1,1558 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<title>NTU Net Impact Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;600&family=Inter:wght@500;700&family=Manrope:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#386c95;--blue2:#2f5d84;--deep:#275073;--pale:#e7f2ff;--pale2:#d4e2ef;--ink:#101014;--mut:#555c63;--spring:cubic-bezier(.34,1.45,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}ul,ol{padding:0;margin:0;list-style:none}html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip}
+body{font-family:"Noto Sans TC",Manrope,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-break:strict}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+.wrap{width:min(1760px,calc(100vw - 160px));margin:0 auto}
+header{position:fixed;inset:0 0 auto;width:100%;max-width:100vw;z-index:60;transition:.45s var(--ease)}
+header.scrolled,header.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(30,70,110,.10)}
+header.scrolled .brand,header.scrolled #nav a,header.solid .brand,header.solid #nav a{color:var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:24px 0;transition:.4s}
+header.scrolled .bar,header.solid .bar{padding:14px 0}
+.brand{display:flex;gap:11px;align-items:center;color:#fff;font-weight:500;font-size:20px;letter-spacing:.02em}
+.brand img{width:34px;height:34px;object-fit:contain}
+#nav{display:flex;gap:52px}#nav a{color:#fff;font-weight:500;font-size:18px;position:relative;padding:8px 0}
+#nav a:after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--spring)}
+#nav a:hover:after,#nav a.active:after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;width:44px;height:44px;color:#fff;font-size:26px;z-index:70}header.scrolled .burger,header.solid .burger{color:var(--ink)}
+header:has(#nav.open) .burger,header:has(#nav.open) .brand{color:#fff;position:relative;z-index:70}
+.hero{min-height:104svh;position:relative;display:flex;align-items:center;padding:150px 0 100px;color:#fff;overflow:hidden;background:#9fcbe8}
+.hero .bg{position:absolute;inset:0;overflow:hidden}.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center}
+h1{font-family:"Noto Sans TC",Manrope,sans-serif;font-size:clamp(42px,5.2vw,80px);font-weight:500;letter-spacing:-.015em;line-height:1.28}
+h1.en{font-family:Manrope,"Noto Sans TC",sans-serif;font-weight:500;letter-spacing:-.02em}h1 .word{display:inline-block;white-space:nowrap}h1 .ch{display:inline-block;opacity:0;transform:translateY(34px);animation:rise .9s var(--spring) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero p{margin-top:32px;font-size:clamp(18px,1.4vw,22px);font-weight:600;line-height:1.65;max-width:640px;opacity:0;animation:fadeUp .9s .4s var(--ease) forwards;text-shadow:0 1px 14px rgba(40,90,130,.25)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero .cta{margin-top:40px;opacity:0;animation:fadeUp .9s .55s var(--ease) forwards}
+.hero-img{border-radius:12px;overflow:hidden;aspect-ratio:1.7;box-shadow:0 30px 70px rgba(25,70,110,.28);opacity:0;transform:translateY(50px) scale(.96);animation:pop 1.15s .45s var(--spring) forwards;will-change:transform}
+@keyframes pop{to{opacity:1;transform:none}}
+section{padding:112px 0 22px}
+.pill{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:4px 14px;font-size:15.5px;font-weight:500;line-height:1.45}
+h2{font-size:clamp(34px,2.6vw,50px);margin:18px 0 28px;letter-spacing:-.01em;font-weight:600;line-height:1.3}
+h3{font-size:clamp(26px,2vw,30px);margin:48px 0 18px;font-weight:600}
+.lead{font-size:clamp(17px,1.15vw,22px);line-height:1.6;color:#3d3d47;letter-spacing:-.3px}
+.lead+.lead{margin-top:8px}
+.wide{margin-top:46px;border-radius:12px;overflow:hidden;aspect-ratio:2.05}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:66px 0 10px}
+.stat b{font-size:clamp(44px,3.4vw,66px);font-weight:400;color:var(--blue);display:block;line-height:1.15}
+.stat span{font-weight:600;font-size:20px;display:block;margin-top:8px}
+.center{text-align:center}.center .lead{text-align:left;margin-top:0}
+.slogan{font-family:Manrope,"Noto Sans TC",sans-serif;color:var(--blue);font-size:clamp(26px,2.4vw,36px);font-weight:500;margin:-12px 0 30px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:46px;text-align:center}
+.value{position:relative;border-radius:12px;overflow:hidden;height:clamp(280px,17vw,324px);cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:26px 26px 30px}
+.value img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.85);transition:transform .9s var(--ease),filter .6s}
+.value:hover img,.value.open img,.value:focus-visible img{transform:scale(1.06);filter:grayscale(.1) brightness(.58)}
+.value h4{font-family:Manrope,"Noto Sans TC",sans-serif;position:relative;color:#fff;font-size:clamp(26px,1.9vw,36px);font-weight:500;line-height:1.1;z-index:2;text-shadow:0 1px 10px rgba(255,255,255,.25)}
+.value p{position:relative;z-index:2;color:#fff;line-height:1.65;font-size:15px;text-align:left;max-width:560px;max-height:0;margin-top:0;opacity:0;transform:translateY(16px);overflow:hidden;transition:max-height .65s var(--ease),margin-top .65s var(--ease),opacity .55s var(--ease),transform .55s var(--spring)}
+.value:hover p,.value.open p,.value:focus-visible p{max-height:260px;margin-top:14px;opacity:1;transform:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.cards.two{grid-template-columns:1fr 1fr}.cards.four{grid-template-columns:repeat(4,1fr)}.art-grid.two{grid-template-columns:1fr 1fr}
+.card{background:var(--pale);border-radius:16px;padding:28px;transition:.5s var(--spring)}
+.card:hover{transform:translateY(-8px);background:var(--pale2);box-shadow:0 18px 38px rgba(56,108,150,.16)}
+.card h4{font-size:22px;margin-bottom:14px;color:var(--ink);font-weight:600}.card p,.card li{color:#3d4a55;line-height:1.85}
+.card ul{list-style:none;padding:0;margin:0}.card li{border-top:1px solid rgba(255,255,255,.9);padding:11px 0;text-align:center;font-size:18px;line-height:1.5}
+.card li:first-child{border:0}
+/* Course / semester columns: both columns share head row + content row so
+   heads, card tops and card bottoms stay flush (original site alignment) */
+.sem{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:14px 18px;margin-top:24px}
+.sem.course-sem{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.course-sem>div{align-items:stretch}.course-sem .sub{align-items:stretch}.course-sem>div:first-child .sub{padding-inline:13%}.course-sem .sub>.card{display:flex;flex-direction:column;align-items:stretch;height:100%;text-align:center}.course-sem .sub .card h4{width:100%;margin-inline:auto;text-align:center}.course-sem .sub .card ul{flex:1;width:100%;align-self:stretch;padding:0;margin:0;display:flex;flex-direction:column;justify-content:flex-start}.course-sem .sub .card li{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:49px;padding:11px 8px;text-align:center}.course-sem .head{min-height:56px;gap:0}.course-sem .head .sem-name:after{content:"｜"}
+.sem .sub>.card{padding:24px 14px}
+.sem .sub .card li{font-size:16.5px;letter-spacing:-.01em}.course-sem>div:first-child .sub>.card{padding-inline:6px}
+.course-sem>div:first-child .card li{white-space:nowrap}@media(max-width:1250px){.course-sem>div:first-child .sub{padding-inline:6%}}@media(max-width:1050px){.course-sem>div:first-child .sub{padding-inline:0}}
+.sem>div{display:flex;flex-direction:column;min-width:0}
+@supports(grid-template-rows:subgrid){.sem>div{display:grid;grid-template-rows:subgrid;grid-row:span 2}.sem.sem3{grid-template-rows:auto 1fr auto}.sem.sem3>div{grid-row:span 3}}
+.sem .head{background:var(--blue);color:#fff;text-align:center;font-weight:600;font-size:clamp(18px,1.4vw,22px);line-height:1.35;border-radius:8px;padding:13px;display:flex;align-items:center;justify-content:center}
+.sem .body{background:var(--pale);border-radius:12px;padding:26px 28px;font-size:18px;line-height:1.75;color:#33424e;transition:.5s var(--spring);flex:1}
+.sem>div:hover .body{transform:translateY(-6px);box-shadow:0 18px 38px rgba(56,108,150,.15)}
+.sem .sub{display:grid;grid-template-rows:1fr;gap:14px;flex:1;min-height:0}.sem .sub>.card{min-width:0}
+.sem .body.gray{background:#e6e6e6}.sem .body ul{list-style:none;padding:0;margin:0}.sem .body li{position:relative;padding-left:18px;margin:6px 0}.sem .body li:before{content:"•";position:absolute;left:0}.check-card{padding:36px 40px}.check{text-align:left;list-style:none;padding:0;margin:0;display:grid;gap:20px}.check li{text-align:left}.check li{position:relative;padding-left:42px;font-size:20px;line-height:1.55;color:#5c5c5c}.check li:before{content:"✓";position:absolute;left:0;top:1px;width:26px;height:26px;border:2.5px solid var(--blue);border-radius:50%;color:var(--blue);font-size:15px;font-weight:700;display:grid;place-items:center}
+.more{display:flex;justify-content:flex-end;margin-top:44px}
+.btn{display:inline-flex;align-items:center;gap:24px;background:var(--pale);border-radius:999px;padding:8px 8px 8px 28px;font-weight:600;font-size:20px;transition:.45s var(--spring)}
+.btn i{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;transition:.45s var(--spring);flex:none}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 30px rgba(56,108,150,.2)}
+.btn:hover i{transform:translateX(5px) rotate(-8deg)}
+.btn.light{background:rgba(255,255,255,.92);color:var(--deep)}
+.btn.disabled{opacity:.55;cursor:not-allowed;pointer-events:none;background:#e8edf1;color:#6b7680}
+.btn.disabled i{background:#9fb0bd}
+div.projects{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+.proj{display:flex;gap:26px;align-items:center;background:var(--pale);border-radius:12px;padding:10px 28px 10px 10px;transition:.5s var(--spring)}
+.proj:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(56,108,150,.16);background:var(--pale2)}
+.proj .thumb{width:clamp(130px,9.4vw,180px);aspect-ratio:1.8;border-radius:10px;flex:none;overflow:hidden}
+.proj .thumb img{transition:transform .8s var(--ease)}.proj:hover .thumb img{transform:scale(1.07)}
+.proj h4{font-size:18px;margin-bottom:7px;font-weight:700}.proj p{color:#5a666f;line-height:1.6;font-size:16.5px}
+.rail{display:flex;gap:16px;overflow-x:auto;padding:8px 4vw 26px;margin:0 calc(-4vw + 2px);scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}.rail:active{cursor:grabbing}
+.ev{flex:0 0 min(580px,82vw);scroll-snap-align:start}
+.ev .ph{border-radius:14px;overflow:hidden;aspect-ratio:1.5}.ev img{transition:transform .9s var(--ease)}.ev:hover img{transform:scale(1.06)}
+.ev h4{font-size:18px;font-weight:600;margin:16px 0 4px}.ev time{color:#8a8a8a;font-size:16px}
+/* Event Highlights: original site auto-scrolls slowly to the left, full-bleed */
+.marquee{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding:8px 0 26px}
+/* JS-driven recycle loop (initMarquee): track stays viewport+2 cards wide.
+   The old CSS -50% loop needed a 4116px-wide track on phones, past the
+   iOS compositing layer limit, so the duplicated half never painted and
+   the strip slid into blank. Recycling nodes keeps it seamless forever. */
+.marquee-track{display:flex;gap:16px;width:max-content;will-change:transform}
+.marquee .ev{flex:0 0 min(600px,82vw)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split .ph{border-radius:14px;overflow:hidden;aspect-ratio:1.05}
+.split .btn{margin-top:30px}
+/* Testimonials: centre slide full, neighbours half-visible, smooth slide */
+.carousel{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:10px}
+.car-view{overflow:hidden;padding:6px 0 30px}
+.car-track{display:flex;gap:24px;width:max-content;transition:transform .85s var(--ease);will-change:transform}
+.car-slide{flex:0 0 min(560px,54vw);border-radius:16px;overflow:hidden;aspect-ratio:1.12;box-shadow:0 24px 54px rgba(56,108,150,.16);cursor:pointer}
+.car-slide.on{cursor:default}
+.car-btn{position:absolute;top:calc(50% - 26px);transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--blue2);font-size:20px;display:grid;place-items:center;box-shadow:0 8px 24px rgba(30,70,110,.2);z-index:3;transition:.4s var(--spring)}
+.car-btn:hover{transform:translateY(-50%) scale(1.1)}
+.car-btn.prev{left:3.5vw}.car-btn.next{right:3.5vw}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.dots button{width:10px;height:10px;border-radius:50%;background:var(--pale2);transition:.4s}
+.dots button.on{background:var(--blue);transform:scale(1.3)}
+.faq-layout{display:grid;grid-template-columns:1fr 1.95fr;gap:64px;align-items:start}
+.faq{display:grid;gap:18px}
+.faq-item{background:#fafafa;border:1px solid #efefef;border-radius:12px}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:24px 26px;font-size:clamp(18px,1.35vw,21px);font-weight:500;min-height:44px}
+.faq .plus{flex:none;color:var(--ink);font-size:27px;font-weight:300;line-height:1;transition:.5s var(--spring)}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq .ans{max-height:0;overflow:hidden;transition:max-height .65s var(--ease)}
+.faq .ans p{padding:0 26px 26px;color:#444;line-height:1.85;font-size:17.5px}
+.art-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.art{background:var(--pale);border-radius:16px;overflow:hidden;transition:.5s var(--spring);display:flex;flex-direction:column}
+.art:hover{transform:translateY(-8px);box-shadow:0 18px 38px rgba(56,108,150,.18);background:var(--pale2)}
+.art .ph{aspect-ratio:1.7;overflow:hidden}.art .ph img{transition:transform .8s var(--ease)}.art:hover .ph img{transform:scale(1.07)}
+.art .tx{padding:24px 26px 28px}.art h4{font-size:19px;margin-bottom:10px;line-height:1.5}
+.art p{color:#5a666f;line-height:1.75;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.article{max-width:920px;margin:0 auto}
+.article .hero-img2{border-radius:16px;overflow:hidden;aspect-ratio:1.9;margin:36px 0 44px}
+.article p{font-size:18px;line-height:2;color:#2c343b;margin-bottom:22px}
+.article h3{color:var(--blue2);margin:44px 0 14px}
+.article .inline-img{border-radius:14px;overflow:hidden;margin:34px 0;aspect-ratio:1.8}
+.pager{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:64px;border-top:1px solid #e2eaf2;padding-top:34px}
+.pager a{font-weight:700;color:var(--blue2);font-size:18px;transition:.35s var(--spring)}
+.pager a:hover{transform:translateX(4px);color:var(--blue)}
+.team-group{margin-top:58px}.team-group h3{text-align:center;color:var(--blue);font-size:27px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.member{background:#fff;border-radius:14px;overflow:hidden;transition:.5s var(--spring)}
+.member:hover{transform:translateY(-8px);box-shadow:0 18px 38px rgba(56,108,150,.18)}
+.member .ph{aspect-ratio:.92;overflow:hidden}.member .ph img{transition:transform .8s var(--ease)}.member:hover .ph img{transform:scale(1.06)}
+.member .tx{padding:16px 12px 20px;text-align:center}.member b{font-size:19px;font-weight:500;display:block}
+.member span{color:var(--blue2);font-size:14.5px;font-weight:600}
+.member a.in{display:inline-flex;margin-top:10px;background:var(--blue);color:#fff;border-radius:999px;padding:4px 14px;font-size:13.5px;font-weight:700;transition:.35s var(--spring)}
+.member a.in:hover{transform:scale(1.06);background:var(--blue2)}
+.timeline{margin-top:30px;border-top:1px solid #e2eaf2}
+.tl{display:grid;grid-template-columns:230px 1fr auto;gap:24px;align-items:center;padding:22px 6px;border-bottom:1px solid #e2eaf2;transition:.4s var(--spring)}
+.tl:hover{background:var(--pale);padding-left:16px}
+.tl time{font-weight:700;color:var(--blue);font-size:19px}.tl b{font-size:19px}
+.gal{position:relative;margin-top:26px}
+.gal .rail{padding-top:0}
+.gal .ev{flex-basis:min(520px,80vw)}
+.gal-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.gal-nav button{width:46px;height:46px;border-radius:50%;background:var(--pale);color:var(--blue2);font-size:19px;display:grid;place-items:center;transition:.4s var(--spring)}
+.gal-nav button:hover{background:var(--blue);color:#fff;transform:scale(1.08)}
+/* Footer: original-site layout only — name, slogan, Follow us, contact, copyright */
+.foot{margin:120px 8px 8px;color:#fff;padding:64px 0 56px;background:var(--blue);border-radius:16px}
+
+.foot .wrap{width:auto;margin:0;padding:0 clamp(24px,3.8vw,72px)}
+.foot-logo{display:none;width:232px;height:auto;object-fit:contain;margin-bottom:30px}
+
+.why-card{background:linear-gradient(120deg,#fdfefe,#e7f2ff);border:1px solid #eef4fa;border-radius:20px;padding:30px}
+.why-ic{width:52px;height:52px;border-radius:14px;background:var(--blue);display:grid;place-items:center}
+.why-ic svg{width:27px;height:27px}
+.why-card h4{font-size:27px;margin:24px 0 12px}
+.why-card p{color:#666;font-size:17.5px;line-height:1.7}
+.foot-grid{display:flex;justify-content:space-between;gap:56px;flex-wrap:wrap}
+.foot-main{flex:0 1 820px;min-width:min(520px,100%)}
+.foot-name{font-size:clamp(30px,2vw,38px);font-weight:500;letter-spacing:.01em}
+.foot .slogan2{font-size:22px;font-weight:400;margin-top:14px}
+.foot-rule{height:1px;background:rgba(255,255,255,.35);margin:40px 0 28px}
+.foot b{display:block;font-size:18px;margin-bottom:14px}.foot-contact b{font-size:24px;font-weight:500;margin-bottom:8px}
+.foot .social{display:flex;gap:10px;margin-left:-9px}
+.foot .social a{width:44px;height:44px;display:grid;place-items:center;transition:.4s var(--spring)}
+.foot .social a svg{width:27px;height:27px;fill:#fff}
+.foot .social a:hover{transform:translateY(-4px);opacity:.85}
+.foot-side{flex:none;width:340px}.foot-side h5{font-size:24px;font-weight:500;margin-bottom:8px}.foot-links{display:grid;gap:10px;margin-bottom:44px}.foot-links a{font-size:18px;line-height:1.5}.foot-links a:hover{text-decoration:underline;text-underline-offset:4px}.foot-contact{flex:none}
+.foot-contact a{font-size:18px}
+.foot-contact a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot .copy{margin-top:34px;opacity:.92;font-size:16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.course-sem>div.reveal{transform:none;transition:opacity .6s var(--ease)}.course-sem>div.reveal.in{transform:none}div.projects .reveal,.cards .reveal,.art-grid .reveal,.team-grid .reveal,.values .reveal,.sem .reveal{transform:none;transition-delay:0s}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.page-enter{animation:pageIn .7s var(--ease)}
+/* Keep the shared inner-page hero background still; preserve page entry on foreground and remaining content. */
+.page-enter--static-hero{animation:none}
+.page-enter--static-hero>.hero>.hero-grid,.page-enter--static-hero>:not(.hero){animation:pageIn .7s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* CJK line-breaking: short labels stay intact, headings balance, body text avoids orphan lines */
+.brand,#nav a{white-space:nowrap}
+h2,h3,.slogan,.foot .slogan2,.hero p,.faq .q,.proj h4,.ev h4{text-wrap:balance}
+.pill,.btn,.sem .head,.sem .sub li,.card h4,.proj h4,.ev h4,.stat span{word-break:keep-all}
+.lead,.card p,.sem .body,.proj p,.faq .ans p,.article p,.value p{text-wrap:pretty}
+.nb{display:inline-block}
+@media(max-width:1150px){#nav{gap:28px}}
+@media(min-width:810px) and (max-width:1199px){.value{height:440px;padding:22px 18px 24px}.value h4{font-size:30px}.value p{font-size:14px;line-height:1.6}}
+@media(max-width:809px){.values{grid-template-columns:1fr}.value{height:340px}.foot-side{width:100%}}
+@media(max-width:809px){
+#nav{position:fixed;top:0;left:0;width:100%;height:100dvh;background:rgba(47,93,132,.97);flex-direction:column;align-items:center;justify-content:center;gap:34px;display:none}
+#nav.open{display:flex;animation:fadeUp .45s var(--spring)}#nav a{font-size:26px;color:#fff!important}
+.burger{display:block}
+.hero-grid,.split{grid-template-columns:1fr}.hero{padding-top:120px;min-height:auto}
+.cards,.cards.two,.cards.four,.art-grid,.art-grid.two{grid-template-columns:1fr}div.projects,.sem,.sem.course-sem{grid-template-columns:1fr}
+.sem,.sem.sem3{grid-template-rows:none}.sem>div,.sem.sem3>div{grid-row:auto;display:flex;gap:14px}
+.stats{grid-template-columns:1fr 1fr}.wide{aspect-ratio:1.5}
+.proj .thumb{width:118px}.proj{gap:18px;padding-right:18px}
+.team-grid{grid-template-columns:1fr 1fr}
+.tl{grid-template-columns:1fr;gap:4px}
+.car-btn.prev{left:8px}.car-btn.next{right:8px}
+.value{padding:30px 7%}.value p{font-size:15.5px;line-height:1.75}
+.car-slide{flex-basis:74vw}.car-track{gap:14px}
+.foot{padding:56px 0 44px}.foot-grid{gap:40px}
+section{padding-top:80px}.wrap{width:calc(100vw - 40px)}.faq-layout{grid-template-columns:1fr;gap:8px}.value{height:320px}.card{padding:20px}.card li{font-size:14.5px}.sem .head{font-size:17px;padding:13px 8px}
+.sem .sub{grid-template-columns:1fr!important}.course-sem>div:first-child .sub{padding-inline:0}.course-sem .head{flex-direction:column;gap:2px;min-height:0;padding:14px 12px;line-height:1.45}.course-sem .head .sem-name{display:block;font-size:19px}.course-sem .head .sem-name:after{content:""}.course-sem .head .sem-sub{display:block;font-size:16.5px;font-weight:500}.course-sem .sub>.card{width:min(306px,100%);margin-inline:auto;padding:0;overflow:hidden;border-radius:10px}.course-sem .sub .card h4{background:#386c95;color:#fff;height:42px;margin:0;display:flex;align-items:center;justify-content:center;font-size:18px}.course-sem .sub .card ul{padding:10px 5px}.course-sem .sub .card li{min-height:0;padding:8px;font-size:18px;line-height:1.5}
+}
+@media(hover:none){.card:hover,.sem>div:hover .body,.proj:hover,.art:hover,.member:hover,.btn:hover{transform:none;box-shadow:none}}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto}.reveal,h1 .ch,.hero p,.hero .cta,.hero-img{opacity:1;transform:none}.marquee-track{animation:none!important}}
+/* Mobile fixes from user's phone screenshots (2026-12-13):
+   1) Core-value cards: fixed 320px height clipped the last line of the
+      expanded text. On touch widths show the full text in an auto-height
+      card so nothing is cut off.
+   2) Event marquee must never sit invisible waiting on a reveal trigger.
+   3) Semester head bar and the cards below it share one 306px axis.
+   4) Team photo/text gap tightened on mobile. */
+.marquee{opacity:1!important;transform:none!important}
+@media(hover:none){.marquee:hover .marquee-track{animation-play-state:running}}
+@media(max-width:809px){
+.values{gap:16px}
+.value{height:auto;min-height:380px;justify-content:center;padding:38px 24px}
+.value img{filter:grayscale(.2) brightness(.6)}
+.value p{max-height:none;margin-top:16px;opacity:1;transform:none;font-size:15.5px;line-height:1.75}
+.course-sem>div{gap:14px}
+.course-sem .head{width:min(306px,100%);margin-inline:auto}
+.course-sem .sub{width:min(306px,100%);margin-inline:auto}
+.course-sem .sub>.card{width:100%}
+.split{gap:28px}
+.split .ph{aspect-ratio:1.5}
+.split .btn{margin-top:24px}
+.marquee .ev{flex-basis:min(340px,calc(100vw - 80px))}
+}
+/* Course subpage mobile vs original ntucc.cc/course (measured 2026-12-13):
+   original phone variant sections pad 64px 24px with 32px gaps, section
+   titles 36px, sub-heads (本學年課程亮點 etc.) are 18px bold rich text,
+   body 18px/150%, hero pads 120px 24px 72px. Buttons stay right-aligned
+   (original container is flex-end) but sit 32px below content.
+   Original phone footer variant has NO quick links: name 28, slogan 18,
+   Follow us 24, Contact 24, email/copy 18, padding 60px 20px. */
+@media(max-width:809px){
+body.course .hero{padding:120px 0 72px}
+body.course .hero-grid{gap:32px}
+body.course section{padding:64px 0}
+body.course section .wrap{width:calc(100vw - 48px)}
+body.course h2{font-size:36px;margin:14px 0 0}
+body.course h3{font-size:18px;font-weight:700;margin:32px 0 0;color:#3d3d47}
+body.course .cards{margin-top:32px}
+body.course h3+.cards{margin-top:16px}
+body.course .cards+.sem{margin-top:32px}
+body.course .card p{font-size:18px;line-height:1.6}
+body.course .lead{font-size:18px;line-height:1.6}
+body.course .sem{margin-top:16px}
+body.course .more{margin-top:32px}
+.foot{margin:64px 8px 8px;padding:60px 0;border-radius:10px}
+.foot .wrap{padding:0 20px}
+.foot-grid{flex-direction:column;gap:18px}
+.foot-main{display:contents}
+.foot-name{order:1;font-size:28px}
+.foot .slogan2{order:2;font-size:18px;margin-top:0}
+.foot-rule{order:3;margin:10px 0}
+.foot-main>b{order:4;font-size:24px;font-weight:600;margin-bottom:0}
+.foot .social{order:5}
+.foot-side{order:6;width:100%}
+.foot-side h5,.foot-links{display:none}
+.foot-contact b{font-size:24px;margin-bottom:8px}
+.foot-contact a{font-size:18px}
+.foot .copy{order:7;margin-top:6px;font-size:18px;line-height:1.5}
+/* Core values on phone: original is tap-to-reveal like desktop hover.
+   Default shows image + centred title only; tapping fades the full text
+   in centred inside the card (never pinned to / clipped by the bottom),
+   tapping again collapses it. */
+.value{height:420px;min-height:420px;justify-content:center;padding:28px 24px;background:#2b3540}
+.value img{width:100%;height:100%;object-fit:cover}
+.value p{max-height:0;margin-top:0;opacity:0;transform:translateY(14px);overflow:hidden;font-size:15px;line-height:1.65}
+.value.open p{max-height:300px;margin-top:16px;opacity:1;transform:none}
+.value.open img{filter:grayscale(.1) brightness(.55)}
+}
+@media(hover:none) and (max-width:809px){
+.value:hover p{max-height:0;margin-top:0;opacity:0}
+.value.open:hover p{max-height:300px;margin-top:16px;opacity:1}
+}
+/* Text alignment audit vs original ntucc.cc (2026-12-13), per block —
+   NOT one rule for everything. Original Framer source measured:
+   section titles, semester heads, course-card items, member names =
+   centre; footer links/contact, FAQ, card headings = left; prose
+   paragraphs carry no alignment var (ragged left in the original).
+   User's standard: prose should be justified (both edges flush)
+   while the block itself stays centred where the section is centred.
+   So: centred-context prose = justify + last line centred + block
+   centred; left-context prose = justify + last line left. Short
+   excerpts, checklists, hero display text stay left (justify would
+   stretch them); titles/items stay centred as measured. */
+/* centred context: core-values intro + expanded value text */
+.center .lead{text-align:justify;text-align-last:center;text-justify:none;margin-inline:auto}
+.value p{width:100%;margin-inline:auto;text-align:justify;text-align-last:center;text-justify:none}
+/* semester project paragraphs sit under a centred head bar */
+.sem .body{text-align:justify;text-align-last:center;text-justify:none}
+.sem .body li{text-align:justify;text-align-last:left;text-justify:none}
+/* left context prose: founding, team, course highlights/abilities,
+   learning focus, why-cards, FAQ answers, inner-page leads/articles */
+.lead,.card p,.why-card p,.faq .ans p,.article p{text-align:justify;text-align-last:left;text-justify:none}
+/* ===== Typography audit vs original ntucc.cc (2026-12-13) =====
+   Measured from the original Framer source, every page/block:
+   - Chinese + body text: "Noto Sans TC" only (Latin/digits inside
+     Chinese text use Noto's own Latin glyphs, as on the original).
+   - Georgia (serif): home hero headline, core-values slogan +
+     Navigation/Empowerment/Adaptability titles, statistics numbers,
+     footer slogan. Georgia is a system font (Apple/Windows); the
+     serif fallback covers Android, which has no Georgia.
+   - Manrope: footer name / Follow us / Contact us / copyright,
+     FAQ heading + questions + answers. Manrope has no CJK glyphs,
+     so Chinese in those blocks falls back to the system CJK font,
+     exactly as on the original.
+   - Satoshi (Fontshare, free licence): course Learning Focus cards,
+     recruit why-cards. Inter: recruit checklist / timeline / flow.
+     Geist: home event-card titles + dates. Same CJK fallback note.
+   Sizes below are the original's fixed desktop values, fluidly
+   capped so phone widths land on the original phone variants. */
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.brand{letter-spacing:0}
+#nav a{line-height:1;letter-spacing:-0.1px}
+h1{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:clamp(40px,5.56vw,80px);font-weight:600;letter-spacing:-1px;line-height:1.2}
+h1.en{font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,4.03vw,58px);font-weight:400;letter-spacing:-1px;line-height:1.2}
+.hero p{font-size:clamp(18px,1.53vw,22px);line-height:1.5;letter-spacing:-0.3px}
+.pill{font-size:16px;line-height:1;letter-spacing:0.5px}
+h2{font-size:clamp(36px,3.47vw,50px);line-height:1.1;letter-spacing:-0.8px}
+body.home #faqs h2{font-family:Manrope,sans-serif;font-weight:500}
+body.activities h2{font-size:36px;font-weight:400;line-height:1;letter-spacing:-0.03em}
+h3{font-size:30px;line-height:1.1;letter-spacing:-0.8px}
+body.course h3{font-size:22px;font-weight:400;line-height:1.5;letter-spacing:-0.3px}
+body.recruit h3{font-family:Inter,sans-serif;font-size:20px;font-weight:700;line-height:1.5;letter-spacing:0}
+.team-group h3{font-size:22px;font-weight:400;line-height:1.5;letter-spacing:-0.3px}
+.lead{font-size:clamp(20px,1.53vw,22px);line-height:1.5;letter-spacing:-0.3px}
+body.activities .lead{font-size:20px;letter-spacing:-0.01em}
+body.resources .lead{font-size:20px;letter-spacing:-0.03em}
+.stat b{font-family:Georgia,"Times New Roman",serif;font-size:72px;font-weight:400;line-height:1;letter-spacing:-0.8px}
+.stat span{line-height:1.5;letter-spacing:-0.2px}
+.slogan{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,2.5vw,36px);font-weight:400;line-height:1.1;letter-spacing:-0.8px}
+.value h4{font-family:Georgia,"Times New Roman",serif;font-size:36px;font-weight:400;line-height:1;letter-spacing:0}
+.sem .head{font-size:22px;font-weight:700}
+.card h4{font-size:22px;font-weight:700}
+.card p{font-size:18px;line-height:1.6;letter-spacing:-0.02em}
+.card.satoshi h4,.why-card h4{font-family:Satoshi,sans-serif;font-size:26px;font-weight:500;line-height:1.25;letter-spacing:-0.03em}
+.card.satoshi p,.why-card p{font-family:Satoshi,sans-serif;font-size:18px;font-weight:500;line-height:1.5;letter-spacing:-0.03em}
+body.recruit .card:not(.why-card) h4,body.recruit .card:not(.why-card) p{font-family:Inter,sans-serif;font-size:20px;font-weight:700;line-height:1.5;letter-spacing:0}
+.sem .sub .card li{font-size:18px;letter-spacing:0}
+body.course .course-sem>div:last-child .sub .card li{font-size:15px}
+.sem .body{line-height:1.6;letter-spacing:-0.02em}
+.btn{line-height:1.3;letter-spacing:0}
+.proj h4{font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-0.02em}
+.proj p{font-size:16px;line-height:1.5;letter-spacing:-0.02em}
+.ev h4{font-family:Geist,sans-serif;line-height:1.3}
+.ev time{font-family:Geist,sans-serif;font-weight:300;line-height:1.3}
+.faq button{font-family:Manrope,sans-serif;font-size:22px;line-height:1.4;letter-spacing:-0.2px}
+.faq .ans p{font-family:Manrope,sans-serif;font-size:18px;line-height:1.5;letter-spacing:-0.1px;color:#3d3d47}
+.art h4{line-height:1.4;letter-spacing:-0.02em}
+.art p{letter-spacing:-0.02em}
+.article h2{font-size:clamp(30px,2.78vw,40px);line-height:1.1;letter-spacing:-0.04em}
+.article h3{font-size:20px;font-weight:700;line-height:1.4;letter-spacing:-0.04em}
+.article p{font-size:16px;line-height:1.6;letter-spacing:-0.02em;color:#666}
+.member b{font-size:18px;line-height:1.4;letter-spacing:-0.02em}
+.member span{font-size:16px;line-height:1.4;letter-spacing:-0.02em}
+.check li{font-family:Inter,sans-serif;font-weight:500;line-height:1.5;letter-spacing:-0.03em}
+.tl time,.tl b{font-family:Inter,sans-serif;font-size:20px;font-weight:500;line-height:1.5;letter-spacing:-0.03em}
+.foot-name{font-family:Manrope,sans-serif;font-size:clamp(28px,2.5vw,36px);line-height:1.1;letter-spacing:-0.8px}
+.foot .slogan2{font-family:Georgia,"Times New Roman",serif;line-height:1.5;letter-spacing:-0.3px}
+.foot-main>b{font-family:Manrope,sans-serif;font-weight:600;line-height:1.3;letter-spacing:-0.1px}
+.foot .copy{font-family:Manrope,sans-serif;font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-0.1px}
+.foot-side h5,.foot-contact b{line-height:1.1;letter-spacing:-0.4px}
+.foot-links a,.foot-contact a{line-height:1.5;letter-spacing:-0.1px}
+@media(max-width:809px){
+h3{font-size:28px}
+body.course h3{font-size:18px}
+body.activities .lead,body.resources .lead{font-size:18px}
+.stat b{font-size:clamp(48px,16vw,72px)}
+.sem .head{font-size:18px}
+.course-sem .head .sem-name{font-size:18px}
+.course-sem .sub .card h4{font-size:18px}
+body.course .course-sem>div:last-child .sub .card li{font-size:18px}
+.faq button{font-size:16px}
+.foot-contact b{font-family:Manrope,sans-serif;font-weight:600;letter-spacing:-0.1px}
+.foot .copy{font-size:18px}
+}
+
+/* ===== Mobile homepage vs original ntucc.cc phone screenshots (2026-12-13) =====
+   19 phone screenshots are the absolute standard; phone logic differs from
+   desktop and is NOT inferred from it. Screenshot device 414 CSS px wide,
+   home content inset 40px each side. Desktop rules above stay untouched. */
+.m-br{display:none}.lbl-m{display:none}.hero-cta-m{display:none!important}
+.hl-num{display:none}
+@media(max-width:809px){
+.m-br{display:block}.lbl-m{display:inline}.lbl-d{display:none}
+.hero-cta-m{display:inline-flex!important}
+/* floating translucent nav pill: logo + NTU Net Impact 臺大社會創新社 + hamburger */
+header{padding:14px 16px 0}
+header.scrolled,header.solid{background:transparent;backdrop-filter:none;box-shadow:none}
+.bar,header.scrolled .bar,header.solid .bar{padding:11px 18px;background:rgba(255,255,255,.30);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px}
+header.scrolled .bar,header.solid .bar{background:rgba(255,255,255,.94);box-shadow:0 8px 28px rgba(30,70,110,.14)}
+.bar{position:relative}.brand{display:contents;font-size:17px}.brand img{width:29px;height:29px}
+.brand-name{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.burger{width:44px;height:40px}
+.burger span{display:block;width:34px;height:2px;background:currentColor;margin:7px auto;border-radius:2px}
+body.home .wrap{width:calc(100vw - 80px)}
+.btn.plain{padding:16px 28px;font-size:20px;gap:20px;background:#fff;color:var(--ink)}
+.btn.plain i{width:auto;height:auto;background:none;color:inherit;font-size:20px}
+/* every home section: badge + title centred, prose left/justified */
+body.home section{padding:76px 0 6px}
+body.home .sechead{text-align:center}
+body.home h2{font-size:36px;line-height:1.3;margin:14px 0 38px}
+body.home .pill{font-size:16px;padding:6px 16px}
+body.home .lead{font-size:20px;line-height:1.62}
+body.home .lead+.lead{margin-top:0}
+body.home .center-h{text-align:center;font-size:28px;font-weight:700;margin:6px 0 30px;letter-spacing:0}
+body.home .hl-num{display:block;padding-left:1.35em;text-indent:-1.35em;margin-bottom:20px}
+body.home .hl-cards{display:none}
+/* mission photo + stats: photo above, numbers left single column */
+body.home .wide{margin-top:46px;aspect-ratio:1.95}
+body.home .stats{grid-template-columns:1fr;gap:46px;padding:58px 0 4px}
+body.home .stat b{font-size:72px}
+body.home .stat span{font-size:20px;font-weight:600;margin-top:10px}
+/* core values: B/W photo, Georgia title centred low; tap -> dark mask,
+   title rises, justified text with centred last line */
+body.home .slogan{font-size:31px;line-height:1.32;margin:-16px 0 30px}
+body.home .center .lead{margin-bottom:42px;text-align:left;text-align-last:left}
+body.home .hl-num{text-align:left;text-align-last:left}
+.values{gap:12px;margin-top:0}
+.value{height:auto;min-height:206px;justify-content:flex-end;padding:24px 22px;border-radius:12px}
+.value img{filter:grayscale(1) brightness(.92)}
+.value h4{font-size:36px}
+.value p{font-size:15px;line-height:1.68}
+.value.open img{filter:grayscale(.15) brightness(.42)}
+.value.open p{max-height:320px;margin-top:16px}
+/* curriculum: semester head bar WIDER than the centred sub-cards (original) */
+body.home .course-sem{margin-top:42px;gap:34px}
+.course-sem>div{gap:14px}
+.course-sem .head{width:100%;margin-inline:0;border-radius:10px;padding:16px 12px;background:var(--deep)}
+.course-sem .head .sem-name{font-size:20px;font-weight:700}
+.course-sem .head .sem-sub{font-size:17px;font-weight:600;opacity:.92}
+.course-sem .sub{width:min(308px,calc(100% - 26px));margin-inline:auto;gap:14px}
+.course-sem .sub>.card{width:100%;border-radius:12px}
+.course-sem .sub .card h4{height:45px;font-size:20px;font-weight:700}
+.course-sem .sub .card ul{padding:8px 16px}
+.course-sem .sub .card li{font-size:18px;padding:13px 4px;line-height:1.5}
+body.home .course-sem>div:last-child .sub .card li{font-size:16px;line-height:1.5}
+/* project plan: head + pale body full content width, text justified, last line left */
+body.home .sem:not(.course-sem){margin-top:34px;gap:16px}
+body.home .sem:not(.course-sem) .head{font-size:20px;font-weight:700;padding:15px 12px;border-radius:10px}
+body.home .sem .body{padding:26px 22px;font-size:18px;line-height:1.68;text-align-last:left}
+/* buttons centred on home (course page keeps its measured right align) */
+body.home .more{justify-content:center;margin-top:38px}
+body.home .btn:not(.plain){font-size:21px;padding:7px 7px 7px 30px;gap:26px}
+body.home .btn:not(.plain) i{width:43px;height:43px}
+/* projects: single-column pale cards, no thumbnail, title/excerpt left */
+div.projects{gap:16px;margin-top:0}
+.proj{display:block;padding:24px 22px;border-radius:12px}
+.proj .thumb{display:none}
+.proj h4{font-size:18px;font-weight:700;margin-bottom:5px}
+.proj p{font-size:18px;line-height:1.55;color:#6a737b}
+/* events: static stack photo + title + date, NOT a marquee */
+.marquee{width:auto;margin-left:0;overflow:visible;padding:0}
+.marquee-track{flex-direction:column;gap:32px;width:auto;transform:none!important}
+.marquee .ev{flex:none;width:100%}
+.marquee .ev[aria-hidden="true"]{display:none}
+.ev .ph{aspect-ratio:1.5;border-radius:12px}
+.ev h4{font-size:19px;font-weight:600;margin:15px 0 3px}
+.ev time{font-size:17px}
+/* team: photo above, text below, button centred */
+body.home .split{gap:38px}
+body.home .split .ph{aspect-ratio:1.18;border-radius:12px}
+body.home .split>div:last-child{text-align:center}
+body.home .split .lead{text-align:justify;text-align-last:left}
+body.home .split .btn{margin-top:38px}
+/* testimonials: centre card, slivers either side, blue arrows on card edges */
+.car-slide{flex-basis:min(282px,74vw);aspect-ratio:1.02;border-radius:18px}
+.car-track{gap:36px}
+.car-btn{font-size:0}.car-btn:after{content:"←";font-size:21px;line-height:1}
+.car-view{padding:4px 0 10px}
+.car-btn{width:43px;height:43px;background:var(--blue);color:#fff;font-size:23px;box-shadow:none}
+.car-btn.prev{left:calc(50% - min(141px,37vw) - 16px)}.car-btn.next{right:calc(50% - min(141px,37vw) - 16px)}
+.dots{display:none}
+/* FAQ: centred head above stacked cards */
+body.home .faq-layout{gap:0}
+.faq{gap:16px}
+.faq button{padding:23px 22px;font-size:18px;line-height:1.5}
+.faq .plus{font-size:26px}
+.faq .ans p{padding:0 22px 24px;font-size:17px}
+/* footer: logo, name, slogan, Follow us + 4 icons, Contact us, email, copy; no quick links */
+.foot{margin:78px 0 0;padding:52px 0 58px;border-radius:16px 16px 0 0}
+.foot .wrap{padding:0 22px}
+.foot-logo{display:block;order:0;width:148px;margin-bottom:26px}
+.foot-name{font-size:29px}
+.foot .slogan2{font-size:19px}
+.foot-rule{margin:16px 0 8px}
+.foot-main>b{font-size:25px}
+.foot .social{gap:16px;margin:2px 0 10px}
+.foot .social a{width:36px;height:36px}
+.foot .social a svg{width:31px;height:31px}
+.foot-contact b{font-size:25px;margin-bottom:14px}
+.foot-contact a{font-size:19px}
+.foot .copy{font-size:18px;color:rgba(255,255,255,.78);margin-top:22px;line-height:1.55}
+}
+
+/* ===== Final full-site audit fixes (2026-12-13) =====
+   Checked at 390px phone width (home + 6 inner pages, scrolled
+   screen by screen) and desktop, against the 19 original phone
+   screenshots and every earlier blind spot. */
+/* reveal: trigger well before entering view, finish fast, no
+   stagger delay on phones, so no block ever sits blank/faded */
+.reveal{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.page-enter,.page-enter--static-hero>.hero>.hero-grid,.page-enter--static-hero>:not(.hero){animation-duration:.45s}
+section[id]{scroll-margin-top:92px}
+.hero p{animation-delay:.18s}.hero .cta{animation-delay:.3s}.hero-img{animation-delay:.22s}
+h1 .ch{animation-duration:.75s}
+/* short/list-like card text stays left: justify + inter-character
+   stretched Latin words (Buddy Group, Top-Down Minded) apart.
+   Long highlight prose keeps justified edges. */
+.card p,.why-card p{text-align:left;text-align-last:left}
+.hl-cards .card p,.hl-card p{text-align:justify;text-align-last:left;text-justify:none}
+/* footer quick links / contact use Manrope like the rest of footer */
+.foot-side h5,.foot-links a,.foot-contact a{font-family:Manrope,sans-serif}
+@media(max-width:809px){
+.d1,.d2,.d3{transition-delay:0s}
+section[id]{scroll-margin-top:84px}
+/* open menu is a true full-screen overlay: the bar's backdrop
+   filter was acting as containing block for the fixed nav */
+header:has(#nav.open) .bar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+header:has(#nav.open){padding:0}header:has(#nav.open) .bar{width:100%;border-radius:0;transition:none}
+#nav{inset:0;width:100%;height:100dvh;background:#2f5d84}
+.brand-name{z-index:71}.brand img{position:relative;z-index:71}
+/* testimonial arrows: one left arrow each side, as original
+   (the ‹/› glyph was stacking with the ← pseudo-element) */
+.car-btn{font-size:0}
+/* recruit: checklist card padding, timeline button not stretched,
+   stat labels fit their columns */
+.check-card{padding:24px 20px}
+.tl .btn{justify-self:start}
+body.recruit .stat span{font-size:17px;white-space:nowrap}
+}
+/* Letter-spacing + core-values fixed frame (2026-12-13, user report).
+   Measured from the original phone screenshots (414 CSS px wide):
+   - Mission prose: 20px, line pitch 30px (line-height 1.5), character
+     pitch 19.7px (letter-spacing -0.3px), ragged right edge. The wide
+     character gaps in the replica came from text-justify:inter-character
+     stretching every character to fill each line (inter-word instead
+     stretched the spaces around Latin words); all prose now uses
+     text-justify:none, so character spacing stays at the measured value in
+     every block (lead, value text, semester body, FAQ, article,
+     highlight cards), not just the mission paragraph.
+   - Core-values intro + curriculum highlights prose: 22px, pitch 33px.
+   - Value cards: 334x200px, 10px gap, SAME height open or closed;
+     expanded text 14px/1.5 (21px pitch), title 36px, title+text block
+     centred in the frame; closed title sits low. The photo never
+     scales up, on tap or on desktop hover. */
+.value img{transition:filter .6s var(--ease)}
+.value:hover img,.value.open img,.value:focus-visible img{transform:none}
+.value p{letter-spacing:-0.2px}
+@media(max-width:809px){
+body.home .lead{line-height:1.5}
+body.home #mission .lead{font-size:20px;letter-spacing:-0.3px;line-height:1.5}
+body.home .center .lead,body.home .hl-num{font-size:22px;letter-spacing:-0.3px;line-height:1.5}
+.values{gap:10px}
+.value{--vh:200px;height:var(--vh);min-height:var(--vh);justify-content:center;padding:0 24px}
+.value h4{transform:translateY(calc((var(--vh) - 98px)/2));transition:transform .65s var(--ease)}
+.value.open h4{transform:none}
+.value p{font-size:14px;line-height:1.5}
+.value.open p{max-height:170px;margin-top:12px}
+}
+@media(max-width:400px){.value{--vh:224px}}
+@media(max-width:360px){.value{--vh:248px}}
+@media(hover:none) and (max-width:809px){
+.value:hover h4{transform:translateY(calc((var(--vh) - 98px)/2))}
+.value.open:hover h4{transform:none}
+.value.open:hover p{max-height:170px;margin-top:12px}
+.value:hover img{filter:grayscale(1) brightness(.92)}
+.value.open:hover img{filter:grayscale(.15) brightness(.42)}
+}
+
+/* ===== Vertical-alignment audit (2026-12-13, user report) =====
+   Blind spot: icon/button vertical centring was never checked as
+   its own axis. Root causes found site-wide:
+   1) Testimonial circle: top:calc(50% - 26px) centred it on the
+      whole carousel box, not the card. Desktop was 1px low; on
+      phones (dots hidden, view padding 4/10) it sat 23px ABOVE
+      the card centre. Now top is derived from the card itself:
+      (carousel height - non-card extra)/2 + card top offset.
+   2) Arrows/checks/plus were text glyphs (‹ › ← → ↓ ✓ + ↗):
+      grid/flex centres the line box, but the glyph's optical
+      centre sits low in it, and on phones the hidden ‹ text node
+      plus the ← pseudo-element formed two grid rows pushing the
+      arrow down. All are now inline SVG whose bounding box is
+      centred in the viewBox, so place-items:center is exact.
+   3) UA button padding (1px 6px) was never reset, offsetting
+      grid content inside every round button.
+   Also fixed: burger lines (margin stack sat 2px high), phone
+   brand name (only horizontally centred), checklist circle
+   (1.5px high vs first line), LinkedIn pill (no align-items),
+   badge pill (inline-block baseline), dots, footer/why SVG
+   baseline strut. Checked and already centred: nav links,
+   semester heads, course-card heads, project rows, timeline
+   rows, split/team rows, pager text chevrons (baseline-aligned
+   with their titles, as typeset text). */
+button{padding:0}
+/* testimonial circle centred on the card, arrow centred in circle */
+.carousel{--car-top:6px;--car-extra:66px}
+.car-btn{top:calc((100% - var(--car-extra))/2 + var(--car-top));line-height:0}
+.car-btn svg{width:22px;height:22px;display:block}
+.car-btn .ic-arrow{display:none}
+/* pill buttons: text and circle share one centre line */
+.btn i{line-height:0}
+.btn i svg{width:19px;height:19px;display:block}
+.btn.plain i svg{width:20px;height:20px}
+.btn.disabled i svg{width:17px;height:17px}
+/* gallery round buttons */
+.gal-nav button{line-height:0}
+.gal-nav button svg{width:20px;height:20px;display:block}
+/* FAQ plus: fixed square, SVG centred, rotates about its centre */
+.faq .plus{display:grid;place-items:center;width:28px;height:28px;line-height:0}
+.faq .plus svg{width:20px;height:20px;display:block}
+/* checklist: circle centred on first text line, check centred in it */
+.check li:before{content:"";top:calc((1.55em - 26px)/2);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23386c95' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.25l4.5 4.5L19 7.25'/%3E%3C/svg%3E") no-repeat center/15px 15px}
+/* badge pill: flex centre instead of baseline in a padded box */
+.pill{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+/* LinkedIn pill: label + arrow on one centre line */
+.member a.in{align-items:center;gap:5px;line-height:1.5}
+.member a.in svg{width:12px;height:12px;display:block;flex:none}
+/* dots + icon boxes: no UA padding / baseline strut */
+.dots{align-items:center}
+.foot .social{align-items:center}
+.foot .social a svg,.why-ic svg{display:block}
+#nav{align-items:center}
+@media(max-width:809px){
+/* phone carousel: card top offset 4px, non-card extra 14px */
+.carousel{--car-top:4px;--car-extra:14px}
+.car-btn{font-size:0}
+.car-btn:after{content:none}
+.car-btn .ic-chev{display:none}
+.car-btn .ic-arrow{display:block;width:21px;height:21px}
+/* burger: three lines as a centred flex stack, not margin stack */
+.burger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.burger span{margin:0;flex:none}
+/* phone brand name: centred on both axes of the nav pill */
+.brand-name{top:50%;transform:translate(-50%,-50%)}
+}
+/* ===== Design-detail inventory vs original ntucc.cc (2026-12-13) =====
+   Measured from the original Framer source (HTML/CSS/JS chunks), not
+   eyeballed. Blind spots found & fixed here:
+   - Radius: original is 10px on every card/image/head/footer bg,
+     16px badge, 50px button. Replica had 12/14/16/18/20px mixed.
+   - Shadow: original has NO box-shadow anywhere (only hero text
+     shadow 0 1px 20px rgba(0,0,0,.2)). Replica shadowed everything.
+   - Hover: original cards/images do not lift or zoom (only mission
+     image scale 1.01, value-card variant, button fill expand, nav
+     fade). Replica lifted/scaled every card.
+   - Button: padding 9px 12px 11px 26px, gap 30, circle 40, radius
+     50, Dark bg rgba(0,124,247,.1) + blur(10px), Light bg
+     rgba(255,255,255,.3) + blur(10px), spring bounce .2 / .4s.
+   - Badge: padding 5px 12px 6px, radius 16.
+   - Nav: logo 30, item padding 10, gap 30, top padding 20, content
+     inset 80 / max 1280 (page 1440); header is NOT sticky on the
+     original (scrolls away, no scrolled background/shadow).
+   - Phone menu: rgba(16,16,20,.6) + blur(10px), items left-aligned
+     padding 130px 50px 40px gap 20 (was solid blue, centred).
+   - Marquee (JS): speed 80px/s, hoverFactor 1 = no hover pause.
+   - Carousel (JS): autoPlay off, progress dots off, arrows 34px
+     blue (radius 40), neighbour effect scale .85 / opacity .5 /
+     rotateY 5deg / perspective 1200, spring stiffness 200.
+     (rotateY/perspective later removed: user reported the tilted
+     trapezoid neighbours as 歪掉 vs the original screenshots;
+     scale/opacity kept on desktop, neither on phones.)
+   - FAQ: border rgba(0,0,0,.06), row padding 20px, answer bottom
+     30px, plus 24px, spring bounce 0 / .6s.
+   - Footer: padding 60px 80px, divider rgba(208,209,219,.1),
+     social icons 30px gap 10, bg radius 10.
+   - Value card desktop height 200 (was ~324); project thumb
+     180x100 gap 30 padding 10; mission image aspect 2.03.
+   - Reveal: y 40, tween .6 ease [.44,0,.56,1], stagger .075.
+   - Breakpoint: phone <=809 (was 900), tablet 810-1439, desktop
+     >=1440. Scroll margin 75. Images lazy + async, pale placeholder.
+   Kept deliberately: hero text delays shorter than original
+   (1s/2.4s read as blank, user report), no Lenis wheel hijack,
+   visible focus outline, text-selection default (same as original). */
+:root{--spring:cubic-bezier(.34,1.3,.64,1);--ease:cubic-bezier(.44,0,.56,1)}
+.wrap{width:min(1280px,calc(100vw - 160px))}
+header{position:absolute}
+header.scrolled,header.solid{background:transparent;backdrop-filter:none;box-shadow:none}
+header.scrolled .brand,header.scrolled #nav a{color:#fff}
+header.solid .brand,header.solid #nav a,header.solid .burger{color:var(--ink)}
+header.scrolled .burger{color:#fff}
+.bar,header.scrolled .bar,header.solid .bar{padding:20px 0}
+.brand img{width:30px;height:30px}
+#nav{gap:30px}#nav a{padding:10px;transition:opacity .35s var(--ease)}
+#nav a:after{display:none}
+#nav a:hover{opacity:.65}#nav a.active{opacity:1}
+.hero{min-height:100svh}
+.hero p{text-shadow:0 1px 20px rgba(0,0,0,.2)}
+h1 .ch{transform:translateY(10px);animation-duration:.6s}
+.hero-img,.wide,.value,.card,.sem .head,.sem .body,.proj,.proj .thumb,.ev .ph,.split .ph,.car-slide,.faq-item,.art,.article .hero-img2,.article .inline-img,.member,.why-card,.foot{border-radius:10px}
+.hero-img,.card,.proj,.art,.member,.car-slide,.car-btn,.btn,.sem .body{box-shadow:none}
+.card:hover,.proj:hover,.art:hover,.member:hover,.sem>div:hover .body{transform:none;box-shadow:none;background:var(--pale)}
+.proj:hover{background:var(--pale)}
+.art:hover .ph img,.member:hover .ph img,.proj:hover .thumb img,.ev:hover img{transform:none}
+.wide{aspect-ratio:2.03;cursor:pointer}
+.wide img{transition:transform .45s var(--spring)}
+.wide:hover img{transform:scale(1.01)}
+.pill{padding:5px 12px 6px;border-radius:16px}
+.btn{gap:30px;padding:9px 12px 11px 26px;border-radius:50px;background:rgba(0,124,247,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .4s var(--spring),color .4s var(--spring)}
+.btn i{width:40px;height:40px}
+.btn i svg{width:20px;height:20px}
+.btn:hover{transform:none;box-shadow:none;background:var(--blue);color:#fff}
+.btn:hover i{transform:none;background:#fff;color:var(--blue)}
+.btn.light{background:rgba(255,255,255,.3);color:#5e5e5e;text-shadow:0 1px 5px rgba(0,0,0,.15)}
+.btn.light i{background:#fff;color:var(--ink)}
+.btn.light:hover{background:#fff;color:var(--ink)}
+.btn.light:hover i{background:var(--blue);color:#fff}
+.value{height:200px;padding:20px}
+.value p{font-size:14px;line-height:1.5}
+.carousel{--car-extra:36px}
+@media(min-width:810px) and (max-width:1199px){.value{height:200px;padding:20px}
+.value p{font-size:14px;line-height:1.5}
+.carousel{--car-extra:36px}}
+.proj{gap:30px;padding:10px}
+.proj .thumb{width:180px;aspect-ratio:1.8}
+.marquee{cursor:grab}
+/* Neighbours shrink/fade symmetrically only. The rotateY(±5deg) +
+   perspective added in the inventory round made both neighbour cards
+   trapezoids with slanted top/bottom edges — the "歪掉" the user
+   reported, and not what the original screenshots show. Removed;
+   scale/opacity stay, they are symmetric about the card centre. */
+.car-slide{flex-basis:min(540px,54vw);aspect-ratio:1;opacity:.5;transform:scale(.85);transition:transform .6s var(--ease),opacity .6s var(--ease)}
+.car-slide.on{opacity:1;transform:none}
+.car-track{transition:transform .65s var(--ease)}
+.car-btn{width:34px;height:34px;background:var(--blue);color:#fff;box-shadow:none;transition:opacity .35s var(--ease)}
+.car-btn:hover{transform:translateY(-50%);opacity:.85}
+.car-btn svg{width:18px;height:18px}
+.dots{display:none}
+.faq-item{border-color:rgba(0,0,0,.06)}
+.faq button{padding:20px 25px}
+.faq .ans{transition:max-height .6s var(--ease)}
+.faq .ans p{padding:0 25px 30px}
+.faq .plus{width:24px;height:24px;transition:transform .6s var(--ease)}
+.faq .plus svg{width:24px;height:24px}
+.why-card{background:var(--pale);border:0}
+.why-ic{border-radius:10px}
+.timeline,.pager{border-color:rgba(0,0,0,.06)}
+.tl{border-bottom-color:rgba(0,0,0,.06)}
+.tl:hover{background:transparent;padding-left:6px}
+.pager a:hover{transform:none}
+.member a.in:hover{transform:none}
+.foot{padding:60px 0}
+.foot .wrap{padding:0 80px;max-width:1440px;margin:0 auto}
+.foot-rule{background:rgba(208,209,219,.1)}
+.foot .social a svg{width:30px;height:30px}
+.foot .social a:hover{transform:none;opacity:.7}
+.reveal{transform:translateY(40px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.d1{transition-delay:.075s}.d2{transition-delay:.15s}.d3{transition-delay:.225s}
+section[id]{scroll-margin-top:75px}
+.ph,.thumb,.wide,.hero-img,.value,.car-slide{background:#e7f2ff}
+.article a{color:#0099ff;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(min-width:810px){.cards,.art-grid,.team-grid{gap:10px}div.projects{gap:16px}}
+@media(max-width:1150px){#nav{gap:14px}#nav a{font-size:16px;padding:8px 4px}}
+@media(max-width:809px){
+header{padding:30px 0 0}
+header .bar{width:calc(100vw - 60px)}
+.bar,header.scrolled .bar,header.solid .bar{padding:15px 20px;border-radius:10px;background:rgba(255,255,255,.30);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header.scrolled .bar,header.solid .bar{background:rgba(255,255,255,.30);box-shadow:none}
+#nav{background:rgba(16,16,20,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:flex-start;justify-content:flex-start;padding:130px 50px 40px;gap:20px}
+#nav.open{animation:menuIn .45s var(--ease)}
+#nav a{font-size:20px;padding:10px 0}
+@keyframes menuIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.value,.proj,.ev .ph,.split .ph,.course-sem .sub>.card{border-radius:10px}
+.car-slide{flex-basis:min(282px,74vw);aspect-ratio:1.02;border-radius:10px}
+/* phone: neighbours keep full size/opacity so an equal sliver shows
+   on both sides (scale(.85) would pull the sliver off-screen: centre
+   card edge 54px - gap 36px - shrink inset 21px < 0). Also restore
+   the arrow-centring vars the inventory round's unconditional
+   --car-extra:36px overrode (phone view padding is 4px + 10px, so
+   extra is 14px; 36px put the circles ~11px above card centre). */
+.carousel{--car-top:4px;--car-extra:14px}
+.car-slide,.car-slide.before,.car-slide.after{transform:none;opacity:1}
+.car-btn{width:43px;height:43px}
+.foot{margin:78px 8px 8px;border-radius:10px;padding:60px 0}
+.foot .wrap{padding:0 20px}
+.d1,.d2,.d3{transition-delay:0s}
+section[id]{scroll-margin-top:84px}
+.btn.plain{background:#fff;color:var(--ink);text-shadow:none}
+.faq button{padding:23px 22px}
+.faq .ans p{padding:0 22px 24px}
+.value p{font-size:14px}
+}
+</style>
+<style>@media(min-width:810px){.value{height:324px;min-height:324px;justify-content:center}.value h4{transform:translateY(110px);transition:transform .65s}.value:hover h4,.value.open h4,.value:focus-visible h4{transform:none}}.hero h1.en{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4.2vw,64px);line-height:1.15;letter-spacing:0}body.home .stat b{font-size:clamp(44px,13vw,72px)}/*footer-mobile-11-17*/.foot .social a{display:inline-flex;align-items:center;justify-content:center}.foot .social a svg{display:block;width:36px;height:36px}@media(max-width:809px){.foot{width:100%;max-width:none;margin:0;padding:63px 20px 60px;background:#386C95;border-radius:10px;box-sizing:border-box;overflow:hidden}.foot .wrap,.foot .foot-grid{width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box}.foot .foot-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.foot .foot-main,.foot .foot-side{display:contents}.foot .foot-logo{order:0;display:block;width:140px;height:auto;object-fit:contain;margin:0 0 40px;padding:0}.foot .foot-name{order:1;margin:0 0 12px;padding:0;color:#fff;font-family:"Noto Sans TC",sans-serif;font-size:27px;font-weight:700;line-height:32px;text-align:left}.foot .slogan2{order:2;margin:0 0 27px;padding:0;color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:24px;text-align:left}.foot .foot-rule{order:3;width:100%;height:1px;margin:0 0 34px;padding:0;border:0;background:rgba(255,255,255,.35)}.foot .foot-main>b{order:4;margin:0 0 21px;padding:0;color:#fff;font-size:24px;font-weight:500;line-height:30px;text-align:left}.foot .social{order:5;display:flex;align-items:center;gap:13px;margin:0 0 33px;padding:0}.foot .social a{flex:0 0 25px;width:25px;height:25px;margin:0;padding:0}.foot .social a svg{width:25px;height:25px}.foot .foot-side h5,.foot .foot-links{display:none!important}.foot .foot-contact{order:6;display:flex;flex-direction:column;align-items:flex-start;margin:0 0 25px;padding:0}.foot .foot-contact b{margin:0 0 25px;padding:0;color:#fff;font-size:24px;font-weight:500;line-height:30px;text-align:left}.foot .lbl-d{display:none}.foot .lbl-m{display:inline}.foot .foot-contact a{margin:0;padding:0;color:#fff;font-size:18px;line-height:24px;text-align:left}.foot .copy{order:7;margin:0;padding:0;color:#BDBDBD;font-size:18px;line-height:23px;text-align:left}}</style><style id="footer-mobile-18-22">
+.foot .threads-mobile-official{display:none!important}
+@media (max-width:809px){
+body.home #faqs{padding-bottom:80px!important;margin-bottom:0!important}
+body.home .foot{margin-top:0!important}
+.foot .foot-logo{width:140px!important;height:auto!important;transform:translateY(12px)!important}
+.foot .foot-name{font-family:"PingFang TC","Noto Sans TC",sans-serif!important;font-size:28px!important;font-weight:500!important;line-height:32px!important}
+.foot .slogan2{font-family:Georgia,serif!important;font-size:18px!important;font-weight:400!important;line-height:24px!important}
+.foot .foot-rule{height:1px!important;width:100%!important;max-width:none!important;min-width:0!important;margin-left:0!important;margin-right:0!important;margin-bottom:34px!important;padding:0!important;box-sizing:border-box!important;background:rgba(208,209,219,0.10)!important;border:0!important}
+.foot .social{gap:13px!important}
+.foot .social a{flex:0 0 25px!important;width:25px!important;height:25px!important}
+.foot .social a svg{display:block!important;width:25px!important;height:25px!important}
+.foot .social a:nth-child(2) svg>*:not(:first-child),.foot .social a:nth-child(3) svg>g{transform-box:view-box!important;transform-origin:center!important;transform:scale(1.3)!important}
+.foot .social a:nth-child(4) svg:not(.threads-mobile-official){display:none!important}
+.foot .social a:nth-child(4) svg.threads-mobile-official{display:block!important}
+.foot .foot-contact a{font-family:"Noto Sans TC",sans-serif!important;font-size:18px!important;font-weight:400!important;line-height:24px!important}
+}
+</style><style id="footer-desktop-logo-icons">
+@media (min-width:810px){
+.foot .foot-logo{display:block!important;width:170px!important;height:auto!important;margin:0 0 28px!important;object-fit:contain!important;background:transparent!important}
+.foot .social{gap:16px!important;align-items:center!important}
+.foot .social a{width:32px!important;height:32px!important;flex:0 0 32px!important;display:block!important}
+.foot .social a img{width:32px!important;height:32px!important;object-fit:contain!important;display:block!important}
+}
+@media (max-width:1024px){
+.foot .foot-side h5,.foot .foot-links{display:none!important}
+}
+@media (max-width:809px){
+.foot .social a img{width:25px!important;height:25px!important;object-fit:contain!important;display:block!important}
+}
+</style><style id="home-curriculum-align-stack">
+@media (min-width:810px){body.home .course-sem .sub{width:100%!important;max-width:none!important;padding-inline:0!important;margin-inline:0!important;box-sizing:border-box}body.home .course-sem .sub .card{min-width:0}body.home .course-sem .sub .card li{overflow-wrap:break-word}}
+@media (max-width:1399px){body.home .sem{grid-template-columns:minmax(0,1fr)!important}body.home .sem>div{min-width:0;width:100%}body.home .sem .head{flex-wrap:wrap}body.home .sem .head .sem-title{min-width:0;overflow-wrap:break-word}}
+@media (max-width:809px){body.home section:has(.values) .lead{text-align:justify!important;text-align-last:center!important;margin-inline:auto!important}}
+</style><style id="footer-redesign-connect">
+.foot .social a{transition:transform .25s ease,opacity .25s ease}.foot .social a:hover,.foot .social a:focus-visible{transform:translateY(-3px);opacity:.85}
+@media (min-width:810px){.foot{padding:64px 0 52px!important}.foot .foot-grid{display:block!important}.foot .foot-main{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo connect" "name icons" "slogan icons" "rule rule" "copy copy";column-gap:56px;width:100%!important;min-width:0!important;flex:none!important}.foot .foot-logo{grid-area:logo;margin:0!important}.foot .foot-name{grid-area:name;margin:18px 0 10px!important;text-align:left}.foot .slogan2{grid-area:slogan;margin:0!important}.foot .foot-connect{grid-area:connect;align-self:center;text-align:right;margin:0!important}.foot .social{grid-area:icons;justify-content:flex-end;margin:6px 0 0!important;gap:16px!important;flex-wrap:nowrap!important}.foot .foot-rule{grid-area:rule;width:100%!important;height:1px;margin:36px 0 22px!important;background:rgba(208,209,219,.35)!important;border:0}.foot .copy{grid-area:copy;text-align:left;margin:0!important;opacity:.86;color:rgba(255,255,255,.92)}}
+@media (max-width:809px){.foot{padding:56px 20px 52px!important}.foot .foot-logo{margin-bottom:32px!important}.foot .foot-name{margin-bottom:10px!important}.foot .slogan2{margin-bottom:26px!important}.foot .foot-rule{margin-bottom:28px!important}.foot .foot-connect{margin-bottom:18px!important}.foot .social{gap:13px!important;flex-wrap:nowrap!important;margin-bottom:28px!important}.foot .social a{flex:0 0 25px}.foot .copy{opacity:.86;color:rgba(255,255,255,.92)}}
+</style><style id="ui-polish">
+.brand{gap:12px;text-shadow:0 1px 10px rgba(10,28,48,.22)}
+#nav a{text-shadow:0 1px 10px rgba(10,28,48,.22)}
+header.solid .brand,header.solid #nav a,header.scrolled .brand,header.scrolled #nav a,header:has(#nav.open) .brand,header:has(#nav.open) #nav a{text-shadow:none}
+.brand img{width:36px;height:36px;flex:none;object-fit:contain;border-radius:50%;background:#fff;padding:0;box-shadow:0 0 0 1px rgba(255,255,255,.95),0 2px 10px rgba(12,34,58,.22)}
+header.solid .brand img,header.scrolled .brand img{box-shadow:0 0 0 1px rgba(56,108,150,.24),0 2px 6px rgba(12,34,58,.08)}
+header{position:fixed;inset:0 0 auto;width:100%;max-width:100%;z-index:60;transition:background .35s var(--ease),box-shadow .35s var(--ease)}
+section[id]{scroll-margin-top:84px}
+@media(min-width:810px){
+header.scrolled,header.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(56,108,150,.10);box-shadow:0 6px 24px rgba(15,40,68,.08)}
+header.scrolled .bar,header.solid .bar{padding:14px 0}
+header.scrolled .brand,header.scrolled #nav a,header.scrolled .burger,header.solid .brand,header.solid #nav a,header.solid .burger{color:var(--ink)}
+header.scrolled #nav a.active,header.solid #nav a.active{color:var(--blue2)}
+.car-btn{box-shadow:0 4px 16px rgba(15,40,68,.20)}
+.car-btn.prev{left:max(20px,calc(50% - min(270px,27vw) - 52px))}
+.car-btn.next{right:max(20px,calc(50% - min(270px,27vw) - 52px))}
+.team-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:22px}
+.team-grid .member{flex:0 1 calc((100% - 48px) / 4);min-width:220px;max-width:308px}
+}
+.hero{isolation:isolate}
+.hero .bg{z-index:0}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(16,44,74,.64) 0%,rgba(28,66,102,.56) 55%,rgba(39,80,115,.48) 100%);pointer-events:none}
+.hero-grid{position:relative;z-index:2}.hero-grid.hero-grid--text-only{grid-template-columns:minmax(0,1fr)}
+.hero h1{color:#fff;text-shadow:0 2px 18px rgba(10,28,48,.22)}
+.hero p{color:rgba(255,255,255,.95);text-shadow:0 1px 14px rgba(10,28,48,.24)}
+.hero-img{box-shadow:0 20px 50px rgba(12,34,58,.22)}
+body:not(.home) .hero{min-height:clamp(420px,54svh,560px);padding:148px 0 80px}
+body:not(.home) .hero+section{padding-top:76px}
+@media(min-width:1025px) and (max-width:1200px){
+#nav{gap:18px}
+#nav a{font-size:16.5px;padding:8px 6px}
+}
+@media(max-width:1024px){
+.burger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:44px;height:40px}
+.burger span{display:block;width:28px;height:2px;background:currentColor;border-radius:2px;margin:0;transition:transform .3s var(--ease),opacity .25s var(--ease)}
+#nav{position:fixed;inset:0;width:100%;height:100dvh;background:rgba(18,44,70,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:120px 40px 40px;gap:22px;z-index:65}
+#nav.open{display:flex;animation:menuIn .35s var(--ease)}
+#nav a{font-size:22px;padding:10px 0;color:#fff!important;text-shadow:none}
+header:has(#nav.open),header:has(#nav.open).scrolled,header:has(#nav.open).solid{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-bottom-color:transparent}
+header:has(#nav.open) .bar,header:has(#nav.open).scrolled .bar,header:has(#nav.open).solid .bar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:transparent}
+header:has(#nav.open) .brand,header:has(#nav.open).scrolled .brand,header:has(#nav.open).solid .brand{color:#fff;position:relative;z-index:71}
+header:has(#nav.open) .burger,header:has(#nav.open).scrolled .burger,header:has(#nav.open).solid .burger{color:#fff;position:relative;z-index:71}
+header:has(#nav.open) .brand img,header:has(#nav.open).scrolled .brand img,header:has(#nav.open).solid .brand img{filter:none;box-shadow:0 0 0 1px rgba(255,255,255,.95),0 2px 10px rgba(0,0,0,.28)}
+header:has(#nav.open) .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+header:has(#nav.open) .burger span:nth-child(2){opacity:0}
+header:has(#nav.open) .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.hero-grid{grid-template-columns:1fr;gap:36px}
+body:not(.home) .hero{min-height:auto;padding:128px 0 56px}
+.hero-img{max-width:620px;width:100%}
+}
+.btn.light{background:rgba(255,255,255,.94);color:var(--deep);text-shadow:none;box-shadow:0 6px 20px rgba(15,40,68,.16)}
+.btn.light i{background:var(--blue);color:#fff}
+.btn.light:hover{background:#fff;color:var(--ink);box-shadow:0 10px 26px rgba(15,40,68,.22)}
+.btn.light:hover i{background:var(--deep);color:#fff}
+#mission .values{gap:16px;margin-top:34px;text-align:left}
+#mission .value{height:310px;min-height:310px;justify-content:flex-end;align-items:flex-start;padding:28px 26px;cursor:default;border-radius:14px}
+#mission .value::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,32,54,.90) 0%,rgba(12,32,54,.60) 52%,rgba(12,32,54,.20) 100%);z-index:1;pointer-events:none;transition:background .45s var(--ease)}
+#mission .value img{filter:grayscale(.35) brightness(.78);transition:transform .65s var(--ease),filter .45s var(--ease)}
+#mission .value:first-child img{object-position:50% 42%}
+#mission .value h4{position:relative;z-index:2;transform:none;margin:0;color:#fff;font-size:32px;line-height:1.15;text-align:left;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+#mission .value p{position:relative;z-index:2;max-height:none;margin:10px 0 0;opacity:1;transform:none;overflow:visible;color:rgba(255,255,255,.94);font-size:15px;line-height:1.65;text-align:left;text-align-last:left;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+@media(hover:hover){
+#mission .value:hover::after{background:linear-gradient(to top,rgba(12,32,54,.84) 0%,rgba(12,32,54,.44) 55%,rgba(12,32,54,.14) 100%)}
+#mission .value:hover img{filter:grayscale(0) brightness(.86);transform:scale(1.04)}
+}
+@media(min-width:810px) and (max-width:1100px){
+#mission .value{padding:22px 20px}
+#mission .value h4{font-size:28px}
+#mission .value p{font-size:14px;line-height:1.6}
+}
+.stats-label{margin-top:52px;font-size:16px;font-weight:600;letter-spacing:.06em;color:var(--blue)}
+#mission .stats{padding-top:20px}
+#partners{padding:92px 0 24px}
+#partners .reveal{transform:none}
+#partners .partners-lead{max-width:760px;margin:0 auto 30px;text-align:center;text-align-last:center}
+.p-marquee{width:100%;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:14px 0 24px;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%)}
+.p-row{position:relative;overflow:visible;width:100%}
+.p-row:hover,.p-row:focus-within{z-index:2}
+.p-track{display:flex;gap:14px;width:max-content;will-change:transform}
+.p-card{flex:0 0 176px;width:176px;height:78px;border-radius:12px;background:#fff;border:1px solid rgba(56,108,150,.14);box-shadow:0 2px 10px rgba(15,40,68,.05);padding:12px 18px;display:flex;align-items:center;justify-content:center;transition:transform .28s var(--ease),border-color .28s var(--ease),box-shadow .28s var(--ease)}
+.p-card.is-wide{padding:12px 12px}
+.p-card.is-dark{background:#1e3f5e;border-color:rgba(30,63,94,.28)}
+.p-card img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;display:block}
+.p-card.is-tile img{max-height:54px;border-radius:7px}
+@media(hover:hover){
+.p-card:hover{transform:translateY(-2px);border-color:rgba(56,108,150,.34);box-shadow:0 8px 20px rgba(15,40,68,.10)}
+}
+.notice-box{background:var(--pale);border:1px solid rgba(56,108,150,.14);border-radius:14px;padding:32px 34px;margin-top:24px}
+.notice-box h3{margin:0 0 10px;font-size:22px;color:var(--deep)}
+.notice-box p{color:#3d4a55;font-size:17px;line-height:1.75;margin:0}
+.notice-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.notice-box .btn{background:#fff;color:var(--deep);box-shadow:0 4px 14px rgba(15,40,68,.08)}
+.notice-box .btn:hover{background:#f7fbff}
+.card .card-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:16px;font-weight:600;color:var(--blue)}
+.card .card-link:hover{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+.card .card-link svg{width:17px;height:17px;flex:none}
+.sechead+.roadmap{margin-top:8px}
+.roadmap{display:flex;flex-direction:column;gap:18px;margin-top:16px}
+.stage{background:var(--pale);border:1px solid rgba(56,108,150,.14);border-radius:16px;overflow:hidden}
+.stage-head{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--deep) 0%,var(--blue) 100%);color:#fff;padding:15px 24px}
+.stage-num{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);font-family:Manrope,"Noto Sans TC",sans-serif;font-size:13.5px;font-weight:700;letter-spacing:.04em;color:#fff}
+.roadmap .stage-head h3{margin:0;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:#fff}
+.stage-list{display:grid;gap:12px;padding:18px 20px}
+.roadmap.compact .stage-list[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.roadmap.compact .stage-list[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.roadmap:not(.compact) .stage-list[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.roadmap:not(.compact) .stage-list[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stage-list li{display:flex;align-items:flex-start;gap:11px;background:#fff;border:1px solid rgba(56,108,150,.12);border-radius:12px;padding:15px 16px;min-width:0}
+.roadmap.compact .stage-list li{align-items:center;padding:14px 16px}
+.stage-dot{flex:none;width:24px;height:24px;border-radius:50%;background:var(--pale);color:var(--deep);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.roadmap:not(.compact) .stage-dot{margin-top:2px}
+.stage-item{min-width:0;flex:1}
+.mod-title{display:block;font-size:16px;font-weight:600;line-height:1.45;color:var(--ink)}
+.mod-desc{display:block;margin-top:5px;font-size:14.5px;line-height:1.65;color:#3d4a55}
+.schedule-bar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--pale);border:1px solid rgba(56,108,150,.14);border-radius:12px;padding:14px 22px;margin-top:20px}
+.sch-k{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:var(--blue);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.03em}
+.sch-v{font-size:17px;font-weight:600;line-height:1.5;color:var(--ink)}
+.wrap .notice-box h3{margin:0 0 10px;font-size:22px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--deep)}
+.sechead h2{margin-top:0}
+#mission .wide{margin-top:36px}
+#mission .wide img{object-position:50% 58%}
+.global-net{margin-top:44px;padding-top:26px;border-top:1px solid rgba(56,108,150,.14)}
+.global-net .stats-label{margin-top:0;font-size:15px;letter-spacing:.04em;color:var(--mut)}
+#mission .stats{padding:18px 0 4px;gap:24px}
+#mission .stat b{font-size:clamp(34px,2.7vw,50px)}
+#mission .stat span{font-size:16.5px;font-weight:500;color:#3d4a55;margin-top:6px}
+@media(max-width:1180px){
+.roadmap.compact .stage-list[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1020px){
+.roadmap:not(.compact) .stage-list[data-cols="3"]{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+.roadmap.compact .stage-list[data-cols],.roadmap:not(.compact) .stage-list[data-cols]{grid-template-columns:1fr}
+}
+@media(max-width:809px){
+header,header:has(#nav.open){padding:14px 16px 0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;box-shadow:none}
+header .wrap.bar{width:100%;max-width:none;padding:11px 16px;border-radius:14px;background:rgba(18,45,74,.44);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(10,28,48,.14)}
+header.scrolled .bar,header.solid .bar{background:rgba(255,255,255,.95);border-color:rgba(56,108,150,.14);box-shadow:0 8px 24px rgba(15,40,68,.12)}
+header:has(#nav.open) .bar,header:has(#nav.open).scrolled .bar,header:has(#nav.open).solid .bar{width:100%;padding:11px 16px;border-radius:14px;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
+header.scrolled .brand,header.scrolled .burger,header.solid .brand,header.solid .burger{color:var(--ink)}
+header:has(#nav.open) .brand,header:has(#nav.open).scrolled .brand,header:has(#nav.open).solid .brand,header:has(#nav.open) .burger,header:has(#nav.open).scrolled .burger,header:has(#nav.open).solid .burger{color:#fff}
+.brand img{width:32px;height:32px}
+main .wrap,body.course section .wrap{width:calc(100% - 48px)}
+header:not(.scrolled):not(.solid) :focus-visible,header:has(#nav.open) :focus-visible{outline-color:rgba(255,255,255,.85)}
+body.home .sechead h2{margin:0 0 26px}
+body.course .sechead h2{margin:0}
+body.course .course-semester-subtitle{margin:6px 0 24px;font-size:16px;line-height:1.5;color:#52748C}
+body.course #roadmap .stage-list{list-style:none}
+body.course #roadmap .stage-item{min-width:0;overflow-wrap:anywhere}
+#mission .values{gap:14px;margin-top:26px}
+#mission .value{height:auto;min-height:220px;padding:24px 22px}
+#mission .value h4{font-size:30px}
+#mission .value p{font-size:15px;line-height:1.65;margin-top:8px}
+#mission .wide{margin-top:28px}
+.global-net{margin-top:32px;padding-top:20px}
+body.home #mission .stats{grid-template-columns:1fr 1fr;gap:22px 16px;padding:16px 0 4px}
+body.home #mission .stat b{font-size:38px}
+body.home #mission .stat span{font-size:15px;margin-top:4px}
+body.home #partners{padding:64px 0 12px}
+#partners .partners-lead{margin-bottom:22px;text-align:center}
+.p-marquee{gap:10px;padding:10px 0 16px;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%)}
+.p-track{gap:10px}
+.p-card{flex:0 0 138px;width:138px;height:62px;border-radius:10px;padding:10px 14px}
+.p-card.is-wide{padding:10px 10px}
+.p-card.is-tile img{max-height:42px;border-radius:6px}
+body:not(.home) .hero{padding:112px 0 46px}
+body:not(.home) .hero+section{padding-top:56px}
+body:not(.home) .hero-grid{gap:28px}
+.btn.plain{background:#fff;color:var(--deep);text-shadow:none;box-shadow:0 6px 20px rgba(15,40,68,.18)}
+.btn.plain i,.btn.plain:hover i{background:none;color:var(--deep)}
+.car-btn{box-shadow:0 0 0 2px rgba(255,255,255,.92),0 4px 14px rgba(15,40,68,.20)}
+.car-btn.prev{left:max(8px,calc(50% - min(141px,37vw) - 22px))}
+.car-btn.next{right:max(8px,calc(50% - min(141px,37vw) - 22px))}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.team-grid .member{min-width:0;max-width:none}
+.notice-box{padding:24px 20px}
+.notice-box h3{font-size:20px}
+.notice-box p{font-size:16px}
+.notice-actions{flex-direction:column;align-items:stretch}
+#app .notice-actions .btn{justify-content:space-between;width:100%;font-size:16px;padding:8px 8px 8px 22px;gap:16px}
+#app .notice-actions .btn i{width:38px;height:38px}
+.stage-head{padding:14px 18px;gap:12px}
+.roadmap .stage-head h3{font-size:18.5px;margin:0}
+.stage-list{padding:14px;gap:10px}
+.stage-list li,.roadmap.compact .stage-list li{padding:13px 14px}
+.mod-title{font-size:15.5px}
+.schedule-bar{display:flex;width:100%;padding:14px 18px;gap:8px 14px}
+.sch-v{font-size:16px}
+.wrap .notice-box h3{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+.p-marquee{gap:2px}
+.p-row{overflow-x:auto;padding:6px 0 12px;scrollbar-width:none}
+.p-row::-webkit-scrollbar{display:none}
+}
+</style>
+<style id="shared-nav-contrast-b">
+/* Shared transparent desktop header: approved preview B.
+   Leave the hero image, scroll state and mobile menu unchanged. */
+@media(min-width:1025px){
+#hdr:not(.scrolled):not(.solid) #nav a{
+  font-size:21px;
+  font-weight:700;
+  text-shadow:0 1px 2px rgba(10,28,48,.85),0 0 2px rgba(18,58,96,.80),0 2px 4px rgba(10,28,48,.65);
+}
+}
+@media(min-width:1025px) and (max-width:1200px){
+#hdr:not(.scrolled):not(.solid) #nav a{font-size:19px}
+}
+</style>
+<link rel="stylesheet" href="components/InteractiveCurriculumIndex/curriculum.styles.css?v=a1bc54bf">
+<link rel="stylesheet" href="components/HomeHero/home-hero.styles.css?v=center-reveal-20261216">
+<link rel="stylesheet" href="components/Testimonials/testimonials.css?v=400d7ede">
+<noscript><style>@media(min-width:810px){#hdr{background:rgba(255,255,255,.95);box-shadow:0 4px 20px rgba(18,58,96,.08)}#hdr .brand,#hdr #nav a{color:#123A60}}body section#semester-curriculum.ntuni-ci{padding-top:96px}</style></noscript>
+<style id="recruit-spring-2027">
+body.recruit .recruit-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 16px;padding:0}
+body.recruit .recruit-facts>div{background:#F0F4F7;border-radius:10px;padding:20px 24px;min-width:0}
+body.recruit .recruit-facts dt{font-size:15px;color:#52748C;font-weight:600;margin:0 0 6px}
+body.recruit .recruit-facts dd{font-size:clamp(17px,2.1vw,23px);line-height:1.45;font-weight:700;color:#123A60;margin:0;overflow-wrap:anywhere}
+body.recruit .recruit-note{color:#52748C;font-size:15px;line-height:1.7;margin:16px 0 0}
+body.recruit .recruit-timeline{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:0}
+body.recruit .recruit-timeline li{display:grid;grid-template-columns:minmax(155px,0.34fr) minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid #DCE5EB;align-items:start}
+body.recruit .recruit-timeline li:last-child{border-bottom:0}
+body.recruit .recruit-date{display:flex;flex-direction:column;gap:4px;color:#194C7E}
+body.recruit .recruit-date strong{font-size:20px;font-weight:700;line-height:1.4}
+body.recruit .recruit-date span{font-size:14px;color:#52748C}
+body.recruit .recruit-timeline h3{margin:0 0 5px;color:#123A60;font-size:20px;font-weight:700;line-height:1.5}
+body.recruit .recruit-timeline p{margin:0;color:#3D4A55;font-size:16px;line-height:1.7}
+body.recruit .recruit-questions{display:grid;gap:10px;margin-top:20px}
+body.recruit .recruit-questions details{background:#F0F4F7;border-radius:10px;padding:16px 20px}
+body.recruit .recruit-questions summary{font-size:17px;font-weight:600;line-height:1.6;color:#123A60;cursor:pointer}
+body.recruit .recruit-questions summary:focus-visible{outline:2px solid #194C7E;outline-offset:4px}
+body.recruit .recruit-questions p{margin:10px 0 0;font-size:16px;line-height:1.75;color:#3D4A55}
+@media(max-width:600px){body.recruit .recruit-facts{gap:10px}body.recruit .recruit-facts>div{padding:15px 12px}body.recruit .recruit-timeline li{grid-template-columns:minmax(0,1fr);gap:9px;padding:18px 0}body.recruit .recruit-date{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:8px}body.recruit .recruit-questions details{padding:14px 15px}}
+@media(max-width:340px){body.recruit .recruit-facts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="wrap bar">
+<a class="brand" href="#/"><img src="assets/logo.png" alt="NTU Net Impact logo"><span class="brand-name">NTUNI 臺大社創社</span></a>
+<button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav id="nav">
+<a href="#/course" data-route="course">社課規劃</a><a href="#/projects" data-route="projects">專案實作</a><a href="#/recruit" data-route="recruit">加入我們</a><a href="#/about-us" data-route="about-us">關於我們</a>
+</nav></div></header>
+<main id="app"><section id="semester-curriculum" class="ntuni-ci" aria-labelledby="curriculum-heading"><div class="ntuni-ci__inner"><h2 id="curriculum-heading" class="ntuni-ci__heading">學期課程</h2><p class="ntuni-ci__subtitle">2027 春季課程規劃</p><div class="ntuni-ci__layout"><div class="ntuni-ci__index"><button type="button" id="tab-experience" class="ntuni-ci__tab" data-group-id="experience"><span class="ntuni-ci__tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span class="ntuni-ci__tab-label"><span class="ntuni-ci__seg">企業參訪、</span><span class="ntuni-ci__seg">業師指導與</span><span class="ntuni-ci__seg">創業實戰</span></span><span class="ntuni-ci__tab-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button><button type="button" id="tab-innovation" class="ntuni-ci__tab" data-group-id="innovation"><span class="ntuni-ci__tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span><span class="ntuni-ci__tab-label"><span class="ntuni-ci__seg">社會創新、</span><span class="ntuni-ci__seg">設計思考與</span><span class="ntuni-ci__seg">跨校交流</span></span><span class="ntuni-ci__tab-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button><button type="button" id="tab-skills" class="ntuni-ci__tab" data-group-id="skills"><span class="ntuni-ci__tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></span><span class="ntuni-ci__tab-label"><span class="ntuni-ci__seg">AI、</span><span class="ntuni-ci__seg">簡報與</span><span class="ntuni-ci__seg">品牌行銷</span></span><span class="ntuni-ci__tab-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button></div><div class="ntuni-ci__detail"><article id="panel-experience" class="ntuni-ci__panel" data-group-id="experience"><div class="ntuni-ci__media"><picture class="ntuni-ci__picture"><source type="image/avif" srcset="assets/curriculum/experience/experience-480.avif 480w, assets/curriculum/experience/experience-768.avif 768w, assets/curriculum/experience/experience-1024.avif 1024w" sizes="(min-width: 760px) min(660px, 55vw), calc(100vw - 32px)"><source type="image/webp" srcset="assets/curriculum/experience/experience-480.webp 480w, assets/curriculum/experience/experience-768.webp 768w, assets/curriculum/experience/experience-1024.webp 1024w" sizes="(min-width: 760px) min(660px, 55vw), calc(100vw - 32px)"><img class="ntuni-ci__img" src="assets/curriculum/experience/experience-1024.jpg" srcset="assets/curriculum/experience/experience-480.jpg 480w, assets/curriculum/experience/experience-768.jpg 768w, assets/curriculum/experience/experience-1024.jpg 1024w" sizes="(min-width: 760px) min(660px, 55vw), calc(100vw - 32px)" width="1024" height="576" alt="臺大社會創新社成員與校友在室內交流活動後於螢幕前合影，桌上擺放討論便利貼。" loading="eager" decoding="async" style="--focal-desktop-x:50%;--focal-desktop-y:42%;--focal-mobile-x:50%;--focal-mobile-y:42%;"></picture><div class="ntuni-ci__media-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div></div><h3 class="ntuni-ci__fallback-title"><span class="ntuni-ci__fallback-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span>企業參訪、業師指導與創業實戰</span></h3><ul class="ntuni-ci__course-list"><li class="ntuni-ci__course-item"><span class="ntuni-ci__course-dot" aria-hidden="true"></span><span class="ntuni-ci__course-name">社會企業實地參訪</span></li><li class="ntuni-ci__course-item"><span class="ntuni-ci__course-dot" aria-hidden="true"></span><span class="ntuni-ci__course-name">業師專題指導｜創業競賽技巧</span></li><li class="ntuni-ci__course-item"><span class="ntuni-ci__course-dot" aria-hidden="true"></span><span class="ntuni-ci__course-name">一日社會創新創業戰鬥營</span></li></ul></article><article id="panel-innovation" class="ntuni-ci__panel" data-group-id="innovation"><div class="ntuni-ci__media"><picture class="ntuni-ci__picture"><source type="image/avif" srcset="assets/curriculum/innovation/innovation-480.avif 480w, assets/curriculum/innovation/innovation-768.avif 768w, assets/curriculum/innovation/innovation-1024.avif 1024w" sizes="(min-width: 760px) min(660px, 55vw), calc(100vw - 32px)"><source type="image/webp" srcset="assets/curriculum/innovation/innovation-480.webp 480w, assets/curriculum/innovation/innovation-768.webp 768w, assets/curriculum/innovation/innovation-1024.webp 1024w" sizes="(min-width: 760px) min(660px, 55vw), calc(100vw - 32px)"><img class="ntuni-ci__img" src="assets/curriculum/innovation/innovation-1024.jpg" srcset="assets/curriculum/innovation/innovation-480.jpg 480w, assets/curriculum/innovation/innovation-768.jpg 768w, assets/curriculum/innovation/innovation-1024.jpg 1024w" sizes="(min-width: 760px) min(660px, 55vw), calc(100vw - 32px)" width="1024" height="576" alt="多組學生在教室內圍坐討論，成員搭配平板、筆電與筆記進行分組交流。" loading="lazy" decoding="async" style="--focal-desktop-x:50%;--focal-desktop-y:50%;--focal-mobile-x:56%;--focal-mobile-y:48%;"></picture><div class="ntuni-ci__media-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></div></div><h3 class="ntuni-ci__fallback-title"><span class="ntuni-ci__fallback-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span><span>社會創新、設計思考與跨校交流</span></h3><ul class="ntuni-ci__course-list"><li class="ntuni-ci__course-item"><span class="ntuni-ci__course-dot" aria-hidden="true"></span><span class="ntuni-ci__course-name">社會創新創業入門</span></li><li class="ntuni-ci__course-item"><span class="ntuni-ci__course-dot" aria-hidden="true"></span><span class="ntuni-ci__course-name">社會企業專題演講</span></li><li class="ntuni-ci__course-item"><span class="ntuni-ci__course-dot" aria-hidden="true"></span><span class="ntuni-ci__course-name">設計思考工作坊｜找痛點與發想</span></li><li class="ntuni-ci__course-item"><span class="ntuni-ci__course-dot" aria-hidden="true"></span><span class="ntuni-ci__course-name">跨校社團創業發想交流日</span></li></ul></article><article id="panel-skills" class="ntuni-ci__panel" data-group-id="skills"><div class="ntuni-ci__media"><picture class="ntuni-ci__picture"><source type="image/avif" srcset="assets/curriculum/skills/skills-480.avif 480w, assets/curriculum/skills/skills-768.avif 768w, assets/curriculum/skills/skills-1024.avif 1024w" sizes="(min-width: 760px) min(660px, 55vw), calc(100vw - 32px)"><source type="image/webp" srcset="assets/curriculum/skills/skills-480.webp 480w, assets/curriculum/skills/skills-768.webp 768w, assets/curriculum/skills/skills-1024.webp 1024w" sizes="(min-width: 760px) min(660px, 55vw), calc(100vw - 32px)"><img class="ntuni-ci__img" src="assets/curriculum/skills/skills-1024.jpg" srcset="assets/curriculum/skills/skills-480.jpg 480w, assets/curriculum/skills/skills-768.jpg 768w, assets/curriculum/skills/skills-1024.jpg 1024w" sizes="(min-width: 760px) min(660px, 55vw), calc(100vw - 32px)" width="1024" height="576" alt="學生團隊在教室前方手持麥克風展示海報簡報，台下成員使用筆電與筆記聆聽討論。" loading="lazy" decoding="async" style="--focal-desktop-x:50%;--focal-desktop-y:42%;--focal-mobile-x:48%;--focal-mobile-y:36%;"></picture><div class="ntuni-ci__media-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></div></div><h3 class="ntuni-ci__fallback-title"><span class="ntuni-ci__fallback-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></span><span>AI、簡報與品牌行銷</span></h3><ul class="ntuni-ci__course-list"><li class="ntuni-ci__course-item"><span class="ntuni-ci__course-dot" aria-hidden="true"></span><span class="ntuni-ci__course-name">AI 融入創業實戰教學</span></li><li class="ntuni-ci__course-item"><span class="ntuni-ci__course-dot" aria-hidden="true"></span><span class="ntuni-ci__course-name">迎新活動｜創意故事力</span></li><li class="ntuni-ci__course-item"><span class="ntuni-ci__course-dot" aria-hidden="true"></span><span class="ntuni-ci__course-name">簡報與說故事技巧</span></li><li class="ntuni-ci__course-item"><span class="ntuni-ci__course-dot" aria-hidden="true"></span><span class="ntuni-ci__course-name">社群行銷與個人品牌</span></li></ul></article></div></div></div></section></main>
+<footer class="foot"><div class="wrap foot-grid">
+<div class="foot-main">
+<img class="foot-logo" src="assets/logo-horizontal.png" alt="NTU Net Impact">
+<div class="foot-name">臺大社會創新社</div>
+<div class="slogan2">Impactful careers. Impactful lives.</div>
+<div class="foot-rule"></div>
+<b class="foot-connect">Connect with us</b>
+<div class="social"><a href="https://www.facebook.com/NTUNetImpact/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/social-facebook.svg" alt="" aria-hidden="true"></a><a href="https://www.instagram.com/ntu_net_impact/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/social-instagram.svg" alt="" aria-hidden="true"></a><a href="https://www.threads.com/@ntu_net_impact" target="_blank" rel="noopener" aria-label="Threads"><img src="assets/social-threads.svg" alt="" aria-hidden="true"></a><a href="https://www.linkedin.com/company/ntu-net-impact" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/social-linkedin.svg" alt="" aria-hidden="true"></a><a href="mailto:NTUNIclub@gmail.com" title="NTUNIclub@gmail.com" aria-label="Email"><img src="assets/social-email.svg" alt="" aria-hidden="true"></a></div>
+<div class="copy">© <span class="foot-year">2025</span> NTU Net Impact. All rights reserved.</div>
+</div>
+
+</div></footer>
+<script src="components/HomeHero/HomeHero.js?v=center-reveal-20261216"></script>
+<!-- Update the testimonial script version whenever its content changes to avoid stale browser/CDN caches. -->
+<script src="components/Testimonials/Testimonials.js?v=alumni-first-20261216"></script>
+<script src="components/InteractiveCurriculumIndex/curriculum.data.js?v=f2ce13c7"></script>
+<script src="components/InteractiveCurriculumIndex/InteractiveCurriculumIndex.js?v=a4bff7d4"></script>
+<script>
+var DATA={"projects":[],"articles":[],"home_imgs":[],"activities_imgs":[],"about_imgs":[],"course_imgs":[],"recruit_imgs":[],"projects_imgs":[],"resources_imgs":[]};
+var H=DATA.home_imgs,ACT=DATA.activities_imgs,AB=DATA.about_imgs;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function chars(t){var i=0;return t.split('<br>').map(function(line){return line.split(' ').map(function(w){return '<span class="word">'+w.split('').map(function(c){return '<span class="ch" style="animation-delay:'+(i++*0.028)+'s">'+esc(c)+'</span>'}).join('')+'</span>'}).join(' ')}).join('<br>')}
+function hero(title,sub,img,cta){return '<div class="hero"><div class="bg" aria-hidden="true"><img src="assets/home-hero-blue-sticky-notes.webp" alt="" decoding="async"></div><div class="wrap hero-grid hero-grid--text-only"><div><h1'+((title.indexOf('Inspire')===0||title.indexOf('Impactful')===0)?' class="en"':'')+'>'+chars(title)+'</h1><p>'+sub+'</p>'+(cta?'<div class="cta">'+cta+'</div>':'')+'</div></div></div>'}
+var IC={
+right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
+down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v13M6 13l6 6 6-6"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.25l4.5 4.5L19 7.25"/></svg>',
+chevL:'<svg class="ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+chevR:'<svg class="ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+arrowL:'<svg class="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>',
+arrowR:'<svg class="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
+plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9.5 7H17v7.5"/></svg>'};
+function btn(label,href,light){return '<a class="btn'+(light?' light':'')+'" href="'+href+'">'+label+' <i>'+IC.right+'</i></a>'}
+function scrollBtn(label,target){return '<button class="btn light" data-scroll="'+target+'">'+label+' <i>'+IC.right+'</i></button>'}
+function secHead(pill,title,center){return '<div class="sechead'+(center?' center':'')+'"><h2 class="reveal">'+title+'</h2></div>'}
+function extBtn(label,href,light){return '<a class="btn'+(light?' light':'')+'" href="'+href+'" target="_blank" rel="noopener">'+label+' <i>'+IC.ext+'</i></a>'}
+// The course page and homepage read the same semester curriculum data.
+function courseDetailsHtml(d){
+  if(!d||!d.groups)return '';
+  return '<div class="roadmap">'+d.groups.map(function(g){
+    var list=g.courses.map(function(name){
+      var desc=(d.courseDescriptions||{})[name];
+      return '<li><div class="stage-item"><strong class="mod-title">'+esc(name)+'</strong>'+(desc?'<span class="mod-desc">'+esc(desc)+'</span>':'')+'</div></li>';
+    }).join('');
+    return '<article class="stage"><div class="stage-head"><h3>'+esc(g.title)+'</h3></div><ul class="stage-list" data-cols="'+g.courses.length+'">'+list+'</ul></article>';
+  }).join('')+'</div>';
+}
+function weeklyCourseTime(){return (window.NTUNI_CURRICULUM_DATA||{}).weeklySchedule||'每週三 19:00–21:00';}
+var FAQS=[
+['臺大社會創新社（NTU Net Impact）是什麼樣的社團？','臺大社會創新社是國際非營利組織 Net Impact 的臺大分會，聚集不同科系與背景的學生，透過每週社課、設計思考工作坊、創業競賽指導與專案實作，探索並回應真實的社會議題。'],
+['社課什麼時候上課？一個學期會學到什麼？','社課固定於'+weeklyCourseTime()+'舉行。2027 春季規劃三大類學習內容：「企業參訪、業師指導與創業實戰」、「社會創新、設計思考與跨校交流」以及「AI、簡報與品牌行銷」。完整課程可參考首頁的學期課程區塊；特殊活動的日期與時間另行公告。'],
+['想進一步了解招募資訊，或洽談演講與合作要怎麼聯絡？','歡迎透過 <a href="https://ig.me/m/ntu_net_impact" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Instagram 私訊社團</a>，招募資訊與報名方式請參考 <a href="#/recruit" style="text-decoration:underline">加入我們</a> 頁面。']];
+var PARTNERS=[["Mastercard", "assets/partners/01-mastercard.svg", ""], ["華碩雲端 ASUS Cloud", "assets/partners/02-asus-cloud.webp", "w"], ["One-Forty", "assets/partners/03-one-forty.webp", "w"], ["TFT 為台灣而教", "assets/partners/04-tft.webp", "w"], ["未來敘事工場 Sci Narrative", "assets/partners/05-sci-narrative.webp", ""], ["均一平台教育基金會 Junyi Academy", "assets/partners/06-junyi-academy.webp", ""], ["RE-THINK 重新思考", "assets/partners/07-re-think.webp", "t"], ["大誌 The Big Issue", "assets/partners/08-the-big-issue.svg", "t"], ["Green Monday", "assets/partners/09-green-monday.webp", ""], ["AVPN Asian Venture Philanthropy Network", "assets/partners/10-avpn.webp", "w"], ["綠色公民行動聯盟（綠盟）", "assets/partners/11-gcaa.webp", "w"], ["Impact Hub Taipei", "assets/partners/12-impact-hub-taipei.svg", "t"], ["台灣影響力投資協會 TIIA", "assets/partners/13-tiia.svg", "w"], ["人生百味 Do You A Flavor", "assets/partners/14-do-you-a-flavor.webp", "d"], ["玩轉學校 Pley School", "assets/partners/15-pley-school.webp", "w"], ["城市浪人 City Wanderer", "assets/partners/16-city-wanderer.webp", "t"], ["Alpha Team", "assets/partners/17-alpha-team.svg", "w"], ["DOMI 綠然", "assets/partners/18-domi-earth.webp", "w"], ["彤鳥社企 Re-U", "assets/partners/19-re-u.webp", ""], ["甘樂文創", "assets/partners/20-the-can.webp", "t"], ["老玩客 Let We Care", "assets/partners/21-let-we-care.svg", ""], ["出租爺奶 YehNai", "assets/partners/22-yeh-nai.svg", "w"], ["台灣放伴教育協會", "assets/partners/23-pangphuann.webp", "t"], ["台灣共生青年協會", "assets/partners/24-gongsheng.webp", "w"], ["逆風劇團", "assets/partners/25-nifeng.webp", ""], ["Social AED", "assets/partners/26-social-aed.webp", ""], ["微光盒子", "assets/partners/27-shimmer-box.webp", "t"], ["友個音樂工坊", "assets/partners/28-youge-music.webp", ""], ["17Arabic", "assets/partners/29-17arabic.webp", "t"], ["青瓢", "assets/partners/30-qingpiao.webp", ""], ["轉屋 Return Inn", "assets/partners/31-return-inn.webp", "t"], ["BetterPartners", "assets/partners/32-better-partners.webp", ""], ["一塊社計 Ji-Co Design", "assets/partners/33-jico-design.webp", ""], ["PSY by PSY 心理健身房", "assets/partners/34-psy-by-psy.webp", "w"], ["性別平等學生倡議連線 SAGE", "assets/partners/35-sage.webp", "t"], ["We Care Self-Care", "assets/partners/36-we-care-self-care.webp", "t"], ["蘭陽青年人文社會工作坊", "assets/partners/37-lanyang-youth.webp", "t"], ["聆森 Listen", "assets/partners/38-listen.svg", ""], ["撐傘者後盾", "assets/partners/39-umbrella-backer.webp", "t"], ["死亡聊遇所 The Great Beyond", "assets/partners/40-the-great-beyond.webp", "t"], ["台灣潛進永續教育協會", "assets/partners/41-taiwan-dive.webp", ""], ["own 一個人生活雜誌", "assets/partners/42-own.webp", ""], ["TIWACT 跨國教育青芽計畫", "assets/partners/43-tiwact.webp", "t"], ["CoNature 仿生設計", "assets/partners/44-conature.webp", "t"], ["牧羊人計畫", "assets/partners/45-shepherd-project.webp", ""], ["農孵 Farmer Breeding", "assets/partners/46-farmer-breeding.webp", "t"], ["Link to you 公民酒吧", "assets/partners/47-link-to-you.webp", "t"], ["重啟人生計畫 RESET STUDIO", "assets/partners/48-reset-studio.webp", "w"], ["Social Innovation Jam", "assets/partners/49-social-innovation-jam.webp", ""], ["Reborn 設計學院", "assets/partners/50-reborn.webp", ""], ["臺大氣候行動社", "assets/partners/51-ntu-climate.webp", "w"], ["臺大根與芽社", "assets/partners/52-ntu-roots-shoots.webp", "t"], ["閱人咖啡館", "assets/partners/53-yueren.webp", ""], ["臺大酷樂網", "assets/partners/54-ntu-cooler.webp", "t"], ["椰林小舖", "assets/partners/55-yelin-shop.webp", "t"], ["DJB Globalcom", "assets/partners/56-djb-globalcom.webp", "t"], ["未來組織實驗室", "assets/partners/57-future-organization-lab.webp", ""]];
+function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function partnersSec(){
+var rows=[[],[],[]];
+PARTNERS.forEach(function(p,idx){rows[idx%3].push(p)});
+var cfg=[{dir:-1,speed:32},{dir:1,speed:28},{dir:-1,speed:34}];
+var trackHtml=rows.map(function(list,r){
+var c=cfg[r];
+var cards=list.map(function(p){
+var f=p[2]||'';
+var cls='p-card'+(f.indexOf('t')>=0?' is-tile':'')+(f.indexOf('w')>=0?' is-wide':'')+(f.indexOf('d')>=0?' is-dark':'');
+var tip=p[1].indexOf('11-gcaa')>=0?p[0]+'｜標誌依 CC BY-SA 4.0 授權':p[0];
+return '<div class="'+cls+'" title="'+escAttr(tip)+'"><img src="'+escAttr(p[1])+'" alt="'+escAttr(p[0])+'" loading="eager"></div>';
+}).join('');
+return '<div class="p-row" data-dir="'+c.dir+'" data-speed="'+c.speed+'"><div class="p-track">'+cards+'</div></div>';
+}).join('');
+return '<section id="partners"><div class="wrap center">'+secHead('Partners','合作夥伴',1)+'<p class="lead reveal partners-lead">歷屆曾邀請分享交流或展開專案合作之社會企業、非營利組織與跨領域團隊。</p></div><div class="p-marquee" data-logo-marquee aria-label="合作夥伴標誌輪播">'+trackHtml+'</div></section>';
+}
+function pageHome(){
+var values=[
+['Connect','assets/home-connect.jpg','認識不同科系與跨校夥伴，直接和社會企業創辦人、NGO 實務者與業師對話交流。'],
+['Learn','assets/learn.jpg','透過設計思考、AI 實戰、簡報敘事與社群行銷課程，學會拆解真實需求並規劃商業模式。'],
+['Act','assets/act.jpg','組隊投入專案實作、企業參訪、創業競賽與一日戰鬥營，把課堂上的點子做成真實提案。']];
+return (window.HomeHero?window.HomeHero.render():'')
++'<section id="mission"><div class="wrap">'+secHead('About','關於臺大社會創新社')
++'<p class="lead reveal">臺大社會創新社（NTU Net Impact）是國際非營利組織 Net Impact 的臺大分會。我們聚集不同科系對社會與永續議題有興趣的學生，透過每週社課、設計思考工作坊、創業競賽指導與跨校交流，把對社會議題的關注變成具體可執行的專案。</p>'
++'<div class="values">'+values.map(function(v,i){return '<article class="value"><img src="'+v[1]+'" alt="NTU Net Impact '+v[0]+'"><h4>'+v[0]+'</h4><p>'+v[2]+'</p></article>'}).join('')+'</div>'
++'<div class="wide reveal"><img src="assets/home-mission-wide.jpg?v=3" alt="臺大社會創新社社課現場，講者手持麥克風與圍坐交流的社員分享討論"></div>'
++'<div class="global-net"><p class="stats-label reveal">隸屬國際組織 Net Impact 全球分會網絡</p>'
++'<div class="stats">'
++[[30,'全球發展年數'],[400000,'全球校友'],[40,'涵蓋國家'],[250,'全球分會']].map(function(s,i){return '<div class="stat reveal d'+i+'"><b data-count="'+s[0]+'">'+s[0].toLocaleString('en-US')+'+</b><span>'+s[1]+'</span></div>'}).join('')
++'</div></div></div></section>'
++(window.InteractiveCurriculumIndex?window.InteractiveCurriculumIndex.render(window.NTUNI_CURRICULUM_DATA):'')
++partnersSec()
++(window.NTUNITestimonials?window.NTUNITestimonials.render():'')
++'<section id="faqs"><div class="wrap faq-layout"><div>'+secHead('FAQs','常見問題')+'</div>'
++'<div class="faq reveal">'+FAQS.map(function(f){return '<div class="faq-item"><button aria-expanded="false"><span class="q">'+f[0]+'</span><span class="plus">'+IC.plus+'</span></button><div class="ans"><p>'+f[1]+'</p></div></div>'}).join('')+'</div>'
++'</div></section>';
+}
+
+function pageCourse(){
+var d=window.NTUNI_CURRICULUM_DATA;
+return hero('社課規劃','從社會議題探索、跨校交流到業師指導與創業實戰，<br>與不同背景的夥伴一起學習，將想法化為行動。',DATA.course_imgs[0],'')
++'<section id="roadmap"><div class="wrap">'+secHead('Curriculum','學期課程')
++'<p class="course-semester-subtitle">'+esc(d?d.subtitle:'')+'</p>'
++courseDetailsHtml(d)
++'<div class="notice-box reveal"><h3>課程日期、地點與講師資訊</h3><p>固定社課時間：'+esc(weeklyCourseTime())+'。特殊活動日期、上課地點與講師資訊以正式公告為準。</p>'
++'<div class="notice-actions">'+extBtn('關注 Instagram 最新社課','https://www.instagram.com/ntu_net_impact/')+btn('查看專案實作','#/projects')+'</div></div>'
++'</div></section>';
+}
+
+function pageResources(){
+return hero('學習資源','彙整社會創新、永續實踐與職涯探索相關讀物與工具，<br>打造支持社員持續學習的資源庫。',DATA.resources_imgs[0],'')
++'<section id="resource-hub"><div class="wrap">'+secHead('Learning Resources','社會創新學習資源')
++'<div class="notice-box reveal"><h3>學習筆記與全球指南整理中</h3><p>臺大社會創新社的自編社課紀錄與精選議題讀物正由團隊整理匯入中；同時也歡迎先行瀏覽 Net Impact 全球總部公開的永續產業指南與求職工具包。</p>'
++'<div class="notice-actions">'+extBtn('前往官方 Instagram @ntu_net_impact','https://www.instagram.com/ntu_net_impact/')+extBtn('Net Impact Global 職涯與產業指南','https://www.netimpact.org/careers')+'</div></div>'
++'</div></section>';
+}
+
+function pageProjects(){
+return hero('專案實作','臺大社會創新社透過團隊協作與田野實踐，<br>將對社會議題的關心轉化為具體可落地的創新行動。',DATA.projects_imgs[0],'')
++'<section id="project-approach"><div class="wrap">'+secHead('Project Approach','社會創新專案實作')
++'<div class="cards">'
++'<article class="card reveal"><h4>探索真實議題</h4><p>從環境永續、教育平權、社區共融等現場問題出發，透過文獻盤點與利害關係人訪談理解真實需求。</p></article>'
++'<article class="card reveal d1"><h4>跨域共創解方</h4><p>匯聚不同科系與背景的團隊成員共同發想，結合社會設計與商業可行性，建構具備永續動能的方案。</p></article>'
++'<article class="card reveal d2"><h4>驗證與實踐行動</h4><p>透過原型測試、夥伴回饋與成果發表，將想法逐步推進至真實場域，創造可衡量的正向改變。</p></article>'
++'</div>'
++'<div class="notice-box reveal"><h3>歷屆專案案例整理更新中</h3><p>團隊正自官方社群資料庫彙整臺大社會創新社歷屆專案成果與合作故事，整理完成後將陸續公開於本頁。</p>'
++'<div class="notice-actions">'+btn('查看合作夥伴','#/partners')+extBtn('前往官方 Instagram @ntu_net_impact','https://www.instagram.com/ntu_net_impact/')+'</div></div>'
++'</div></section>';
+}
+
+function gallery(imgs,label){return '<div class="gal reveal"><div class="rail" data-rail>'
++imgs.map(function(it){var src=typeof it==='string'?it:it[0],alt=typeof it==='string'?label:it[1];return '<article class="ev"><div class="ph"><img src="'+src+'" alt="'+alt+'"></div></article>'}).join('')
++'</div><div class="gal-nav"><button data-gal="-1" aria-label="上一張">'+IC.chevL+'</button><button data-gal="1" aria-label="下一張">'+IC.chevR+'</button></div></div>'}
+function pageActivities(){
+var photos=[
+['assets/mission-photo.jpg','臺大社會創新社圓桌交流合照'],
+['assets/connect.jpg','社團課堂交流討論剪影'],
+['assets/learn.jpg','小組共學與討論工作坊'],
+['assets/act.jpg','學期末專案發表與團隊合影']];
+return hero('活動紀錄','透過多元社團活動、工作坊與交流現場，<br>連結關心社會議題的同學與合作夥伴。',DATA.activities_imgs[0],'')
++'<section id="club-gallery"><div class="wrap">'+secHead('Club Moments','社團活動剪影')
++'<p class="lead reveal">精選社團課堂共學、圓桌交流與期末成果發表剪影。</p>'
++gallery(photos,'臺大社會創新社活動剪影')
++'<div class="notice-box reveal"><h3>更多活動紀實持續同步中</h3><p>團隊正陸續整理歷屆迎新、組織參訪與跨界講座的活動照片與文字紀錄，更多現場花絮歡迎直接前往官方 Instagram 查看。</p>'
++'<div class="notice-actions">'+extBtn('前往官方 Instagram @ntu_net_impact','https://www.instagram.com/ntu_net_impact/')+'</div></div>'
++'</div></section>';
+}
+
+var WHY_ICONS=['<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M12 17v3M8 21h8"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4.5" r="1.6"/><circle cx="12" cy="19.5" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/></svg>'];
+function pageRecruit(){
+var why=[
+['跨校組隊與交流','與不同學校、科系及背景的夥伴交流，拓展觀點，尋找一起實踐想法的隊友。'],
+['專業業師指導','透過設計思考、AI、簡報與行銷等課程，並從業師的實務經驗與指導中學習。'],
+['創業競賽與企業參訪','與夥伴發展創業構想、練習競賽提案，並透過企業參訪了解真實的營運挑戰。'],
+['企業實習機會','透過社團與企業、社會企業的長期合作，有機會接觸相關實習資源，將社團累積的學習與專案經驗延伸至真實職場。']];
+var recruitIcons=["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a7.5 7.5 0 0 1-7.5 7.5H9l-5 3v-5a7.5 7.5 0 0 1 5-14h4.5a7.5 7.5 0 0 1 7.5 8.5Z\"/><path d=\"M8 9h9M8 13h6\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 21h8M12 17v4M7 3h10v7a5 5 0 0 1-10 0V3ZM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a20 20 0 0 0 18 0M12 12v2\"/></svg>"];
+var facts=[['招生說明會','2027/02/24（三）'],['固定社課時間',weeklyCourseTime()],['臺大三校聯盟學生社費','NT$500／學期'],['校外人士社費','NT$800／學期'],['招募對象與名額','依正式招募公告'],['報名方式','填寫 Google 表單']];
+var timeline=[
+['02/24（三）','開學第一週','招生說明會','了解社團資源、學期課程與加入方式。'],
+['03/01–03/07','開學第二週','面試通知與面試','依招募安排通知申請者並進行面試，個別時間以通知為準。'],
+['面試結束後','','錄取通知','依後續通知確認招募結果與加入安排。']];
+var questions=[
+['沒有創業經驗或不是商管科系，可以加入嗎？','社團課程涵蓋不同領域，歡迎對社會創新與創業有興趣的同學了解。正式申請資格以本學期招募公告為準。'],
+['每週需要投入多少時間？','固定社課為'+weeklyCourseTime()+'，每次兩小時。其他活動時間另行公告，可先參考 2027 春季課程規劃。'],
+['社費是多少？','臺大、臺師大、臺科大三校聯盟學生每學期 NT$500，校外人士每學期 NT$800。'],
+['如何申請？需要面試嗎？','開學第一週舉辦招生說明會，第二週安排面試通知與面試。請點選頁首的「填寫報名表單」完成線上申請，截止日期及面試細節以正式招募公告為準。'],
+['加入社團就能獲得實習嗎？','社團與企業、社會企業有長期合作，社員有機會接觸實習資源，實際機會與申請條件依各合作安排而定。']];
+var registrationUrl='https://docs.google.com/forms/d/e/1FAIpQLSf83JqCVdtVJXUNCBlo9NfW23F20VlYsTByPaTZYbSK9Sv0aQ/viewform';
+var dm='https://ig.me/m/ntu_net_impact';
+return hero('加入我們','2027 春季社員招募<br>跨校組隊、業師指導、創業競賽與企業實習機會。',DATA.recruit_imgs[0],extBtn('填寫報名表單',registrationUrl,true))
++'<section id="recruit-info"><div class="wrap">'+secHead('Recruitment','招募資訊')
++'<dl class="recruit-facts">'+facts.map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>'}).join('')+'</dl>'
++'<p class="recruit-note">三校聯盟包含臺灣大學、臺灣師範大學及臺灣科技大學。說明會時間、地點、申請資格及其他招募細節將於官方社群公告。</p>'
++'</div></section>'
++'<section id="why"><div class="wrap">'+secHead('Why NTU Net Impact','選擇社會創新社的理由')
++'<div class="cards two">'+why.map(function(w,i){return '<article class="card why-card"><span class="why-ic" aria-hidden="true">'+recruitIcons[i]+'</span><h4>'+esc(w[0])+'</h4><p>'+esc(w[1])+'</p></article>'}).join('')+'</div></div></section>'
++'<section id="recruit-timeline"><div class="wrap">'+secHead('Recruitment Timeline','招募時程與加入方式')
++'<ol class="recruit-timeline">'+timeline.map(function(t){return '<li><div class="recruit-date"><strong>'+esc(t[0])+'</strong>'+(t[1]?'<span>'+esc(t[1])+'</span>':'')+'</div><div><h3>'+esc(t[2])+'</h3><p>'+esc(t[3])+'</p></div></li>'}).join('')+'</ol>'
++'<p class="recruit-note">報名開放與截止時間、面試細節及錄取通知日期，以正式招募公告為準。</p></div></section>'
++'<section id="recruit-faq"><div class="wrap">'+secHead('FAQs','常見招募問題')
++'<div class="recruit-questions">'+questions.map(function(q){return '<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join('')+'</div>'
++'<div class="notice-box"><h3>還有其他問題？</h3><p>歡迎透過 Instagram 私訊社團。</p><div class="notice-actions">'+extBtn('Instagram 私訊我們',dm)+'</div></div></div></section>';
+}
+
+function pageAbout(){
+return hero('關於我們','臺大社會創新社（NTU Net Impact）致力於連結對社會議題有熱忱的學生，<br>以創新行動回應真實挑戰。',DATA.about_imgs[0],'')
++'<section id="about-club"><div class="wrap">'+secHead('Who We Are','關於臺大社會創新社')
++'<div class="split"><div class="ph reveal"><img src="assets/mission-photo.jpg" alt="臺大社會創新社圓桌交流合照" loading="lazy"></div>'
++'<div class="reveal d1"><p class="lead">臺大社會創新社（NTU Net Impact Club）是國際非營利組織 Net Impact 的臺大分會。我們匯聚來自不同校系與背景的學生，相信「職涯發展」與「社會影響力」可以相互成就。</p>'
++'<p class="lead">透過社課分享、工作坊、專案實作與跨界交流，我們陪伴社員探索自己關心的社會與永續議題，在實踐中培養解決真實問題的能力。</p>'
++'<div class="notice-actions" style="margin-top:24px">'+extBtn('認識 Net Impact 全球組織','https://www.netimpact.org/')+'</div></div></div></div></section>'
++'<section id="team-list"><div class="wrap">'+secHead('Leadership Team','幹部團隊')
++'<div class="notice-box reveal"><h3>本屆幹部名單整理更新中</h3><p>臺大社會創新社現任幹部名單與團隊分工正在盤點整理，確認後將正式公開於本頁。如有社務洽詢、演講邀請或專案合作需求，歡迎直接透過官方社群或電子郵件與我們聯繫。</p>'
++'<div class="notice-actions">'+extBtn('前往官方 Instagram @ntu_net_impact','https://www.instagram.com/ntu_net_impact/')+extBtn('聯絡我們（NTUNIclub@gmail.com）','mailto:NTUNIclub@gmail.com')+'</div></div>'
++'</div></section>';
+}
+function page404(){return '<section style="padding-top:clamp(140px,22vw,200px)"><div class="wrap center"><h2>找不到這個頁面</h2><p class="lead" style="text-align:center;text-align-last:center">您造訪的頁面目前不存在或已整理更新。</p><div class="more" style="justify-content:center">'+btn('回到首頁','#/')+'</div></div></section>'}
+
+var TITLES={'':'NTU Net Impact Club',course:'社課規劃｜NTU Net Impact Club',resources:'學習資源｜NTU Net Impact Club',projects:'專案實作｜NTU Net Impact Club',activities:'活動紀錄｜NTU Net Impact Club',recruit:'加入我們｜NTU Net Impact Club','about-us':'關於我們｜NTU Net Impact Club'};
+function route(){
+var h=location.hash.replace(/^#\/?/,'');
+var parts=h.split('/').filter(Boolean);
+var app=document.getElementById('app');
+var html,anchor=null,top='';
+if(parts.length===0)html=pageHome();
+else if(parts[0]==='faqs'){html=pageHome();anchor='faqs'}
+else if(parts[0]==='mission-vision'){html=pageHome();anchor='mission'}
+else if(parts[0]==='partners'){html=pageHome();anchor='partners'}
+else if(parts[0]==='course')html=pageCourse();
+else if(parts[0]==='resources'&&parts[1])html=page404();
+else if(parts[0]==='resources')html=pageResources();
+else if(parts[0]==='projects'&&parts[1])html=page404();
+else if(parts[0]==='projects')html=pageProjects();
+else if(parts[0]==='activities')html=pageActivities();
+else if(parts[0]==='recruit')html=pageRecruit();
+else if(parts[0]==='about-us')html=pageAbout();
+else html=page404();
+top=parts[0]||'';document.body.className=(parts[0]||'home')+((parts.length===0||parts[0]==='faqs'||parts[0]==='mission-vision'||parts[0]==='partners')?' home':'');
+document.title=TITLES[top]||TITLES[''];
+document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('active',a.dataset.route===top)});
+app.innerHTML='<div class="page-enter">'+html+'</div>';
+if(!document.body.classList.contains('home')&&app.firstElementChild.firstElementChild&&app.firstElementChild.firstElementChild.classList.contains('hero'))app.firstElementChild.classList.add('page-enter--static-hero');
+document.getElementById('hdr').classList.toggle('solid',!app.querySelector('.hero'));
+closeMenu();
+initPage();
+if(anchor){var el=document.getElementById(anchor);if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth'})},60)}
+else window.scrollTo({top:0,behavior:'instant'});
+onScroll();
+}
+
+// Event marquee: seamless infinite loop by recycling card nodes.
+// Offset advances at a constant px/s; each time it passes one card step,
+// the first card moves to the end and the offset wraps, so a new card is
+// always entering from the right and the strip can never run blank.
+// Track width stays ~viewport + 2 cards (well under mobile layer limits).
+function initMarquee(){
+document.querySelectorAll('[data-marquee]').forEach(function(box){
+if(box.dataset.init)return;box.dataset.init='1';
+var track=box.querySelector('.marquee-track');
+var templates=[track.children[0].cloneNode(true),track.children[1].cloneNode(true)];
+var offset=0,step=0,last=null,visible=false;
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function build(){
+var first=track.children[0];
+step=(first?first.getBoundingClientRect().width:320)+16;
+var need=Math.ceil((box.clientWidth+step)/step)+1;
+need=Math.max(need,4);
+while(track.children.length<need){
+var n=track.children.length;
+var node=templates[n%2].cloneNode(true);
+node.setAttribute('aria-hidden','true');
+var img=node.querySelector('img');if(img)img.alt='';
+track.appendChild(node);
+}
+while(track.children.length>need)track.removeChild(track.lastElementChild);
+offset=step?offset%step:0;
+track.style.transform='translate3d('+(-offset)+'px,0,0)';
+}
+function speed(){return 80}
+function frame(t){
+if(!box.isConnected)return;
+if(last===null)last=t;
+var dt=Math.min(t-last,250);last=t;
+if(visible&&!reduced&&step>0&&!matchMedia('(max-width:809px)').matches){
+offset+=speed()*dt/1000;
+while(offset>=step){offset-=step;track.appendChild(track.firstElementChild)}
+track.style.transform='translate3d('+(-offset)+'px,0,0)';
+}
+requestAnimationFrame(frame);
+}
+build();
+requestAnimationFrame(function(){build();requestAnimationFrame(frame)});
+new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:0}).observe(box);
+var rT;addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(build,150)});
+});
+}
+function initLogoMarquee(){
+if(window._logoCleanup){window._logoCleanup.forEach(function(fn){fn()});}
+window._logoCleanup=[];
+var rows=document.querySelectorAll('[data-logo-marquee] .p-row');
+if(!rows.length)return;
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+rows.forEach(function(row){
+var track=row.querySelector('.p-track');
+if(!track||!track.children.length)return;
+var dir=Number(row.getAttribute('data-dir'))>0?1:-1;
+var speed=Number(row.getAttribute('data-speed'))||30;
+var origCards=Array.prototype.slice.call(track.children);
+var origCount=origCards.length;
+function appendSet(){
+var frag=document.createDocumentFragment();
+origCards.forEach(function(node){
+var cl=node.cloneNode(true);
+cl.setAttribute('aria-hidden','true');
+cl.removeAttribute('title');
+var im=cl.querySelector('img');
+if(im){im.alt='';im.loading='eager';}
+frag.appendChild(cl);
+});
+track.appendChild(frag);
+}
+appendSet();
+var period=0,pos=null,paused=false,inView=true,raf=0,lastTs=0,resizeTimer=0,ioRow=null;
+function measure(keepRatio){
+var oldP=period;
+var ratio=keepRatio&&oldP>0&&pos!==null?(((pos%oldP)+oldP)%oldP)/oldP:(dir>0?1:0);
+track.style.transform='';
+var p=track.children[origCount].getBoundingClientRect().left-track.children[0].getBoundingClientRect().left;
+if(p>0)period=p;
+var minW=Math.max(row.clientWidth,window.innerWidth||0)+period+40;
+var guard=0;
+while(period>0&&track.scrollWidth<minW&&guard<3){appendSet();guard++;}
+pos=dir>0&&ratio===0?period:ratio*period;
+track.style.transform='translate3d('+(-pos).toFixed(2)+'px,0,0)';
+}
+measure(false);
+function cleanup(){
+if(raf){cancelAnimationFrame(raf);raf=0;}
+if(resizeTimer){clearTimeout(resizeTimer);resizeTimer=0;}
+if(ioRow){ioRow.disconnect();ioRow=null;}
+window.removeEventListener('resize',onResize);
+}
+function tick(ts){
+raf=0;
+if(!row.isConnected){cleanup();return;}
+if(!inView||paused){lastTs=0;return;}
+if(!lastTs)lastTs=ts;
+var dt=Math.min(0.05,Math.max(0,(ts-lastTs)/1000));
+lastTs=ts;
+if(period>0&&dt>0){
+if(dir<0){
+pos+=dt*speed;
+if(pos>=period)pos-=period;
+}else{
+pos-=dt*speed;
+if(pos<=0)pos+=period;
+}
+track.style.transform='translate3d('+(-pos).toFixed(2)+'px,0,0)';
+}
+raf=requestAnimationFrame(tick);
+}
+function start(){
+if(!raf&&row.isConnected&&inView&&!paused){
+lastTs=0;
+raf=requestAnimationFrame(tick);
+}
+}
+function onResize(){
+if(!row.isConnected){cleanup();return;}
+clearTimeout(resizeTimer);
+resizeTimer=setTimeout(function(){if(row.isConnected)measure(true)},120);
+}
+row.addEventListener('mouseenter',function(){paused=true});
+row.addEventListener('mouseleave',function(){paused=false;start()});
+row.addEventListener('focusin',function(){paused=true});
+row.addEventListener('focusout',function(){paused=false;start()});
+window.addEventListener('resize',onResize,{passive:true});
+if('IntersectionObserver' in window){
+inView=false;
+ioRow=new IntersectionObserver(function(es){
+es.forEach(function(e){
+inView=e.isIntersecting;
+if(inView)start();
+});
+},{rootMargin:'120px 0px',threshold:0});
+ioRow.observe(row);
+}else{
+start();
+}
+window._logoCleanup.push(cleanup);
+});
+}
+var io=null;
+function initPage(){
+document.querySelectorAll('img').forEach(function(im){im.decoding='async';if(!im.closest('.hero')&&!im.closest('.p-marquee')&&!im.closest('.gal')&&!im.closest('.values')&&!im.closest('.ntuni-ci'))im.loading='lazy'});
+if(io)io.disconnect();
+io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px 30% 0px'});
+document.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el)});
+sweep();setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in')})},1800);
+initMarquee();
+initLogoMarquee();
+document.querySelectorAll('#app .ntuni-home-hero').forEach(function(el){if(window.HomeHero)window.HomeHero.init(el)});
+document.querySelectorAll('#app .ntuni-testimonials').forEach(function(el){if(window.NTUNITestimonials)window.NTUNITestimonials.init(el)});
+document.querySelectorAll('#app .ntuni-ci').forEach(function(el){if(window.InteractiveCurriculumIndex)window.InteractiveCurriculumIndex.init(el,window.NTUNI_CURRICULUM_DATA)});
+// counters
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
+var end=+e.target.dataset.count,suf=e.target.dataset.suffix!==undefined?e.target.dataset.suffix:'+',t0=performance.now();
+(function tick(t){var p=Math.min((t-t0)/1600,1),ease=1-Math.pow(1-p,3);
+e.target.textContent=Math.round(end*ease).toLocaleString('en-US')+suf;if(p<1)requestAnimationFrame(tick)})(t0)})},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+// scroll buttons
+document.querySelectorAll('[data-scroll]').forEach(function(b){b.onclick=function(){var el=document.getElementById(b.dataset.scroll);if(el)el.scrollIntoView({behavior:'smooth'})}});
+// values toggle: only one card expanded at a time (original behaviour).
+// Opening a card closes whichever was open; hovering/focusing another
+// card on desktop also closes a click-opened one so two texts never show.
+document.querySelectorAll('.value[role="button"]').forEach(function(v){
+function closeOthers(){document.querySelectorAll('.value.open').forEach(function(o){if(o!==v){o.classList.remove('open');o.setAttribute('aria-expanded','false')}})}
+function tog(){var willOpen=!v.classList.contains('open');closeOthers();
+v.classList.toggle('open',willOpen);v.setAttribute('aria-expanded',willOpen?'true':'false')}
+v.addEventListener('click',tog);
+v.addEventListener('mouseenter',closeOthers);
+v.addEventListener('focus',closeOthers);
+v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}})});
+// faq
+document.querySelectorAll('.faq-item').forEach(function(item){
+var btn=item.querySelector('button'),ans=item.querySelector('.ans');
+btn.onclick=function(){var open=item.classList.contains('open');
+document.querySelectorAll('.faq-item.open').forEach(function(o){o.classList.remove('open');o.querySelector('.ans').style.maxHeight='0';o.querySelector('button').setAttribute('aria-expanded','false')});
+if(!open){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';btn.setAttribute('aria-expanded','true')}}});
+// rails drag
+document.querySelectorAll('[data-rail]').forEach(function(rail){
+var down=false,sx=0,sl=0;
+rail.addEventListener('pointerdown',function(e){down=true;sx=e.clientX;sl=rail.scrollLeft});
+addEventListener('pointermove',function(e){if(down)rail.scrollLeft=sl-(e.clientX-sx)});
+addEventListener('pointerup',function(){down=false});
+var nav=rail.parentElement.querySelectorAll('[data-gal]');
+nav.forEach(function(b){b.onclick=function(){rail.scrollBy({left:+b.dataset.gal*Math.min(540,innerWidth*.82),behavior:'smooth'})}});
+});
+// carousel: centre slide with half-visible neighbours, smooth sliding loop
+document.querySelectorAll('[data-carousel]').forEach(function(car){
+var track=car.querySelector('.car-track'),slides=track.children,dots=car.querySelector('.dots');
+var real=slides.length-2,idx=1,timer,animating=false;
+for(var i=0;i<real;i++){(function(i){var d=document.createElement('button');d.setAttribute('aria-label','第 '+(i+1)+' 張');if(i===0)d.className='on';d.onclick=function(){goTo(i+1);restart()};dots.appendChild(d)})(i)}
+function place(animate){
+if(!car.isConnected)return;
+// offsetWidth = layout width. getBoundingClientRect() includes the
+// neighbour scale(.85), which shrank the measured step and pushed the
+// centre card right of centre (124px desktop / 64px phone) — the
+// asymmetric "歪掉" layout. Layout width keeps it exactly centred.
+var w=slides[0].offsetWidth,gap=parseFloat(getComputedStyle(track).gap)||24;
+track.style.transition=animate?'':'none';
+track.style.transform='translateX('+(car.clientWidth/2-w/2-idx*(w+gap))+'px)';
+for(var j=0;j<slides.length;j++){slides[j].classList.toggle('on',j===idx);slides[j].classList.toggle('before',j<idx);slides[j].classList.toggle('after',j>idx)}
+var cur=((idx-1)%real+real)%real;
+dots.querySelectorAll('button').forEach(function(d,j){d.classList.toggle('on',j===cur)});
+}
+function settle(){
+if(idx===0){idx=real;place(false)}
+else if(idx===slides.length-1){idx=1;place(false)}
+animating=false;
+}
+function goTo(i){
+if(animating)return;
+idx=i;animating=true;place(true);
+setTimeout(settle,700);
+}
+function restart(){}
+car.querySelector('.prev').onclick=function(){goTo(idx-1);restart()};
+car.querySelector('.next').onclick=function(){goTo(idx+1);restart()};
+for(var s=0;s<slides.length;s++){(function(s){slides[s].onclick=function(){if(s<idx){goTo(idx-1);restart()}else if(s>idx){goTo(idx+1);restart()}}})(s)}
+var startX=null;
+car.addEventListener('pointerdown',function(e){startX=e.clientX});
+car.addEventListener('pointerup',function(e){if(startX===null)return;var dx=e.clientX-startX;startX=null;if(Math.abs(dx)>48){goTo(idx+(dx<0?1:-1));restart()}});
+addEventListener('resize',function(){place(false)});
+place(false);
+restart();
+});
+}
+function sweep(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*1.35)el.classList.add('in')})}
+var hdr=document.getElementById('hdr'),navEl=document.getElementById('nav'),burgerBtn=document.getElementById('burger');
+function closeMenu(){navEl.classList.remove('open');document.documentElement.style.overflow='';if(burgerBtn){burgerBtn.setAttribute('aria-expanded','false');burgerBtn.setAttribute('aria-label','開啟選單')}}
+function onScroll(){var hasHero=!!document.querySelector('#app .hero');hdr.classList.toggle('scrolled',hasHero?scrollY>40:scrollY>8);sweep()}
+addEventListener('scroll',onScroll,{passive:true});
+burgerBtn.onclick=function(){var open=navEl.classList.toggle('open');document.documentElement.style.overflow=open?'hidden':'';this.setAttribute('aria-expanded',open?'true':'false');this.setAttribute('aria-label',open?'關閉選單':'開啟選單')};
+navEl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu)});
+document.querySelector('.brand').addEventListener('click',closeMenu);
+addEventListener('keydown',function(e){if(e.key==='Escape'&&navEl.classList.contains('open'))closeMenu()});
+addEventListener('hashchange',route);
+route();
+setTimeout(sweep,350);setTimeout(sweep,1200);
+</script>
+<script>document.querySelectorAll('.foot-year').forEach(function(e){e.textContent=new Date().getFullYear()});</script></body>
+</html>
