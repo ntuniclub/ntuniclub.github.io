@@ -22,7 +22,7 @@
       '<p class="ntuni-home-hero__desc">與跨領域夥伴一起探索真實社會議題，運用創業思維與商業模式，創造社會影響力。</p>' +
       '<div class="ntuni-home-hero__cta-group">' +
       '<button type="button" class="ntuni-home-hero__cta ntuni-home-hero__cta--primary ntuni-home-hero__cta--center-reveal" data-hero-scroll="semester-curriculum" aria-label="探索學期課程：2027年春季課程">' +
-      '<span class="ntuni-home-hero__cta-label" aria-hidden="true">探索學期課程</span>' +
+      '<span class="ntuni-home-hero__cta-label" aria-hidden="true">探索學期課程<span class="ntuni-home-hero__cta-semester">2027 春季</span></span>' +
       '<span class="ntuni-home-hero__cta-icon" aria-hidden="true">' + ARROW_RIGHT_SVG + '</span>' +
       '<span class="ntuni-home-hero__cta-reveal" aria-hidden="true"><span>2027年春季課程</span><span class="ntuni-home-hero__cta-icon">' + ARROW_RIGHT_SVG + '</span></span>' +
       '</button>' +

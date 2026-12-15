@@ -488,3 +488,38 @@ body.home .ntuni-home-hero .ntuni-home-hero__desc {
     transition: none !important;
   }
 }
+
+/* Touch CTA: both messages remain visible without hover or a second tap.
+   Keep the original single-line curtain reveal for mouse/trackpad users. */
+.ntuni-home-hero__cta-semester {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ntuni-home-hero__cta--center-reveal {
+    min-height: 58px;
+    padding-block: 8px;
+  }
+  .ntuni-home-hero__cta--center-reveal .ntuni-home-hero__cta-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    line-height: 1.25;
+  }
+  .ntuni-home-hero__cta-semester {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #45627D;
+  }
+  .ntuni-home-hero__cta--center-reveal .ntuni-home-hero__cta-reveal {
+    display: none;
+  }
+  .ntuni-home-hero__cta--center-reveal .ntuni-home-hero__cta-icon,
+  .ntuni-home-hero__cta--center-reveal:focus-visible .ntuni-home-hero__cta-icon {
+    transform: translateY(-50%);
+    transition: none;
+  }
+}
