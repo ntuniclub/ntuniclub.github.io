@@ -18,7 +18,7 @@
 
 | 頁面 | 內容 |
 | --- | --- |
-| [首頁](https://ntuniclub.github.io/#/) | 社團特色、學期課程、講者與合作夥伴、幹部心得及常見問題 |
+| [首頁](https://ntuniclub.github.io/#/) | 社團特色、學期課程、講者與合作夥伴、校友與幹部心得、社員學習回饋、歷屆社課問卷回饋及常見問題 |
 | [社課規劃](https://ntuniclub.github.io/#/course) | 學期課程、主題分類與社課資訊 |
 | [專案實作](https://ntuniclub.github.io/#/projects) | 社會創新專案的探索、共創與驗證方法 |
 | [加入我們](https://ntuniclub.github.io/#/recruit) | 社員招募資訊與常見問題 |
@@ -42,7 +42,7 @@
 
 ## 網站開發與維護
 
-本網站採用 HTML、CSS 與原生 JavaScript，使用雜湊路由（hash routing），由 GitHub Pages 提供靜態網站服務，不需要額外的前端建置流程。網站包含響應式版面、互動式課程索引、幹部心得輪播與行動裝置導覽。
+本網站採用 HTML、CSS 與原生 JavaScript，使用雜湊路由（hash routing），由 GitHub Pages 提供靜態網站服務，不需要額外的前端建置流程。網站包含響應式版面、互動式課程索引、校友與幹部心得、社員學習回饋輪播、歷屆社課問卷回饋與行動裝置導覽。
 
 ### 專案結構
 
@@ -53,7 +53,7 @@
 ├── components/
 │   ├── HomeHero/                      # 首頁首屏
 │   ├── InteractiveCurriculumIndex/    # 互動式學期課程
-│   └── Testimonials/                  # 幹部心得輪播
+│   └── Testimonials/                  # 心得輪播與歷屆社課問卷回饋
 └── docs/                              # 設計規格、素材清單與驗證報告
 ```
 
@@ -75,7 +75,7 @@ python3 -m http.server 8000
 | --- | --- |
 | 首頁首屏與主要行動按鈕 | [HomeHero.js](components/HomeHero/HomeHero.js) |
 | 學期課程、分類、時間及圖片設定 | [curriculum.data.js](components/InteractiveCurriculumIndex/curriculum.data.js) |
-| 幹部心得及原始貼文連結 | [Testimonials.js](components/Testimonials/Testimonials.js) |
+| 校友、幹部與社員心得、歷屆社課問卷回饋及來源 | [Testimonials.js](components/Testimonials/Testimonials.js) |
 | 社團介紹、招募、專案、FAQ 與社群連結 | [index.html](index.html) |
 | 網站圖片與標誌 | [assets/](assets/) |
 

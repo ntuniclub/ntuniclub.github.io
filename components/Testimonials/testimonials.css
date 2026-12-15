@@ -44,3 +44,29 @@
   .ntuni-t-sources{justify-self:end}
   @supports(grid-template-rows:subgrid){.ntuni-t-author{min-block-size:0}}
 }
+
+/* Two independent carousels, with contextual historical survey evidence. */
+.ntuni-t-intro{max-width:680px;margin:-10px auto 22px;color:#52748C;font-size:16px;line-height:1.7;text-align:center}
+.ntuni-t-survey{max-width:1080px;margin:42px auto 14px}
+.ntuni-t-survey-heading{text-align:center;margin:0 auto 20px;max-width:700px}
+.ntuni-t-survey-heading h3{font-size:clamp(22px,2.4vw,28px);line-height:1.4;color:#123A60;margin:0 0 8px;font-weight:700}
+.ntuni-t-survey-heading p{font-size:15px;color:#52748C;line-height:1.65;margin:0}
+.ntuni-t-survey-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.ntuni-t-survey-card{min-width:0;box-sizing:border-box;border:1px solid #C7DCE6;background:#F6FAFC;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.ntuni-t-survey-card h4{font-size:17px;line-height:1.45;color:#123A60;font-weight:700;margin:0}
+.ntuni-t-survey-value{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;color:#45627D;font-size:14px;line-height:1.2}
+.ntuni-t-survey-value strong{font-size:clamp(30px,3vw,38px);font-weight:700;line-height:1.1;color:#194C7E;font-variant-numeric:tabular-nums}
+.ntuni-t-survey-value strong span{font-size:.65em}
+.ntuni-t-survey-bar{height:6px;background:#DCE9EF;border-radius:99px;overflow:hidden}
+.ntuni-t-survey-bar span{display:block;height:100%;background:#289BB6;border-radius:99px}
+.ntuni-t-survey-card p{margin:0;font-size:15px;line-height:1.7;color:#36566E;overflow-wrap:anywhere}
+.ntuni-t-survey-card .ntuni-t-survey-breakdown{font-size:13px;color:#45627D}
+.ntuni-t-survey-note{font-size:13px;line-height:1.75;color:#52748C;margin:14px 0 0;text-align:left}
+.ntuni-t-survey-note a{color:#194C7E;text-decoration:underline;text-underline-offset:3px}
+.ntuni-t-survey-note a:focus-visible{outline:2px solid #194C7E;outline-offset:3px}
+@media(max-width:760px){
+  .ntuni-t-intro{margin:-8px auto 18px;font-size:15px}
+  .ntuni-t-survey{margin-top:30px}
+  .ntuni-t-survey-grid{grid-template-columns:1fr;gap:12px}
+  .ntuni-t-survey-card{padding:18px;gap:10px}
+}

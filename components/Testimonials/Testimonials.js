@@ -101,10 +101,104 @@ function authorHtml(e,i){
   if(role)identity+='<span class="ntuni-t-role">'+esc(role)+(career?'':' · '+esc(e.detail))+'</span>';
   else if(!career)identity+='<span class="ntuni-t-role">'+esc(e.detail)+'</span>';
   if(career)identity+='<span class="ntuni-t-career">'+(meta?metaMark:'')+esc(e.detail)+'</span>';
-  return '<div class="ntuni-t-author"><div class="ntuni-t-identity">'+identity+'</div><div class="ntuni-t-sources"><a class="ntuni-t-source" href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer" aria-label="閱讀第 '+(i+1)+' 則心得原文（Instagram，另開視窗）">閱讀原文 ↗</a>'+(e.relatedSource?'<a class="ntuni-t-source" href="'+esc(e.relatedSource)+'" target="_blank" rel="noopener noreferrer">經驗分享圖卡 ↗</a>':'')+'</div></div>';
+  return '<div class="ntuni-t-author"><div class="ntuni-t-identity">'+identity+'</div><div class="ntuni-t-sources"><a class="ntuni-t-source" href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer" aria-label="閱讀第 '+(i+1)+' 則心得原文（Instagram，另開視窗）">'+esc(e.sourceLabel||'閱讀原文 ↗')+'</a>'+(e.relatedSource?'<a class="ntuni-t-source" href="'+esc(e.relatedSource)+'" target="_blank" rel="noopener noreferrer">經驗分享圖卡 ↗</a>':'')+'</div></div>';
+}
+// Curated excerpts from the club's Instagram archive review, 2026-12-16.
+var studentEntries=[
+  {
+    "role": "黃韻文",
+    "detail": "曾參與 NI 專案｜Instagram 留言",
+    "quote": "推～ 之前在NI 跟一群朋友去蘭嶼推廣海洋友善防曬乳🧴有拿青發署的計畫補助（💰）最後也在成果展拿到銀牌！但更重要的是我真的愛上了蘭嶼～ 推薦大家來報名嘿嘿",
+    "source": "https://www.instagram.com/p/DKjiJmDyLds/",
+    "sourceLabel": "查看貼文留言 ↗",
+    "highlights": [
+      "有拿青發署的計畫補助（💰）最後也在成果展拿到銀牌"
+    ]
+  },
+  {
+    "role": "社員回饋",
+    "detail": "設計思考｜議題探索",
+    "quote": "兩個小時一直有發生魔法的感覺... 沒想到可以在那麼短的時間內把龐大的議題找出想聚焦的部分，是個很新奇的體驗！",
+    "source": "https://www.instagram.com/p/C47-drION8e/",
+    "highlights": [
+      "把龐大的議題找出想聚焦的部分"
+    ]
+  },
+  {
+    "role": "社員回饋",
+    "detail": "業師指導｜專案期中回饋",
+    "quote": "專家回饋讓我看見執行專案或訪談時的盲點，原來解決小群體需求、釐清期望傳遞的價值反而對現階段更加有利",
+    "source": "https://www.instagram.com/p/C6Ji5-EyGRc/",
+    "highlights": [
+      "看見執行專案或訪談時的盲點"
+    ]
+  },
+  {
+    "role": "社員回饋",
+    "detail": "ESG 講座｜職涯探索",
+    "quote": "原本對 ESG 的認識只有環境、環保這幾個關鍵詞，但經過今天的分享後，發現 S 是指社會的意思。我未來想做跟弱勢議題有關的工作，也許這會是NGO以外的其他條路。有種發現新可能的感覺😊",
+    "source": "https://www.instagram.com/p/C4Q0LQmRJWa/?img_index=4",
+    "highlights": [
+      "也許這會是NGO以外的其他條路"
+    ]
+  },
+  {
+    "role": "社員回饋",
+    "detail": "專案成果發表｜專家回饋",
+    "quote": "很謝謝專家們提供我們小組之後可以實際調整的方向！尤其是在訪談的部分可以訪當事人身邊的人是我本來沒有想過的。也謝謝你們過程中很認真地聆聽，讓我覺得自己做的專案有被好好重視的感覺！",
+    "source": "https://www.instagram.com/p/C_F1VJOyIMq/",
+    "highlights": [
+      "可以實際調整的方向",
+      "自己做的專案有被好好重視的感覺"
+    ]
+  },
+  {
+    "role": "社員回饋",
+    "detail": "期末社課｜學期心得",
+    "quote": "很棒的社團！！！值得被看到。專業工具與社會議題、創意與討論，分佈的鬆弛有度～",
+    "source": "https://www.instagram.com/p/C_Ap_pnSzJU/?img_index=7",
+    "highlights": [
+      "專業工具與社會議題、創意與討論"
+    ]
+  },
+  {
+    "role": "社員回饋",
+    "detail": "專案實作｜團隊合作",
+    "quote": "過去在團隊中都偏向配合的組員，這次難得當領導專案進度的人很新鮮><也很感謝組員的努力和配合 大家都超棒的",
+    "source": "https://www.instagram.com/p/C7O6v81BEcP/",
+    "highlights": [
+      "這次難得當領導專案進度的人"
+    ]
+  }
+];
+var surveyEntries=[
+  {
+    "percent": 85,
+    "title": "人生百味講座",
+    "context": "從貧窮議題與倡議經驗，理解當事人的處境及社會觀點。"
+  },
+  {
+    "percent": 100,
+    "title": "公民酒吧圓桌交流",
+    "context": "認識組織經營、議題設計與核心價值如何落實於行動。",
+    "breakdown": "60% 非常滿意、40% 滿意"
+  },
+  {
+    "percent": 96,
+    "title": "問題解決課程",
+    "context": "將問題解決架構應用在生活反思、課堂討論與專題實作。"
+  }
+];
+var surveySource='https://www.instagram.com/p/C4RA_G0r-jD/';
+function renderCarousel(items,title){
+  return '<div class="ntuni-t-shell"><div class="ntuni-t-rail" tabindex="0" role="region" aria-label="'+esc(title)+'輪播">'+items.map(function(e,i){return '<article class="ntuni-t-card" aria-label="心得 '+(i+1)+'，共 '+items.length+' 則"><blockquote><span class="ntuni-t-quote" aria-hidden="true">“</span><div class="ntuni-t-copy">'+quoteHtml(e)+'</div></blockquote>'+authorHtml(e,i)+'</article>'}).join('')+'</div><button type="button" class="ntuni-t-arrow ntuni-t-prev" aria-label="上一則'+esc(title)+'">'+arrow+'</button><button type="button" class="ntuni-t-arrow ntuni-t-next" aria-label="下一則'+esc(title)+'">'+arrow+'</button></div><div class="ntuni-t-dots" aria-label="選擇'+esc(title)+'">'+items.map(function(e,i){return '<button type="button" data-index="'+i+'" aria-label="第 '+(i+1)+' 則'+esc(title)+'"></button>'}).join('')+'</div>';
+}
+function renderSurvey(){
+  return '<div class="wrap ntuni-t-survey" aria-labelledby="student-survey-title"><div class="ntuni-t-survey-heading"><h3 id="student-survey-title">歷屆社課問卷回饋</h3><p>從過去的社課問卷，看見社員對不同學習活動的評價。</p></div><div class="ntuni-t-survey-grid">'+surveyEntries.map(function(e){return '<article class="ntuni-t-survey-card"><h4>'+esc(e.title)+'</h4><div class="ntuni-t-survey-value"><strong>'+e.percent+'<span>%</span></strong><span>滿意度</span></div><div class="ntuni-t-survey-bar" aria-hidden="true"><span style="width:'+e.percent+'%"></span></div><p>'+esc(e.context)+'</p>'+(e.breakdown?'<p class="ntuni-t-survey-breakdown">'+esc(e.breakdown)+'</p>':'')+'</article>'}).join('')+'</div><p class="ntuni-t-survey-note">資料來源：<a href="'+esc(surveySource)+'" target="_blank" rel="noopener noreferrer">社團 Instagram 歷屆社課回饋彙整 ↗</a>（2024 年 3 月發布）。滿意度為各場活動「非常滿意」及「滿意」的比例，並非社團整體滿意度；目前整理資料未提供各場問卷樣本數。</p></div>';
 }
 function render(){
-return '<section id="testimonials" class="ntuni-testimonials" aria-labelledby="testimonials-title"><div class="wrap center"><div class="sechead center"><h2 id="testimonials-title">幹部心得</h2></div></div><div class="ntuni-t-shell"><div class="ntuni-t-rail" tabindex="0" role="region" aria-label="幹部心得輪播">'+entries.map(function(e,i){return '<article class="ntuni-t-card" aria-label="心得 '+(i+1)+'，共 '+entries.length+' 則"><blockquote><span class="ntuni-t-quote" aria-hidden="true">“</span><div class="ntuni-t-copy">'+quoteHtml(e)+'</div></blockquote>'+authorHtml(e,i)+'</article>'}).join('')+'</div><button type="button" class="ntuni-t-arrow ntuni-t-prev" aria-label="上一則心得">'+arrow+'</button><button type="button" class="ntuni-t-arrow ntuni-t-next" aria-label="下一則心得">'+arrow+'</button></div><div class="ntuni-t-dots" aria-label="選擇心得">'+entries.map(function(e,i){return '<button type="button" data-index="'+i+'" aria-label="第 '+(i+1)+' 則心得"></button>'}).join('')+'</div></section>';
+  return '<section id="testimonials" class="ntuni-testimonials" aria-labelledby="testimonials-title"><div class="wrap center"><div class="sechead center"><h2 id="testimonials-title">校友與幹部心得</h2></div><p class="ntuni-t-intro">從歷屆 NI 夥伴的經驗，看見社團如何連結職涯、組織經營與個人成長。</p></div>'+renderCarousel(entries,'校友與幹部心得')+'</section>'
+  +'<section id="student-feedback" class="ntuni-testimonials ntuni-t-students" aria-labelledby="student-feedback-title"><div class="wrap center"><div class="sechead center"><h2 id="student-feedback-title">社員學習回饋</h2></div><p class="ntuni-t-intro">從真實專案、業師指導到跨領域交流，聽聽社員在 NI 的學習與實踐經驗。</p></div>'+renderCarousel(studentEntries,'社員學習回饋')+renderSurvey()+'</section>';
 }
 function init(root){
 if(!root||root.dataset.tInit)return;root.dataset.tInit='1';
