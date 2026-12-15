@@ -4,7 +4,7 @@ var entries=[
   {
     "role": "陳柏亨｜創社元老",
     "detail": "Meta｜數據科學家",
-    "quote": "對我而言 NI 最大的收穫是認識一群很棒很獨特的朋友，並陪伴他們做想嘗試的事情，或許有幫上忙，或許只是在旁邊看 XD，都好。",
+    "quote": "對我而言 NI 最大的收穫是認識一群很棒很獨特的朋友，並陪伴他們做想嘗試的事情，或許有幫上忙，或許只是在旁邊看 XD，都好。無論如何，NI 會讓你看到滿不一樣的領域，Enjoy it.",
     "source": "https://www.instagram.com/p/C4RBSJFNfZW/?img_index=2",
     "highlights": [
       "認識一群很棒很獨特的朋友"
