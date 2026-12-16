@@ -1,28 +1,49 @@
 /* HomeHero - Scoped Styles for Homepage Hero Redesign */
 
+/* Shared responsive spacing and minimum height, unchanged from the homepage. */
+:root {
+  --ntuni-hero-padding-top: 104px;
+  --ntuni-hero-padding-bottom: 32px;
+  --ntuni-hero-min-height: 0px;
+}
+@media (min-width: 760px) {
+  :root {
+    --ntuni-hero-padding-top: 126px;
+    --ntuni-hero-padding-bottom: 56px;
+    --ntuni-hero-min-height: clamp(540px, 72svh, 720px);
+  }
+}
+@media (min-width: 1000px) {
+  :root {
+    --ntuni-hero-padding-top: 128px;
+    --ntuni-hero-padding-bottom: 64px;
+    --ntuni-hero-min-height: clamp(520px, 70svh, 700px);
+  }
+}
+
 body.home #app > .page-enter {
   animation: none;
   opacity: 1;
   transform: none;
 }
 
-body.home .ntuni-home-hero {
+body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) {
   --hero-ease: cubic-bezier(0.2, 0, 0, 1);
 
   position: relative;
   display: block;
   width: 100%;
   height: auto;
-  min-height: 0;
+  min-height: var(--ntuni-hero-min-height);
   margin: 0;
-  padding: 104px 0 32px;
+  padding: var(--ntuni-hero-padding-top) 0 var(--ntuni-hero-padding-bottom);
   color: #FFFFFF;
   background: #386C95;
   overflow: hidden;
   isolation: isolate;
 }
 
-body.home .ntuni-home-hero .ntuni-home-hero__bg {
+body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__bg {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -32,7 +53,7 @@ body.home .ntuni-home-hero .ntuni-home-hero__bg {
   background-position: center;
 }
 
-body.home .ntuni-home-hero .ntuni-home-hero__bg img {
+body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__bg img {
   display: block;
   width: 100%;
   height: 100%;
@@ -44,7 +65,7 @@ body.home .ntuni-home-hero .ntuni-home-hero__bg img {
 }
 
 /* Keep the homepage background legible; concentrate the darker scrim where text needs it. Final rendered contrast must be measured. */
-body.home .ntuni-home-hero .ntuni-home-hero__bg::after {
+body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__bg::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -77,7 +98,7 @@ body.home .ntuni-home-hero .ntuni-home-hero__bg::after {
   text-align: left;
 }
 
-body.home .ntuni-home-hero .ntuni-home-hero__heading {
+body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__heading {
   font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   font-size: 32px;
   font-weight: 700;
@@ -95,7 +116,7 @@ body.home .ntuni-home-hero .ntuni-home-hero__heading {
   animation: none;
 }
 
-body.home .ntuni-home-hero .ntuni-home-hero__value {
+body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__value {
   font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   font-size: 16px;
   font-weight: 600;
@@ -146,7 +167,7 @@ body.home .ntuni-home-hero .ntuni-home-hero__value {
   white-space: nowrap;
 }
 
-body.home .ntuni-home-hero .ntuni-home-hero__desc {
+body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__desc {
   font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   font-size: 16px;
   font-weight: 400;
@@ -260,14 +281,12 @@ body.home .ntuni-home-hero .ntuni-home-hero__desc {
 
 /* Medium layout: 760px - 999px */
 @media (min-width: 760px) {
-  body.home .ntuni-home-hero {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) {
     display: flex;
     align-items: center;
-    min-height: clamp(540px, 72svh, 720px);
-    padding: 126px 0 56px;
   }
 
-  body.home .ntuni-home-hero .ntuni-home-hero__bg::after {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__bg::after {
     background: linear-gradient(
       105deg,
       rgba(16, 44, 74, 0.70) 0%,
@@ -288,7 +307,7 @@ body.home .ntuni-home-hero .ntuni-home-hero__desc {
     height: 38px;
   }
 
-  body.home .ntuni-home-hero .ntuni-home-hero__heading {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__heading {
     font-size: 40px;
     margin-top: 0;
   }
@@ -297,13 +316,13 @@ body.home .ntuni-home-hero .ntuni-home-hero__desc {
     --hero-feature-width: 450px;
   }
 
-  body.home .ntuni-home-hero .ntuni-home-hero__value {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__value {
     font-size: 20px;
     margin-top: 24px;
     gap: 24px;
   }
 
-  body.home .ntuni-home-hero .ntuni-home-hero__desc {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__desc {
     font-size: 17px;
     margin-top: 14px;
   }
@@ -321,13 +340,11 @@ body.home .ntuni-home-hero .ntuni-home-hero__desc {
 
 /* Desktop layout: >= 1000px */
 @media (min-width: 1000px) {
-  body.home .ntuni-home-hero {
-    min-height: clamp(520px, 70svh, 700px);
-    padding: 128px 0 64px;
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) {
   }
 
   /* Keep legibility on the left; let the original grain show through on the right. */
-  body.home .ntuni-home-hero .ntuni-home-hero__bg::after {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__bg::after {
     background: linear-gradient(
       100deg,
       rgba(16, 44, 74, 0.72) 0%,
@@ -342,7 +359,7 @@ body.home .ntuni-home-hero .ntuni-home-hero__desc {
     padding-inline: 32px;
   }
 
-  body.home .ntuni-home-hero .ntuni-home-hero__heading {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__heading {
     font-size: 64px;
     margin-top: 0;
   }
@@ -351,13 +368,13 @@ body.home .ntuni-home-hero .ntuni-home-hero__desc {
     --hero-feature-width: 480px;
   }
 
-  body.home .ntuni-home-hero .ntuni-home-hero__value {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__value {
     font-size: 22px;
     margin-top: 28px;
     gap: 30px;
   }
 
-  body.home .ntuni-home-hero .ntuni-home-hero__desc {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__desc {
     font-size: 18px;
     margin-top: 16px;
   }
@@ -377,8 +394,8 @@ body.home .ntuni-home-hero .ntuni-home-hero__desc {
     margin-inline: auto;
   }
 
-  body.home .ntuni-home-hero .ntuni-home-hero__heading,
-  body.home .ntuni-home-hero .ntuni-home-hero__value {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__heading,
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__value {
     margin-inline: auto;
   }
 
@@ -393,7 +410,7 @@ body.home .ntuni-home-hero .ntuni-home-hero__desc {
     display: inline;
     white-space: normal;
   }
-  body.home .ntuni-home-hero .ntuni-home-hero__value {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__value {
     grid-template-columns: 1fr;
     gap: 12px;
   }
@@ -408,21 +425,21 @@ body.home .ntuni-home-hero .ntuni-home-hero__desc {
 /* Home hero entrance sequence — reuse the shared subpage fadeUp motion.
    Keep the page wrapper and background static to avoid moving the entire page. */
 @media (prefers-reduced-motion: no-preference) {
-  body.home .ntuni-home-hero .ntuni-home-hero__heading,
-  body.home .ntuni-home-hero .ntuni-home-hero__feature,
-  body.home .ntuni-home-hero .ntuni-home-hero__desc,
-  body.home .ntuni-home-hero .ntuni-home-hero__cta {
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__heading,
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__feature,
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__desc,
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__cta {
     animation: fadeUp .9s var(--ease) both;
   }
-  body.home .ntuni-home-hero .ntuni-home-hero__heading { animation-duration: .75s; animation-delay: 0s; }
-  body.home .ntuni-home-hero .ntuni-home-hero__feature:nth-child(1) { animation-delay: .12s; }
-  body.home .ntuni-home-hero .ntuni-home-hero__feature:nth-child(2) { animation-delay: .18s; }
-  body.home .ntuni-home-hero .ntuni-home-hero__feature:nth-child(3) { animation-delay: .24s; }
-  body.home .ntuni-home-hero .ntuni-home-hero__desc { animation-delay: .32s; }
-  body.home .ntuni-home-hero .ntuni-home-hero__cta--primary { animation-delay: .44s; }
-  body.home .ntuni-home-hero .ntuni-home-hero__cta--secondary { animation-delay: .50s; }
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__heading { animation-duration: .75s; animation-delay: 0s; }
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__feature:nth-child(1) { animation-delay: .12s; }
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__feature:nth-child(2) { animation-delay: .18s; }
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__feature:nth-child(3) { animation-delay: .24s; }
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__desc { animation-delay: .32s; }
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__cta--primary { animation-delay: .44s; }
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__cta--secondary { animation-delay: .50s; }
   /* Keyboard focus must never land on an invisible, delayed action. */
-  body.home .ntuni-home-hero .ntuni-home-hero__cta:focus-visible { animation: none; opacity: 1; transform: none; }
+  body .ntuni-home-hero:is(.hero,.ntuni-hero-reference) .ntuni-home-hero__cta:focus-visible { animation: none; opacity: 1; transform: none; }
 }
 
 /* Approved motion D: center-out curtain reveal. Fixed label footprint,
@@ -522,4 +539,33 @@ body.home .ntuni-home-hero .ntuni-home-hero__desc {
     transform: translateY(-50%);
     transition: none;
   }
+}
+
+/* Inert homepage layout reference shares the same grid cell with subpage
+   content, so its responsive natural height establishes the baseline.
+   Content may expand rather than clip when text is enlarged. */
+body:not(.home) #app .hero--shared-height {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: 0;
+  padding: 0;
+}
+body:not(.home) #app .hero--shared-height > .ntuni-hero-reference,
+body:not(.home) #app .hero--shared-height > .hero-grid {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+body:not(.home) #app .hero--shared-height > .ntuni-hero-reference {
+  visibility: hidden;
+  pointer-events: none;
+  align-self: start;
+}
+.ntuni-hero-reference, .ntuni-hero-reference * {
+  animation: none !important;
+  transition: none !important;
+}
+body:not(.home) #app .hero--shared-height > .hero-grid {
+  align-self: center;
+  padding-block: var(--ntuni-hero-padding-top) var(--ntuni-hero-padding-bottom);
 }

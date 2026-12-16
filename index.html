@@ -1057,7 +1057,7 @@ body:not(.home) .hero-grid{gap:28px}
 }
 </style>
 <link rel="stylesheet" href="components/InteractiveCurriculumIndex/curriculum.styles.css?v=a1bc54bf">
-<link rel="stylesheet" href="components/HomeHero/home-hero.styles.css?v=touch-semester-20261216">
+<link rel="stylesheet" href="components/HomeHero/home-hero.styles.css?v=shared-hero-height-20261216">
 <link rel="stylesheet" href="components/Testimonials/testimonials.css?v=student-feedback-20261216">
 <noscript><style>@media(min-width:810px){#hdr{background:rgba(255,255,255,.95);box-shadow:0 4px 20px rgba(18,58,96,.08)}#hdr .brand,#hdr #nav a{color:#123A60}}body section#semester-curriculum.ntuni-ci{padding-top:96px}</style></noscript>
 <style id="recruit-spring-2027">
@@ -1103,7 +1103,7 @@ body.recruit .recruit-questions p{margin:10px 0 0;font-size:16px;line-height:1.7
 </div>
 
 </div></footer>
-<script src="components/HomeHero/HomeHero.js?v=touch-semester-20261216"></script>
+<script src="components/HomeHero/HomeHero.js?v=shared-hero-height-20261216"></script>
 <!-- Update the testimonial script version whenever its content changes to avoid stale browser/CDN caches. -->
 <script src="components/Testimonials/Testimonials.js?v=student-feedback-20261216"></script>
 <script src="components/InteractiveCurriculumIndex/curriculum.data.js?v=f2ce13c7"></script>
@@ -1113,7 +1113,7 @@ var DATA={"projects":[],"articles":[],"home_imgs":[],"activities_imgs":[],"about
 var H=DATA.home_imgs,ACT=DATA.activities_imgs,AB=DATA.about_imgs;
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function chars(t){var i=0;return t.split('<br>').map(function(line){return line.split(' ').map(function(w){return '<span class="word">'+w.split('').map(function(c){return '<span class="ch" style="animation-delay:'+(i++*0.028)+'s">'+esc(c)+'</span>'}).join('')+'</span>'}).join(' ')}).join('<br>')}
-function hero(title,sub,img,cta){return '<div class="hero"><div class="bg" aria-hidden="true"><img src="assets/home-hero-blue-sticky-notes.webp" alt="" decoding="async"></div><div class="wrap hero-grid hero-grid--text-only"><div><h1'+((title.indexOf('Inspire')===0||title.indexOf('Impactful')===0)?' class="en"':'')+'>'+chars(title)+'</h1><p>'+sub+'</p>'+(cta?'<div class="cta">'+cta+'</div>':'')+'</div></div></div>'}
+function hero(title,sub,img,cta){var reference=window.HomeHero&&window.HomeHero.renderReference?window.HomeHero.renderReference():'';return '<div class="hero'+(reference?' hero--shared-height':'')+'"><div class="bg" aria-hidden="true"><img src="assets/home-hero-blue-sticky-notes.webp" alt="" decoding="async"></div>'+reference+'<div class="wrap hero-grid hero-grid--text-only"><div><h1'+((title.indexOf('Inspire')===0||title.indexOf('Impactful')===0)?' class="en"':'')+'>'+chars(title)+'</h1><p>'+sub+'</p>'+(cta?'<div class="cta">'+cta+'</div>':'')+'</div></div></div>'}
 var IC={
 right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
 down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v13M6 13l6 6 6-6"/></svg>',
@@ -1467,7 +1467,7 @@ document.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el
 sweep();setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in')})},1800);
 initMarquee();
 initLogoMarquee();
-document.querySelectorAll('#app .ntuni-home-hero').forEach(function(el){if(window.HomeHero)window.HomeHero.init(el)});
+document.querySelectorAll('#app .hero.ntuni-home-hero').forEach(function(el){if(window.HomeHero)window.HomeHero.init(el)});
 document.querySelectorAll('#app .ntuni-testimonials').forEach(function(el){if(window.NTUNITestimonials)window.NTUNITestimonials.init(el)});
 document.querySelectorAll('#app .ntuni-ci').forEach(function(el){if(window.InteractiveCurriculumIndex)window.InteractiveCurriculumIndex.init(el,window.NTUNI_CURRICULUM_DATA)});
 // counters

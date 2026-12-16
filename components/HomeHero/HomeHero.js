@@ -7,13 +7,16 @@
     '<path d="m12 5 7 7-7 7"/>' +
     '</svg>';
 
-  function renderHomeHero() {
+  function renderHomeHero(referenceOnly) {
     return (
-      '<section class="hero ntuni-home-hero" aria-labelledby="home-hero-heading">' +
-      '<div class="bg ntuni-home-hero__bg" aria-hidden="true"></div>' +
+      (referenceOnly
+        ? '<div class="ntuni-home-hero ntuni-hero-reference" aria-hidden="true" inert>'
+        : '<section class="hero ntuni-home-hero" aria-labelledby="home-hero-heading"><div class="bg ntuni-home-hero__bg" aria-hidden="true"></div>') +
       '<div class="ntuni-home-hero__container">' +
       '<div class="ntuni-home-hero__text">' +
-      '<h1 id="home-hero-heading" class="ntuni-home-hero__heading">臺大社會創新社</h1>' +
+      (referenceOnly
+        ? '<div class="ntuni-home-hero__heading">臺大社會創新社</div>'
+        : '<h1 id="home-hero-heading" class="ntuni-home-hero__heading">臺大社會創新社</h1>') +
       '<ul class="ntuni-home-hero__value" aria-label="社團三大特色">' +
       '<li class="ntuni-home-hero__vline ntuni-home-hero__feature"><span class="ntuni-home-hero__feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="ntuni-home-hero__seg">跨校組隊</span></li>' +
       '<li class="ntuni-home-hero__vline ntuni-home-hero__feature"><span class="ntuni-home-hero__feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6a4 4 0 0 0-4 4v3a4 4 0 0 0 4 4h1l3 3v-3h4a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4Z"/><path d="M22 9v6a4 4 0 0 1-4 4h-1v3l-3-3h-3"/><path d="M7 8h6M7 11h4"/></svg></span><span class="ntuni-home-hero__seg">業師指導</span></li>' +
@@ -30,7 +33,7 @@
       '</div>' +
       '</div>' +
       '</div>' +
-      '</section>'
+      (referenceOnly ? '</div>' : '</section>')
     );
   }
 
@@ -116,7 +119,8 @@
   }
 
   global.HomeHero = {
-    render: renderHomeHero,
+    render: function () { return renderHomeHero(false); },
+    renderReference: function () { return renderHomeHero(true); },
     init: initHomeHero
   };
 })(typeof window !== 'undefined' ? window : this);
