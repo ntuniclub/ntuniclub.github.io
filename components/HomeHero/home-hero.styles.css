@@ -560,3 +560,21 @@ body:not(.home) #app .hero--shared-height > .hero-grid {
 body:not(.home) #app .hero .bg::after {
   background: var(--ntuni-home-hero-overlay);
 }
+
+/* Homepage positioning: follow the new visual reading order while preserving
+   the shared reference, static background, and original CTA motion. */
+body.home .ntuni-home-hero.hero .ntuni-home-hero__positioning {
+  width: min(100%, var(--hero-feature-width));
+  text-align: center;
+  font-weight: 500;
+  margin-inline: auto;
+}
+@media (min-width: 1000px) {
+  body.home .ntuni-home-hero.hero .ntuni-home-hero__positioning { margin-inline: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.home .ntuni-home-hero.hero .ntuni-home-hero__positioning { animation-delay: .12s; }
+  body.home .ntuni-home-hero.hero .ntuni-home-hero__feature:nth-child(1) { animation-delay: .20s; }
+  body.home .ntuni-home-hero.hero .ntuni-home-hero__feature:nth-child(2) { animation-delay: .26s; }
+  body.home .ntuni-home-hero.hero .ntuni-home-hero__feature:nth-child(3) { animation-delay: .32s; }
+}
