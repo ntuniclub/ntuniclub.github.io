@@ -1082,6 +1082,52 @@ body.recruit .recruit-questions p{margin:10px 0 0;font-size:16px;line-height:1.7
 @media(max-width:600px){body.recruit .recruit-facts{gap:10px}body.recruit .recruit-facts>div{padding:15px 12px}body.recruit .recruit-timeline li{grid-template-columns:minmax(0,1fr);gap:9px;padding:18px 0}body.recruit .recruit-date{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:8px}body.recruit .recruit-questions details{padding:14px 15px}}
 @media(max-width:340px){body.recruit .recruit-facts{grid-template-columns:1fr}}
 </style>
+<style id="spring-course-2027">
+/* Spring 2027 course highlights and timetable: course-page only. */
+body.course #course-highlights,body.course #course-schedule{padding:70px 0 0}
+body.course #course-highlights .wrap,body.course #course-schedule .wrap{max-width:1280px}
+body.course #course-highlights .sechead h2,body.course #course-schedule .sechead h2{margin:0;color:#123a60;font-weight:700;opacity:1;font-size:clamp(28px,3vw,36px);line-height:1.3}
+body.course .spring-kicker{font-size:16px;color:#52748c;margin:8px 0 24px;font-weight:500}
+body.course .spring-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body.course .spring-feature{border:1px solid #d7e4ee;border-radius:12px;padding:25px 24px 23px;background:#f4f8fc;min-width:0}
+body.course .spring-feature-symbol{width:36px;height:36px;color:var(--deep);margin:0 0 15px}
+body.course .spring-feature-symbol svg{width:100%;height:100%;display:block}
+body.course .spring-feature h3{font-size:clamp(18px,1.7vw,23px);font-weight:700;color:var(--deep);line-height:1.5;margin:0 0 8px}
+body.course .spring-feature p{font-size:16px;color:#415363;line-height:1.65;margin:0}
+body.course #course-schedule{padding-top:64px}
+body.course .spring-schedule-note{font-size:15px;color:#526575;line-height:1.6;margin:10px 0 22px}
+body.course .spring-schedule{width:100%;border:1px solid #d7e4ee;border-radius:12px;overflow:hidden;background:#fff}
+body.course .spring-schedule-head,body.course .spring-schedule-row{display:grid;grid-template-columns:148px minmax(0,1fr) minmax(156px,23%);gap:24px;align-items:center;padding:16px 24px}
+body.course .spring-schedule-head{background:var(--deep);color:white;font-size:15px;font-weight:600}
+body.course .spring-schedule-row{border-bottom:1px solid #e4edf3;min-height:66px}
+body.course .spring-schedule-row:last-child{border-bottom:0}
+body.course .spring-date{display:flex;align-items:baseline;gap:9px;white-space:nowrap;color:var(--deep)}
+body.course .spring-date strong{font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+body.course .spring-date span{font-size:13px;font-weight:500;color:#526b7e}
+body.course .spring-event{font-size:17px;font-weight:600;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+body.course .spring-speaker{font-size:15px;line-height:1.5;color:#526575;min-width:0;overflow-wrap:anywhere}
+body.course .spring-special .spring-date{color:#276d96}
+body.course .spring-pending .spring-event,body.course .spring-pending .spring-speaker{font-weight:400;color:#64788a}
+body.course .spring-subnote{font-size:14px;color:#526575;margin:14px 0 0;line-height:1.6}
+@media(max-width:809px){
+ body.course #course-highlights,body.course #course-schedule{padding-top:50px}
+ body.course .spring-highlights{grid-template-columns:1fr;gap:12px}
+ body.course .spring-feature{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 14px;padding:18px}
+ body.course .spring-feature-symbol{width:30px;height:30px;grid-row:1/3;margin:2px 0 0}
+ body.course .spring-feature h3{font-size:18px;margin:0}
+ body.course .spring-feature p{font-size:14px;grid-column:2}
+ body.course .spring-schedule-head{display:none}
+ body.course .spring-schedule-row{grid-template-columns:70px minmax(0,1fr);gap:4px 12px;padding:13px 14px;min-height:68px}
+ body.course .spring-date{grid-row:1/3;align-self:center;flex-direction:column;gap:2px}
+ body.course .spring-date strong{font-size:17px}
+ body.course .spring-event{font-size:15px}
+ body.course .spring-speaker{grid-column:2;font-size:13px}
+ body.course .spring-kicker{font-size:14px;margin-bottom:18px}
+ body.course .spring-schedule-note{font-size:14px;margin-bottom:15px}
+}
+
+
+</style>
 </head>
 <body>
 <header id="hdr"><div class="wrap bar">
@@ -1184,9 +1230,36 @@ return (window.HomeHero?window.HomeHero.render():'')
 +'</div></section>';
 }
 
+function springCourseHighlights(){
+  return "<section id=\"course-highlights\"><div class=\"wrap\"><div class=\"sechead\"><h2>課程特色</h2></div><p class=\"spring-kicker\">115-2 學期課程 · 2027 春季</p><div class=\"spring-highlights\">"
+  +"<article class=\"spring-feature\"><span class=\"spring-feature-symbol\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6m-5 4h4M8 14c-1.3-1-3-3-3-6a7 7 0 1 1 14 0c0 3-1.7 5-3 6-.6.6-1 1.3-1 2h-6c0-.7-.4-1.4-1-2Z\"/></svg></span><h3>創業 × 設計思考工作坊</h3><p>找痛點、發想創業點子</p></article>"
+  +"<article class=\"spring-feature\"><span class=\"spring-feature-symbol\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 21h8m-4-4v4M7 3h10v7a5 5 0 0 1-10 0V3Zm0 2H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4\"/></svg></span><h3>比賽投稿技巧</h3><p>業師專題指導、創業競賽技巧</p></article>"
+  +"<article class=\"spring-feature\"><span class=\"spring-feature-symbol\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3h18m-2 0v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3m3 18 4-5 4 5m-8-10 3-3 2 2 3-4\"/></svg></span><h3>設計與行銷</h3><p>簡報與說故事、社群行銷與個人品牌</p></article></div></div>"
+  +"</section>";
+}
+function springCourseSchedule(){
+  return "<section id=\"course-schedule\"><div class=\"wrap\"><div class=\"sechead\"><h2>學期課表</h2></div><p class=\"spring-schedule-note\">固定社課時間：每週三 19:00–21:00。週六及暑期活動另行公告。</p><div class=\"spring-schedule\" role=\"table\" aria-label=\"115-2 學期課表\"><div class=\"spring-schedule-head\" role=\"row\"><span role=\"columnheader\">日期</span><span role=\"columnheader\">課程名稱</span><span role=\"columnheader\">講師</span></div>"
+  +"<div class=\"spring-schedule-row\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-02-24\"><strong>02/24</strong><span>週三</span></time><div class=\"spring-event\" role=\"cell\">迎新活動｜創意故事力</div><div class=\"spring-speaker\" role=\"cell\">黑喜</div></div>"
+  +"<div class=\"spring-schedule-row\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-03-03\"><strong>03/03</strong><span>週三</span></time><div class=\"spring-event\" role=\"cell\">設計思考工作坊｜找痛點</div><div class=\"spring-speaker\" role=\"cell\">黑喜</div></div>"
+  +"<div class=\"spring-schedule-row\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-03-10\"><strong>03/10</strong><span>週三</span></time><div class=\"spring-event\" role=\"cell\">設計思考工作坊｜發想創業點子</div><div class=\"spring-speaker\" role=\"cell\">黑喜</div></div>"
+  +"<div class=\"spring-schedule-row spring-special\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-03-20\"><strong>03/20</strong><span>週六</span></time><div class=\"spring-event\" role=\"cell\">跨校社團創業發想交流日</div><div class=\"spring-speaker\" role=\"cell\">黑喜</div></div>"
+  +"<div class=\"spring-schedule-row\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-03-24\"><strong>03/24</strong><span>週三</span></time><div class=\"spring-event\" role=\"cell\">AI 融入創業實戰教學</div><div class=\"spring-speaker\" role=\"cell\">淡江新創設社社長</div></div>"
+  +"<div class=\"spring-schedule-row\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-04-07\"><strong>04/07</strong><span>週三</span></time><div class=\"spring-event\" role=\"cell\">「出租爺奶」社會企業專題演講</div><div class=\"spring-speaker\" role=\"cell\">邱瑜</div></div>"
+  +"<div class=\"spring-schedule-row\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-04-21\"><strong>04/21</strong><span>週三</span></time><div class=\"spring-event\" role=\"cell\">簡報與說故事技巧</div><div class=\"spring-speaker\" role=\"cell\">校內老師</div></div>"
+  +"<div class=\"spring-schedule-row\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-04-28\"><strong>04/28</strong><span>週三</span></time><div class=\"spring-event\" role=\"cell\">社會創新創業入門</div><div class=\"spring-speaker\" role=\"cell\">校內老師</div></div>"
+  +"<div class=\"spring-schedule-row\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-05-05\"><strong>05/05</strong><span>週三</span></time><div class=\"spring-event\" role=\"cell\">社群行銷與個人品牌</div><div class=\"spring-speaker\" role=\"cell\">胖胖</div></div>"
+  +"<div class=\"spring-schedule-row\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-05-12\"><strong>05/12</strong><span>週三</span></time><div class=\"spring-event\" role=\"cell\">業師專題指導｜創業競賽技巧</div><div class=\"spring-speaker\" role=\"cell\">黑喜</div></div>"
+  +"<div class=\"spring-schedule-row spring-pending\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-05-19\"><strong>05/19</strong><span>週三</span></time><div class=\"spring-event\" role=\"cell\">課程待確認</div><div class=\"spring-speaker\" role=\"cell\">待確認</div></div>"
+  +"<div class=\"spring-schedule-row spring-special\" role=\"row\"><time class=\"spring-date\" role=\"cell\" datetime=\"2027-05-29\"><strong>05/29</strong><span>週六</span></time><div class=\"spring-event\" role=\"cell\">社會企業參訪</div><div class=\"spring-speaker\" role=\"cell\">待確認</div></div>"
+  +"<div class=\"spring-schedule-row\" role=\"row\"><div class=\"spring-date\" role=\"cell\"><strong>7 月</strong><span>日期待定</span></div><div class=\"spring-event\" role=\"cell\">一日社會創新創業戰鬥營</div><div class=\"spring-speaker\" role=\"cell\">黑喜（顧問）</div></div></div><p class=\"spring-subnote\">暫定課表，課程日期、講師及地點以社團正式公告為準。</p></div>"
+  +"</section>";
+}
+
 function pageCourse(){
 var d=window.NTUNI_CURRICULUM_DATA;
 return hero('社課規劃','從社會議題探索、跨校交流到業師指導與創業實戰，<br>與不同背景的夥伴一起學習，將想法化為行動。',DATA.course_imgs[0],'')
++springCourseHighlights()
++springCourseSchedule()
 +'<section id="roadmap"><div class="wrap">'+secHead('Curriculum','學期課程')
 +'<p class="course-semester-subtitle">'+esc(d?d.subtitle:'')+'</p>'
 +courseDetailsHtml(d)
