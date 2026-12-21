@@ -1143,6 +1143,17 @@ body.course .spring-subnote{font-size:14px;color:#526575;margin:14px 0 0;line-he
 @media(max-width:900px){#team-list .current-leadership-grid,#competition-advisors .current-leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:600px){#team-list .current-leadership-grid,#competition-advisors .current-leadership-grid{grid-template-columns:minmax(0,1fr);gap:12px}#team-list .current-person,#competition-advisors .current-person{padding:22px 20px}}
 </style>
+<style id="advisor-profile-layout">
+#competition-advisors .current-advisor-layout{margin-top:24px}
+#competition-advisors .current-advisor{max-width:100%;padding:32px}
+#competition-advisors .advisor-specialty{margin-top:10px;color:var(--mut);font-size:16px;line-height:1.6}
+#competition-advisors .advisor-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:24px;padding-top:22px;border-top:1px solid rgba(56,108,150,.16)}
+#competition-advisors .advisor-details h4{margin:0 0 12px;color:var(--deep);font-size:17px;font-weight:700;line-height:1.5}
+#competition-advisors .advisor-details ul{margin:0;padding-left:1.2em;color:var(--mut);font-size:16px;line-height:1.7}
+#competition-advisors .advisor-details li+li{margin-top:5px}
+#competition-advisors .advisor-profile-link{display:inline-block;margin-top:24px;color:var(--blue2);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){#competition-advisors .current-advisor{padding:22px 20px}#competition-advisors .advisor-details{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
 </head>
 <body>
 <header id="hdr"><div class="wrap bar">
@@ -1362,7 +1373,7 @@ return hero('關於我們','臺大社會創新社（NTU Net Impact）致力於�
 +'<article class="current-person reveal"><p>副社長</p><h3>吳發杰</h3><div class="current-person-education">臺大地理系</div></article>'
 +'<article class="current-person reveal"><p>副社長</p><h3>陳旻鈺</h3><div class="current-person-education">政大社會所碩二<br>大學主修化工</div></article></div></div></section>'
 +'<section id="competition-advisors"><div class="wrap">'+secHead('Startup Competition Advisors','創業競賽顧問')
-+'<div class="current-leadership-grid"><article class="current-person reveal"><p>創業競賽顧問</p><h3>彭啟東（黑喜）</h3></article></div>'
++'<div class="current-advisor-layout"><article class="current-person current-advisor reveal"><p>創業競賽顧問</p><h3>彭啟東（黑喜）</h3><div class="advisor-specialty">未來學家・服務設計師・創業家</div><div class="advisor-details"><div><h4>現職</h4><ul><li>未來敘事工場 執行長</li><li>共享爺奶 執行長</li><li>淡江大學策略遠見研究中心 未來學顧問</li><li>淡江大學、世新大學 兼任講師</li></ul></div><div><h4>創業實績</h4><ul><li>國科會 FITI 創新創業激勵計畫40強</li><li>教育部 U-start 創新創業計畫</li><li>長庚大學創新創業競賽最佳潛力獎</li><li>淡江大學創新創業首獎</li></ul></div></div><a class="advisor-profile-link" href="https://www.scinarrative.com/about-9" target="_blank" rel="noopener noreferrer">完整個人介紹</a></article></div>'
 +'</div></section>';
 }
 function page404(){return '<section style="padding-top:clamp(140px,22vw,200px)"><div class="wrap center"><h2>找不到這個頁面</h2><p class="lead" style="text-align:center;text-align-last:center">您造訪的頁面目前不存在或已整理更新。</p><div class="more" style="justify-content:center">'+btn('回到首頁','#/')+'</div></div></section>'}
