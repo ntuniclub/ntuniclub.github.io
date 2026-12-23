@@ -1,0 +1,70 @@
+/* Scoped to the upcoming events page; uses the site's shared brand tokens. */
+#app .ntuni-upcoming{padding:clamp(118px,12vw,162px) 0 38px;color:var(--ink)}
+#app .ntuni-upcoming .ue-wrap{max-width:1000px}
+.ntuni-upcoming h1{font-size:clamp(34px,3.4vw,46px);font-weight:600;letter-spacing:-.01em;line-height:1.3;text-align:center;margin:0 0 36px}
+.ntuni-upcoming .ue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px}
+.ntuni-upcoming .ue-card{position:relative;min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid #e3ebf2;border-radius:10px;box-shadow:0 15px 32px rgba(56,108,149,.16),0 4px 10px rgba(56,108,149,.07);transition:box-shadow .4s var(--ease),border-color .4s var(--ease)}
+.ntuni-upcoming .ue-poster{display:block;overflow:hidden;border-radius:9px 9px 0 0;aspect-ratio:674/402;background:var(--pale)}
+.ntuni-upcoming .ue-poster img{width:100%;height:100%;object-fit:contain;transition:transform .45s var(--ease);transform-origin:center}
+.ntuni-upcoming .ue-date{display:flex;align-items:center;flex-wrap:wrap;gap:7px;background:#f5f9fd;color:var(--deep);border-bottom:1px solid #e3ebf2;padding:12px 18px;font-size:15px}
+.ntuni-upcoming .ue-date time{font-weight:600;font-variant-numeric:tabular-nums}
+.ntuni-upcoming .ue-hours{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ntuni-upcoming svg{width:18px;height:18px;flex:none;vertical-align:middle}
+.ntuni-upcoming .ue-date svg,.ntuni-upcoming .ue-location svg{color:var(--blue)}
+.ntuni-upcoming .ue-info{padding:20px 20px 16px;display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+.ntuni-upcoming .ue-info h2{font-size:clamp(20px,2vw,25px);font-weight:600;line-height:1.5;margin:0 0 18px;color:var(--ink);letter-spacing:-.015em;overflow-wrap:anywhere;text-wrap:initial}
+.ntuni-upcoming .ue-title{color:inherit;text-decoration:none;background-image:linear-gradient(var(--blue),var(--blue));background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-size .4s var(--ease)}
+.ntuni-upcoming .ue-title:focus-visible{background-size:100% 2px}
+.ntuni-upcoming .ue-poster:focus-visible img{transform:scale(1.045)}
+.ntuni-upcoming .ue-location{display:flex;align-items:flex-start;gap:7px;margin:auto 0 12px;color:var(--mut);font-size:14px;line-height:1.6}
+.ntuni-upcoming .ue-location svg{margin-top:2px}
+.ntuni-upcoming .ue-fee{display:flex;align-items:center;gap:6px;background:var(--pale);color:var(--deep);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:500}
+.ntuni-upcoming .ue-fee span{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.ntuni-upcoming .ue-actions{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:10px;padding:0 20px 22px}
+.ntuni-upcoming .ue-primary,.ntuni-upcoming .ue-secondary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;width:100%;padding:6px 9px 6px 13px;border-radius:999px;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap;cursor:pointer;transition:background .4s var(--spring),color .4s var(--spring)}
+.ntuni-upcoming .ue-primary{background:var(--pale);color:var(--deep);justify-content:space-between}
+.ntuni-upcoming .ue-arrow{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:var(--blue);color:white;flex:none;transition:background .4s var(--spring),color .4s var(--spring)}
+.ntuni-upcoming .ue-arrow svg{width:18px;height:18px}
+.ntuni-upcoming .ue-secondary{background:#fff;color:var(--blue);border:1px solid var(--blue);list-style:none}
+.ntuni-upcoming .ue-secondary::-webkit-details-marker{display:none}
+.ntuni-upcoming .ue-secondary::marker{content:""}
+.ntuni-upcoming .ue-secondary svg{width:16px;height:16px}
+.ntuni-upcoming .ue-calendar{position:relative;min-width:0}
+.ntuni-upcoming .ue-calendar[open] .ue-secondary{background:var(--pale)}
+.ntuni-upcoming .ue-calendar[open] .ue-secondary svg:last-child{transform:rotate(180deg)}
+.ntuni-upcoming .ue-calendar-menu{position:absolute;right:0;bottom:calc(100% + 8px);display:grid;min-width:215px;padding:6px;background:#fff;border:1px solid #dce6f0;border-radius:10px;box-shadow:0 12px 28px rgba(39,80,115,.20);z-index:4}
+.ntuni-upcoming .ue-calendar:not([open]) .ue-calendar-menu{display:none}
+.ntuni-upcoming .ue-calendar-menu a,.ntuni-upcoming .ue-calendar-menu button{display:flex;align-items:center;min-height:44px;padding:9px 10px;border-radius:6px;text-align:left;color:var(--deep);font-size:14px;line-height:1.5}
+.ntuni-upcoming .ue-calendar-menu a:hover,.ntuni-upcoming .ue-calendar-menu button:hover{background:var(--pale)}
+@media(hover:hover) and (pointer:fine){
+  .ntuni-upcoming .ue-card:hover{border-color:#b8cfdf;box-shadow:0 19px 38px rgba(56,108,149,.21),0 5px 12px rgba(56,108,149,.09)}
+  .ntuni-upcoming .ue-poster:hover img{transform:scale(1.045)}
+  .ntuni-upcoming .ue-title:hover{background-size:100% 2px}
+  .ntuni-upcoming .ue-primary:hover{background:var(--blue);color:#fff}
+  .ntuni-upcoming .ue-primary:hover .ue-arrow{background:#fff;color:var(--blue)}
+  .ntuni-upcoming .ue-secondary:hover{background:var(--pale)}
+}
+@media(max-width:809px){
+  #app .ntuni-upcoming{padding:116px 0 24px}
+  #app .ntuni-upcoming .ue-wrap{width:calc(100% - 32px);max-width:480px}
+  .ntuni-upcoming h1{margin-bottom:26px;font-size:34px}
+  .ntuni-upcoming .ue-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .ntuni-upcoming .ue-info{padding:18px 15px 16px}
+  .ntuni-upcoming .ue-date{padding:10px 15px;font-size:14px}
+  .ntuni-upcoming .ue-actions{padding:0 15px 18px;gap:8px}
+  .ntuni-upcoming .ue-primary,.ntuni-upcoming .ue-secondary{font-size:13px;gap:5px}
+  .ntuni-upcoming .ue-arrow{width:30px;height:30px}
+}
+@media(min-width:810px) and (max-width:1024px){
+  #app .ntuni-upcoming .ue-wrap{width:calc(100% - 48px)}
+  .ntuni-upcoming .ue-actions{padding:0 12px 18px;gap:8px}
+  .ntuni-upcoming .ue-primary,.ntuni-upcoming .ue-secondary{font-size:13px;gap:4px}
+}
+@media(max-width:355px){
+  .ntuni-upcoming .ue-actions{grid-template-columns:1fr}
+  .ntuni-upcoming .ue-primary{justify-content:center}
+  .ntuni-upcoming .ue-calendar-menu{width:100%;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .ntuni-upcoming .ue-poster:hover img,.ntuni-upcoming .ue-poster:focus-visible img{transform:none}
+}
